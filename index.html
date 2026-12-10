@@ -7,96 +7,114 @@
 <meta name="description" content="富良野圏域6市町村（富良野・美瑛・上富良野・中富良野・南富良野・占冠）のイベント情報と街ネタを毎日発信する、非公式・個人運営の地域メディアです。">
 <style>
   :root{
-    --ink:#1c2b3a; --navy:#1e3a5f; --gold:#b08d2e; --gold-soft:#c9a227;
-    --paper:#ffffff; --line:#e2e6ea; --muted:#68727d;
+    --navy:#1e3a5f; --navy-deep:#101f33; --navy-mid:#16283f;
+    --gold:#c9a227; --gold-light:#e8cf7a;
+    --paper:#eef2f7; --muted:#9db1c6; --faint:#6e8299;
+    --card:rgba(255,255,255,.045); --card-line:rgba(201,162,39,.28);
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
   body{
     font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
-    background:var(--paper); color:var(--ink); line-height:1.9;
-    -webkit-font-smoothing:antialiased;
+    color:var(--paper); line-height:1.9; -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(201,162,39,.14), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(124,93,180,.16), transparent 55%),
+      linear-gradient(168deg, var(--navy) 0%, var(--navy-mid) 46%, var(--navy-deep) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
   }
   .serif{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;}
-  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;position:relative;}
+
+  /* ===== Ghost typography ===== */
+  .ghost{
+    position:absolute; top:6px; left:50%; transform:translateX(-50%);
+    font-size:clamp(90px,24vw,170px); font-weight:700; letter-spacing:.08em;
+    color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.07);
+    white-space:nowrap; pointer-events:none; user-select:none; line-height:1;
+  }
 
   /* ===== Hero ===== */
-  .hero{padding:88px 0 64px;text-align:center;}
+  .hero{padding:104px 0 54px;text-align:center;position:relative;}
   .hero .kicker{
-    font-size:11px; letter-spacing:.5em; text-indent:.5em;
-    color:var(--gold); text-transform:uppercase; font-weight:600;
+    font-size:11px; letter-spacing:.55em; text-indent:.55em;
+    color:var(--gold-light); text-transform:uppercase; font-weight:600;
   }
   .hero h1{
-    font-size:clamp(23px,7.4vw,50px); font-weight:600; color:var(--navy);
-    letter-spacing:.1em; text-indent:.1em; line-height:1.4; margin:26px 0 8px; white-space:nowrap;
+    font-size:clamp(23px,7.4vw,50px); font-weight:600; color:#fff;
+    letter-spacing:.1em; text-indent:.1em; line-height:1.4; margin:28px 0 6px;
+    white-space:nowrap; text-shadow:0 2px 24px rgba(0,0,0,.35);
   }
-  .hero .rule{width:56px;height:1px;background:var(--gold-soft);margin:26px auto;}
-  .hero .lead{font-size:14.5px;color:#3d4c61;letter-spacing:.06em;}
-  .hero .towns{
-    margin-top:34px; font-size:12.5px; color:var(--muted); letter-spacing:.22em;
+  .hero .lead{font-size:14.5px;color:var(--paper);letter-spacing:.06em;margin-top:14px;}
+  .hero .lavender{
+    height:3px; width:min(420px,78%); margin:34px auto 0; border-radius:2px;
+    background:linear-gradient(90deg, transparent, #8a6fc9 18%, #c9a8e0 50%, var(--gold) 84%, transparent);
+    opacity:.9;
   }
+  .hero .towns{margin-top:26px;font-size:12.5px;color:var(--muted);letter-spacing:.22em;}
   .hero .towns span{margin:0 .45em;white-space:nowrap;}
-  .hero .since{margin-top:14px;font-size:11px;letter-spacing:.3em;color:#98a1a9;}
+  .hero .since{margin-top:12px;font-size:11px;letter-spacing:.34em;color:var(--faint);}
 
   /* ===== Sections ===== */
-  section{padding:18px 0 8px;}
-  .sec-head{display:flex;align-items:baseline;gap:16px;margin:38px 0 6px;}
-  .sec-head .no{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700;}
-  .sec-head h2{font-size:15px;letter-spacing:.34em;color:var(--navy);font-weight:700;}
-  .sec-head .en{font-size:10px;letter-spacing:.3em;color:#a3abb3;text-transform:uppercase;}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:44px 0 14px;}
+  .sec-head .no{font-size:12px;letter-spacing:.2em;color:var(--gold-light);font-weight:700;}
+  .sec-head h2{font-size:15px;letter-spacing:.34em;color:#fff;font-weight:700;}
+  .sec-head .en{font-size:10px;letter-spacing:.3em;color:var(--faint);text-transform:uppercase;}
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg, var(--card-line), transparent);}
 
-  .index-list{border-top:1px solid var(--line);}
-  .index-list a{
-    display:flex;align-items:baseline;gap:18px;
-    padding:22px 4px;border-bottom:1px solid var(--line);
-    text-decoration:none;color:var(--ink);
-    transition:background .25s ease,padding-left .25s ease;
+  .cards{display:grid;gap:14px;}
+  .cards a{
+    display:flex;align-items:center;gap:18px;
+    background:var(--card); border:1px solid var(--card-line); border-radius:14px;
+    padding:22px 22px; text-decoration:none; color:var(--paper);
+    backdrop-filter:blur(4px);
+    transition:transform .25s ease, background .25s ease, border-color .25s ease;
   }
-  .index-list a:hover{background:#eef2f6;padding-left:12px;}
-  .index-list .num{font-size:12px;color:var(--gold);letter-spacing:.15em;min-width:26px;}
-  .index-list .main{flex:1;}
-  .index-list .title{font-size:19px;font-weight:600;color:var(--navy);letter-spacing:.05em;}
-  .index-list .badge{
+  .cards a:hover{transform:translateY(-3px);background:rgba(255,255,255,.09);border-color:var(--gold);}
+  .cards .num{
+    font-size:24px; color:transparent; -webkit-text-stroke:1px var(--gold);
+    font-weight:700; line-height:1; min-width:40px; text-align:center;
+  }
+  .cards .main{flex:1;}
+  .cards .title{font-size:19px;font-weight:600;color:#fff;letter-spacing:.05em;}
+  .cards .badge{
     display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;
-    color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;
-    padding:0 8px;line-height:1.9;margin-left:10px;vertical-align:3px;
+    color:var(--navy-deep);background:linear-gradient(90deg, var(--gold-light), var(--gold));
+    border-radius:999px;padding:1px 9px;margin-left:10px;vertical-align:3px;
   }
-  .index-list .desc{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em;}
-  .index-list .arrow{font-size:17px;color:var(--gold);}
+  .cards .desc{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em;}
+  .cards .arrow{font-size:18px;color:var(--gold-light);}
 
-  .sns-list{border-top:1px solid var(--line);}
-  .sns-list a{
-    display:flex;align-items:baseline;gap:18px;
-    padding:15px 4px;border-bottom:1px solid var(--line);
-    text-decoration:none;color:var(--ink);
-    transition:background .25s ease,padding-left .25s ease;
+  .sns{display:flex;flex-wrap:wrap;gap:10px;}
+  .sns a{
+    flex:1 1 30%; min-width:104px; text-align:center;
+    border:1px solid rgba(255,255,255,.22); border-radius:999px;
+    padding:11px 8px; text-decoration:none; color:#fff; font-size:13.5px; font-weight:600; letter-spacing:.06em;
+    transition:background .25s ease, border-color .25s ease, transform .25s ease;
   }
-  .sns-list a:hover{background:#eef2f6;padding-left:12px;}
-  .sns-list .name{font-size:15px;font-weight:600;color:var(--navy);letter-spacing:.08em;min-width:96px;}
-  .sns-list .handle{font-size:12.5px;color:var(--muted);flex:1;}
-  .sns-list .arrow{font-size:15px;color:var(--gold);}
+  .sns a span{display:block;font-size:10.5px;font-weight:400;color:var(--muted);margin-top:1px;letter-spacing:.02em;}
+  .sns a:hover{background:rgba(201,162,39,.16);border-color:var(--gold);transform:translateY(-2px);}
 
-  footer{
-    margin-top:72px;border-top:1px solid var(--line);
-    padding:34px 0 46px;text-align:center;
-  }
-  footer .f-en{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:#a3abb3;text-transform:uppercase;}
-  footer .f-name{font-size:13px;letter-spacing:.2em;color:var(--navy);margin-top:10px;font-weight:600;}
+  footer{margin-top:76px;border-top:1px solid rgba(255,255,255,.12);padding:34px 0 48px;text-align:center;}
+  footer .f-en{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:var(--faint);text-transform:uppercase;}
+  footer .f-name{font-size:13px;letter-spacing:.2em;color:#fff;margin-top:10px;font-weight:600;}
   footer .f-note{font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.05em;}
 
-  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-  .hero,.sec-anim{animation:rise .9s ease both;}
-  .sec-anim{animation-delay:.15s;}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .hero{animation:rise .9s ease both;}
+  .sec-anim{animation:rise .9s ease .15s both;}
+  .sec-anim2{animation:rise .9s ease .3s both;}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="ghost serif">富良野</div>
 
   <div class="hero">
     <div class="kicker">Furano Event Guide</div>
     <h1 class="serif">富良野イベント情報局</h1>
-    <div class="rule"></div>
     <p class="lead">富良野圏域6市町村のイベント情報と街ネタを、毎日発信しています。</p>
+    <div class="lavender"></div>
     <div class="towns serif">
       <span>富良野</span>・<span>美瑛</span>・<span>上富良野</span>・<span>中富良野</span>・<span>南富良野</span>・<span>占冠</span>
     </div>
@@ -105,11 +123,11 @@
 
   <section class="sec-anim">
     <div class="sec-head">
-      <span class="no">01</span><h2>コンテンツ</h2><span class="en">Contents</span>
+      <span class="no">01</span><h2>コンテンツ</h2><span class="en">Contents</span><span class="line"></span>
     </div>
-    <div class="index-list">
+    <div class="cards">
       <a href="kentei/">
-        <span class="num">— 01</span>
+        <span class="num serif">01</span>
         <span class="main">
           <span class="title serif">富良野検定</span><span class="badge">BETA版</span>
           <span class="desc" style="display:block;">6市町村×4級・全200問のご当地検定。合格すると認定証が発行されます。記録はこの端末に残ります。</span>
@@ -117,7 +135,7 @@
         <span class="arrow">→</span>
       </a>
       <a href="https://is.gd/aB5ALC" target="_blank" rel="noopener">
-        <span class="num">— 02</span>
+        <span class="num serif">02</span>
         <span class="main">
           <span class="title serif">富良野圏域イベントカレンダー</span>
           <span class="desc" style="display:block;">圏域のイベントを日付から探せるカレンダー。週末のお出かけ計画に。</span>
@@ -125,7 +143,7 @@
         <span class="arrow">→</span>
       </a>
       <a href="https://note.com/furano_event" target="_blank" rel="noopener">
-        <span class="num">— 03</span>
+        <span class="num serif">03</span>
         <span class="main">
           <span class="title serif">note</span>
           <span class="desc" style="display:block;">イベント情報のまとめ読みや、地域の話題はこちら。</span>
@@ -135,26 +153,16 @@
     </div>
   </section>
 
-  <section class="sec-anim">
+  <section class="sec-anim2">
     <div class="sec-head">
-      <span class="no">02</span><h2>つながる</h2><span class="en">Social</span>
+      <span class="no">02</span><h2>つながる</h2><span class="en">Social</span><span class="line"></span>
     </div>
-    <div class="sns-list">
-      <a href="https://www.instagram.com/furano.eventguide/" target="_blank" rel="noopener">
-        <span class="name">Instagram</span><span class="handle">@furano.eventguide</span><span class="arrow">→</span>
-      </a>
-      <a href="https://x.com/furano_event" target="_blank" rel="noopener">
-        <span class="name">X</span><span class="handle">@furano_event</span><span class="arrow">→</span>
-      </a>
-      <a href="https://www.threads.net/@furano.eventguide" target="_blank" rel="noopener">
-        <span class="name">Threads</span><span class="handle">@furano.eventguide</span><span class="arrow">→</span>
-      </a>
-      <a href="https://www.tiktok.com/@furano.eventguide" target="_blank" rel="noopener">
-        <span class="name">TikTok</span><span class="handle">@furano.eventguide</span><span class="arrow">→</span>
-      </a>
-      <a href="https://www.youtube.com/@furanoevent" target="_blank" rel="noopener">
-        <span class="name">YouTube</span><span class="handle">@furanoevent</span><span class="arrow">→</span>
-      </a>
+    <div class="sns">
+      <a href="https://www.instagram.com/furano.eventguide/" target="_blank" rel="noopener">Instagram<span>@furano.eventguide</span></a>
+      <a href="https://x.com/furano_event" target="_blank" rel="noopener">X<span>@furano_event</span></a>
+      <a href="https://www.threads.net/@furano.eventguide" target="_blank" rel="noopener">Threads<span>@furano.eventguide</span></a>
+      <a href="https://www.tiktok.com/@furano.eventguide" target="_blank" rel="noopener">TikTok<span>@furano.eventguide</span></a>
+      <a href="https://www.youtube.com/@furanoevent" target="_blank" rel="noopener">YouTube<span>@furanoevent</span></a>
     </div>
   </section>
 
