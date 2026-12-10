@@ -7,76 +7,163 @@
 <meta name="description" content="富良野圏域6市町村（富良野・美瑛・上富良野・中富良野・南富良野・占冠）のイベント情報と街ネタを毎日発信する、非公式・個人運営の地域メディアです。">
 <style>
   :root{
-    --navy:#1e3a5f; --navy-dark:#142a46; --gold:#c9a227; --gold-light:#e8cf7a;
-    --bg:#f4f6f9; --card:#ffffff; --text:#22303f; --muted:#5b6b7c;
+    --ink:#1c2b3a; --navy:#1e3a5f; --gold:#b08d2e; --gold-soft:#c9a227;
+    --paper:#faf9f5; --line:#ddd6c7; --muted:#6d7680;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
-  header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dark) 100%);color:#fff;text-align:center;padding:44px 20px 36px;border-bottom:4px solid var(--gold);}
-  header .en{letter-spacing:.35em;font-size:12px;color:var(--gold-light);text-transform:uppercase;}
-  header h1{font-size:32px;font-weight:800;margin:10px 0 6px;letter-spacing:.05em;}
-  header .sub{font-size:14px;color:#d7e1ec;}
-  main{max-width:680px;margin:0 auto;padding:28px 16px 48px;}
-  .intro{background:var(--card);border-radius:12px;padding:20px 22px;box-shadow:0 2px 10px rgba(20,42,70,.08);font-size:15px;}
-  .intro strong{color:var(--navy);}
-  h2{font-size:18px;color:var(--navy);margin:32px 0 14px;padding-left:10px;border-left:5px solid var(--gold);}
-  .card{display:block;background:var(--card);border-radius:12px;padding:18px 20px;margin-bottom:14px;text-decoration:none;color:var(--text);box-shadow:0 2px 10px rgba(20,42,70,.08);border:1px solid #e3e9f0;transition:transform .15s ease, box-shadow .15s ease;}
-  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,42,70,.14);}
-  .card .title{font-size:18px;font-weight:700;color:var(--navy);}
-  .card .badge{display:inline-block;background:var(--gold);color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px;}
-  .card .desc{font-size:13.5px;color:var(--muted);margin-top:4px;}
-  .card .go{font-size:13px;color:var(--gold);font-weight:700;margin-top:6px;}
-  .sns{display:flex;flex-wrap:wrap;gap:10px;}
-  .sns a{flex:1 1 30%;min-width:100px;text-align:center;background:var(--navy);color:#fff;text-decoration:none;border-radius:10px;padding:12px 6px;font-size:14px;font-weight:700;}
-  .sns a span{display:block;font-size:11px;font-weight:400;color:#c8d4e2;margin-top:2px;}
-  .sns a:hover{background:var(--navy-dark);}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 16px 36px;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+
+  /* ===== Hero ===== */
+  .hero{padding:88px 0 64px;text-align:center;}
+  .hero .kicker{
+    font-size:11px; letter-spacing:.5em; text-indent:.5em;
+    color:var(--gold); text-transform:uppercase; font-weight:600;
+  }
+  .hero h1{
+    font-size:clamp(34px,8vw,52px); font-weight:600; color:var(--navy);
+    letter-spacing:.14em; text-indent:.14em; line-height:1.4; margin:26px 0 8px;
+  }
+  .hero .rule{width:56px;height:1px;background:var(--gold-soft);margin:26px auto;}
+  .hero .lead{font-size:14.5px;color:#43536a;letter-spacing:.06em;}
+  .hero .towns{
+    margin-top:34px; font-size:12.5px; color:var(--muted); letter-spacing:.22em;
+  }
+  .hero .towns span{margin:0 .45em;white-space:nowrap;}
+  .hero .since{margin-top:14px;font-size:11px;letter-spacing:.3em;color:#9aa3ab;}
+
+  /* ===== Sections ===== */
+  section{padding:18px 0 8px;}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:38px 0 6px;}
+  .sec-head .no{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700;}
+  .sec-head h2{font-size:15px;letter-spacing:.34em;color:var(--navy);font-weight:700;}
+  .sec-head .en{font-size:10px;letter-spacing:.3em;color:#a8aeb4;text-transform:uppercase;}
+
+  .index-list{border-top:1px solid var(--line);}
+  .index-list a{
+    display:flex;align-items:baseline;gap:18px;
+    padding:22px 4px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+    transition:background .25s ease,padding-left .25s ease;
+  }
+  .index-list a:hover{background:#f3efe4;padding-left:12px;}
+  .index-list .num{font-size:12px;color:var(--gold);letter-spacing:.15em;min-width:26px;}
+  .index-list .main{flex:1;}
+  .index-list .title{font-size:19px;font-weight:600;color:var(--navy);letter-spacing:.05em;}
+  .index-list .badge{
+    display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;
+    color:var(--gold);border:1px solid var(--gold-soft);border-radius:999px;
+    padding:0 8px;line-height:1.9;margin-left:10px;vertical-align:3px;
+  }
+  .index-list .desc{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em;}
+  .index-list .arrow{font-size:17px;color:var(--gold);}
+
+  .sns-list{border-top:1px solid var(--line);}
+  .sns-list a{
+    display:flex;align-items:baseline;gap:18px;
+    padding:15px 4px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:var(--ink);
+    transition:background .25s ease,padding-left .25s ease;
+  }
+  .sns-list a:hover{background:#f3efe4;padding-left:12px;}
+  .sns-list .name{font-size:15px;font-weight:600;color:var(--navy);letter-spacing:.08em;min-width:96px;}
+  .sns-list .handle{font-size:12.5px;color:var(--muted);flex:1;}
+  .sns-list .arrow{font-size:15px;color:var(--gold);}
+
+  footer{
+    margin-top:72px;border-top:1px solid var(--line);
+    padding:34px 0 46px;text-align:center;
+  }
+  footer .f-en{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:#a8aeb4;text-transform:uppercase;}
+  footer .f-name{font-size:13px;letter-spacing:.2em;color:var(--navy);margin-top:10px;font-weight:600;}
+  footer .f-note{font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.05em;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .hero,.sec-anim{animation:rise .9s ease both;}
+  .sec-anim{animation-delay:.15s;}
 </style>
 </head>
 <body>
-<header>
-  <div class="en">Furano Event Guide</div>
-  <h1>富良野イベント情報局</h1>
-  <div class="sub">富良野圏域6市町村のイベント情報と街ネタを、毎日発信しています</div>
-</header>
-<main>
-  <div class="intro">
-    富良野市・美瑛町・上富良野町・中富良野町・南富良野町・占冠村。<br>
-    <strong>富良野圏域6市町村</strong>のイベント情報と街ネタを集めて発信する、非公式・個人運営の地域メディアです。
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Furano Event Guide</div>
+    <h1 class="serif">富良野イベント情報局</h1>
+    <div class="rule"></div>
+    <p class="lead">富良野圏域6市町村のイベント情報と街ネタを、毎日発信しています。</p>
+    <div class="towns serif">
+      <span>富良野</span>・<span>美瑛</span>・<span>上富良野</span>・<span>中富良野</span>・<span>南富良野</span>・<span>占冠</span>
+    </div>
+    <div class="since">SINCE 2021</div>
   </div>
 
-  <h2>コンテンツ</h2>
+  <section class="sec-anim">
+    <div class="sec-head">
+      <span class="no">01</span><h2>コンテンツ</h2><span class="en">Contents</span>
+    </div>
+    <div class="index-list">
+      <a href="kentei/">
+        <span class="num">— 01</span>
+        <span class="main">
+          <span class="title serif">富良野検定</span><span class="badge">BETA版</span>
+          <span class="desc" style="display:block;">6市町村×4級・全200問のご当地検定。合格すると認定証が発行されます。記録はこの端末に残ります。</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="https://is.gd/aB5ALC" target="_blank" rel="noopener">
+        <span class="num">— 02</span>
+        <span class="main">
+          <span class="title serif">富良野圏域イベントカレンダー</span>
+          <span class="desc" style="display:block;">圏域のイベントを日付から探せるカレンダー。週末のお出かけ計画に。</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+      <a href="https://note.com/furano_event" target="_blank" rel="noopener">
+        <span class="num">— 03</span>
+        <span class="main">
+          <span class="title serif">note</span>
+          <span class="desc" style="display:block;">イベント情報のまとめ読みや、地域の話題はこちら。</span>
+        </span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
 
-  <a class="card" href="kentei/">
-    <div class="title">富良野検定<span class="badge">BETA版</span></div>
-    <div class="desc">6市町村×4級・全200問のご当地検定。合格すると認定証が発行されます。記録はこの端末に残ります。</div>
-    <div class="go">受験する →</div>
-  </a>
+  <section class="sec-anim">
+    <div class="sec-head">
+      <span class="no">02</span><h2>つながる</h2><span class="en">Social</span>
+    </div>
+    <div class="sns-list">
+      <a href="https://www.instagram.com/furano.eventguide/" target="_blank" rel="noopener">
+        <span class="name">Instagram</span><span class="handle">@furano.eventguide</span><span class="arrow">→</span>
+      </a>
+      <a href="https://x.com/furano_event" target="_blank" rel="noopener">
+        <span class="name">X</span><span class="handle">@furano_event</span><span class="arrow">→</span>
+      </a>
+      <a href="https://www.threads.net/@furano.eventguide" target="_blank" rel="noopener">
+        <span class="name">Threads</span><span class="handle">@furano.eventguide</span><span class="arrow">→</span>
+      </a>
+      <a href="https://www.tiktok.com/@furano.eventguide" target="_blank" rel="noopener">
+        <span class="name">TikTok</span><span class="handle">@furano.eventguide</span><span class="arrow">→</span>
+      </a>
+      <a href="https://www.youtube.com/@furanoevent" target="_blank" rel="noopener">
+        <span class="name">YouTube</span><span class="handle">@furanoevent</span><span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
 
-  <a class="card" href="https://is.gd/aB5ALC" target="_blank" rel="noopener">
-    <div class="title">富良野圏域イベントカレンダー</div>
-    <div class="desc">圏域のイベントを日付から探せるカレンダー。週末のお出かけ計画に。</div>
-    <div class="go">カレンダーを開く →</div>
-  </a>
+  <footer>
+    <div class="f-en">Furano Event Guide</div>
+    <div class="f-name serif">富良野イベント情報局</div>
+    <div class="f-note">非公式・個人運営の地域メディアです。イベント情報のご提供は Instagram の DM へ。</div>
+  </footer>
 
-  <a class="card" href="https://note.com/furano_event" target="_blank" rel="noopener">
-    <div class="title">note（ブログ）</div>
-    <div class="desc">イベント情報のまとめ読みや、地域の話題はこちら。</div>
-    <div class="go">noteを開く →</div>
-  </a>
-
-  <h2>SNS</h2>
-  <div class="sns">
-    <a href="https://www.instagram.com/furano.eventguide/" target="_blank" rel="noopener">Instagram<span>@furano.eventguide</span></a>
-    <a href="https://x.com/furano_event" target="_blank" rel="noopener">X<span>@furano_event</span></a>
-    <a href="https://www.threads.net/@furano.eventguide" target="_blank" rel="noopener">Threads<span>@furano.eventguide</span></a>
-    <a href="https://www.tiktok.com/@furano.eventguide" target="_blank" rel="noopener">TikTok<span>@furano.eventguide</span></a>
-    <a href="https://www.youtube.com/@furanoevent" target="_blank" rel="noopener">YouTube<span>@furanoevent</span></a>
-  </div>
-</main>
-<footer>
-  富良野イベント情報局（非公式・個人運営）<br>
-  イベント情報のご提供は Instagram の DM へ
-</footer>
+</div>
 </body>
 </html>
