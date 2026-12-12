@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>富良野圏域 地名読みクイズ｜富良野イベント情報局</title>
+<meta name="description" content="麓郷、布礼別、占冠…富良野圏域6市町村の地名、読めますか？全10問の地名読みクイズ。">
+<style>
+  :root{--navy:#102036;--navy2:#16283f;--gold:#c9a24b;--white:#f5f3ee;--muted:#b2becd;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--navy);color:var(--white);font-family:"Hiragino Sans","Noto Sans JP",sans-serif;min-height:100vh;}
+  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;}
+  .wrap{max-width:640px;margin:0 auto;padding:40px 20px 64px;}
+  .kicker{color:var(--gold);letter-spacing:.35em;font-size:12px;text-align:center;}
+  h1{font-size:34px;text-align:center;margin:14px 0 8px;font-weight:700;}
+  .sub{text-align:center;color:var(--muted);font-size:14px;line-height:1.8;}
+  .rule{width:120px;height:3px;background:var(--gold);margin:26px auto;}
+  .card{background:var(--navy2);border:1px solid rgba(201,162,75,.45);border-radius:14px;padding:28px 22px;}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:18px;}
+  .place{font-size:56px;text-align:center;letter-spacing:.08em;margin:10px 0 6px;}
+  .town{text-align:center;color:var(--gold);font-size:14px;margin-bottom:24px;}
+  .choices{display:grid;gap:12px;}
+  button.choice{background:transparent;border:1px solid rgba(245,243,238,.35);color:var(--white);
+    font-size:19px;padding:15px;border-radius:10px;cursor:pointer;font-family:inherit;transition:.15s;}
+  button.choice:hover{border-color:var(--gold);}
+  button.choice.correct{background:rgba(201,162,75,.22);border-color:var(--gold);}
+  button.choice.wrong{background:rgba(190,70,60,.22);border-color:#be463c;}
+  button.choice:disabled{cursor:default;opacity:.85;}
+  .feedback{min-height:28px;text-align:center;margin-top:18px;font-size:16px;}
+  .next{display:none;width:100%;margin-top:14px;background:var(--gold);color:var(--navy);
+    border:none;font-size:17px;font-weight:700;padding:15px;border-radius:10px;cursor:pointer;font-family:inherit;}
+  .start{display:block;width:100%;margin-top:26px;background:var(--gold);color:var(--navy);
+    border:none;font-size:18px;font-weight:700;padding:16px;border-radius:10px;cursor:pointer;font-family:inherit;}
+  .result-score{font-size:64px;text-align:center;color:var(--gold);}
+  .result-rank{text-align:center;font-size:22px;margin:8px 0 4px;}
+  .result-note{text-align:center;color:var(--muted);font-size:14px;line-height:1.8;}
+  .best{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:44px;line-height:2;}
+  footer a{color:var(--gold);text-decoration:none;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">FURANO EVENT GUIDE</div>
+  <h1 class="serif">地名読みクイズ</h1>
+  <p class="sub">富良野圏域6市町村の地名、読めますか？<br>全10問、正しい読み方を選んでください。</p>
+  <div class="rule"></div>
+
+  <div class="card" id="startCard">
+    <p class="sub">麓郷、布礼別、占冠…。<br>地元でも迷う地名が並びます。</p>
+    <button class="start" id="startBtn">クイズを始める</button>
+    <div class="best" id="bestLine"></div>
+  </div>
+
+  <div class="card hidden" id="quizCard">
+    <div class="meta"><span id="qCount"></span><span id="qScore"></span></div>
+    <div class="place serif" id="qPlace"></div>
+    <div class="town" id="qTown"></div>
+    <div class="choices" id="qChoices"></div>
+    <div class="feedback" id="qFeedback"></div>
+    <button class="next" id="nextBtn">次の問題へ</button>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="result-score serif" id="rScore"></div>
+    <div class="result-rank serif" id="rRank"></div>
+    <p class="result-note" id="rNote"></p>
+    <button class="start" id="retryBtn">もう一度挑戦する</button>
+    <button class="start" id="shareBtn" style="background:transparent;border:1px solid var(--gold);color:var(--gold);">結果をシェアする</button>
+    <div class="best" id="bestLine2"></div>
+  </div>
+
+  <footer>
+    富良野イベント情報局<br>
+    <a href="../">ホームページへ戻る</a>　<a href="../kentei/">ふらの検定</a>
+  </footer>
+</div>
+
+<script>
+const POOL = [
+  {place:"麓郷", town:"富良野市", answer:"ろくごう", choices:["ろくごう","ふもとごう","ろっきょう","ふもとさと"]},
+  {place:"布礼別", town:"富良野市", answer:"ふれべつ", choices:["ふれべつ","ぬのれべつ","ふれいべつ","ほれべつ"]},
+  {place:"占冠", town:"占冠村", answer:"しむかっぷ", choices:["しむかっぷ","せんかん","うらかっぷ","しめかっぷ"]},
+  {place:"山部", town:"富良野市", answer:"やまべ", choices:["やまべ","さんぶ","やまぶ","さんべ"]},
+  {place:"布部", town:"富良野市", answer:"ぬのべ", choices:["ぬのべ","ふぶ","ぬのぶ","ほべ"]},
+  {place:"幾寅", town:"南富良野町", answer:"いくとら", choices:["いくとら","きいん","いくどら","きとら"]},
+  {place:"西達布", town:"富良野市", answer:"にしだっぷ", choices:["にしだっぷ","にしだふ","さいたっぷ","にしだっぽ"]},
+  {place:"達布", town:"中富良野町", answer:"たっぷ", choices:["たっぷ","だっぷ","たっぽ","たつぶ"]},
+  {place:"美馬牛", town:"美瑛町", answer:"びばうし", choices:["びばうし","みまうし","びばぎゅう","みばうし"]},
+  {place:"置杵牛", town:"美瑛町", answer:"おききねうし", choices:["おききねうし","おきしねうし","おきねうし","おっきねうし"]},
+  {place:"俵真布", town:"美瑛町", answer:"たわらまっぷ", choices:["たわらまっぷ","ひょうまっぷ","たわらまふ","ひょうしんぷ"]},
+  {place:"朗根内", town:"美瑛町", answer:"ろうねない", choices:["ろうねない","あきねない","ろうこんない","ほがらねない"]},
+  {place:"宇莫別", town:"美瑛町", answer:"うばくべつ", choices:["うばくべつ","うまくべつ","うばくべち","うまくべち"]},
+  {place:"中御料", town:"富良野市", answer:"なかごりょう", choices:["なかごりょう","ちゅうごりょう","なかおりょう","なかごりょ"]},
+  {place:"鳥沼", town:"富良野市", answer:"とりぬま", choices:["とりぬま","ちょうしょう","とりしょう","とりぬ"]},
+  {place:"学田", town:"富良野市", answer:"がくでん", choices:["がくでん","がくた","まなびだ","がくで"]},
+  {place:"島ノ下", town:"富良野市", answer:"しまのした", choices:["しまのした","とうのした","しまのもと","しまのしも"]},
+  {place:"金山", town:"南富良野町", answer:"かなやま", choices:["かなやま","きんざん","かねやま","きんやま"]},
+  {place:"双珠別", town:"占冠村", answer:"そうしゅべつ", choices:["そうしゅべつ","ふたたまべつ","そうじゅべつ","そうしゅべち"]},
+  {place:"江花", town:"上富良野町", answer:"えばな", choices:["えばな","こうか","えはな","えば"]},
+  {place:"宇文", town:"上富良野町", answer:"うぶん", choices:["うぶん","うぶみ","うもん","うぶ"]},
+  {place:"清富", town:"上富良野町", answer:"きよとみ", choices:["きよとみ","せいふ","きよふ","きよと"]},
+  {place:"五稜", town:"美瑛町", answer:"ごりょう", choices:["ごりょう","ごりょ","いつりょう","ごれい"]},
+  {place:"横牛", town:"美瑛町", answer:"よこうし", choices:["よこうし","よこぎゅう","よこうじ","よこし"]}
+];
+const TOTAL = 10;
+let questions = [], idx = 0, score = 0;
+
+const $ = id => document.getElementById(id);
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function best(){ return Number(localStorage.getItem("chimei-best") || 0); }
+function showBest(){
+  const b = best();
+  const text = b > 0 ? "これまでのベスト：" + b + " / " + TOTAL + " 問" : "";
+  $("bestLine").textContent = text;
+  $("bestLine2").textContent = text;
+}
+function start(){
+  questions = shuffle([...POOL]).slice(0, TOTAL);
+  idx = 0; score = 0;
+  $("startCard").classList.add("hidden");
+  $("resultCard").classList.add("hidden");
+  $("quizCard").classList.remove("hidden");
+  render();
+}
+function render(){
+  const q = questions[idx];
+  $("qCount").textContent = "第" + (idx+1) + "問 / " + TOTAL + "問";
+  $("qScore").textContent = "正解 " + score;
+  $("qPlace").textContent = q.place;
+  $("qTown").textContent = q.town;
+  $("qFeedback").textContent = "";
+  $("nextBtn").style.display = "none";
+  const box = $("qChoices");
+  box.innerHTML = "";
+  shuffle([...q.choices]).forEach(c => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.textContent = c;
+    b.onclick = () => answer(b, c);
+    box.appendChild(b);
+  });
+}
+function answer(btn, chosen){
+  const q = questions[idx];
+  const buttons = document.querySelectorAll("#qChoices .choice");
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.textContent === q.answer) b.classList.add("correct");
+  });
+  if (chosen === q.answer){
+    score++;
+    $("qFeedback").textContent = "正解。「" + q.place + "」は「" + q.answer + "」と読みます。";
+  } else {
+    btn.classList.add("wrong");
+    $("qFeedback").textContent = "残念。正しくは「" + q.answer + "」です。";
+  }
+  $("qScore").textContent = "正解 " + score;
+  $("nextBtn").textContent = idx + 1 < TOTAL ? "次の問題へ" : "結果を見る";
+  $("nextBtn").style.display = "block";
+}
+function next(){
+  idx++;
+  if (idx < TOTAL) render(); else result();
+}
+function rank(s){
+  if (s === 10) return ["地名マスター", "全問正解。富良野圏域の地名を制覇しました。"];
+  if (s >= 8) return ["地元通", "かなりの地元通。読めない地名はもうわずかです。"];
+  if (s >= 6) return ["圏域探検家", "半分以上読めました。残りは現地で覚えましょう。"];
+  if (s >= 4) return ["旅の途中", "難読地名の壁は厚い。もう一度挑戦してみてください。"];
+  return ["これから覚える人", "大丈夫、地元の人でも迷います。繰り返しが近道です。"];
+}
+function result(){
+  $("quizCard").classList.add("hidden");
+  $("resultCard").classList.remove("hidden");
+  if (score > best()) localStorage.setItem("chimei-best", String(score));
+  const [r, note] = rank(score);
+  $("rScore").textContent = score + " / " + TOTAL;
+  $("rRank").textContent = r;
+  $("rNote").textContent = note;
+  showBest();
+}
+$("startBtn").onclick = start;
+$("retryBtn").onclick = start;
+$("nextBtn").onclick = next;
+$("shareBtn").onclick = async () => {
+  const text = "富良野圏域 地名読みクイズで" + TOTAL + "問中" + score + "問正解（" + rank(score)[0] + "）でした。\nhttps://furano-eventguide.github.io/chimei/";
+  if (navigator.share) { try { await navigator.share({text}); } catch(e){} }
+  else { await navigator.clipboard.writeText(text); $("shareBtn").textContent = "コピーしました"; }
+};
+showBest();
+</script>
+<script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
