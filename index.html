@@ -111,6 +111,10 @@
     border-radius:999px;padding:1px 9px;margin-left:10px;vertical-align:3px;
   }
   .cards .desc{font-size:12.5px;color:var(--muted);margin-top:3px;letter-spacing:.03em;}
+
+  .cards .picto{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:48px;}
+  .cards .picto svg{width:40px;height:40px;stroke:var(--gold-light);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .cards .picto .num{font-size:11px;min-width:0;-webkit-text-stroke:0;color:var(--gold);}
   .cards .arrow{font-size:18px;color:var(--gold-light);}
 
   /* ===== Weekend events ===== */
@@ -196,7 +200,7 @@
     </div>
     <div class="cards">
       <a href="https://is.gd/aB5ALC" target="_blank" rel="noopener">
-        <span class="num serif">01</span>
+        <span class="picto"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 19h34M15 6v8M33 6v8"/><circle cx="16" cy="27" r="2" fill="var(--gold)" stroke="none"/><circle cx="24" cy="27" r="2" fill="var(--gold)" stroke="none"/><circle cx="32" cy="27" r="2" fill="var(--gold)" stroke="none"/><circle cx="16" cy="34" r="2" fill="var(--gold)" stroke="none"/><circle cx="24" cy="34" r="2" fill="var(--gold)" stroke="none"/></svg><span class="num serif">01</span></span>
         <span class="main">
           <span class="title serif">富良野圏域イベントカレンダー</span>
           <span class="desc" style="display:block;">圏域のイベントを日付から探せるカレンダー。週末のお出かけ計画に。</span>
@@ -204,7 +208,7 @@
         <span class="arrow">→</span>
       </a>
       <a href="kentei/">
-        <span class="num serif">02</span>
+        <span class="picto"><svg viewBox="0 0 48 48"><path d="M10 38V12a2 2 0 0 1 2-2h24a2 2 0 0 1 2 2v26"/><path d="M10 38h28M10 38a2 2 0 0 0 2 2h26"/><path d="M17 18l3 3 5-6M17 29l3 3 5-6"/></svg><span class="num serif">02</span></span>
         <span class="main">
           <span class="title serif">富良野検定</span><span class="badge">BETA版</span>
           <span class="desc" style="display:block;">6市町村×4級・全200問のご当地検定。合格すると認定証が発行されます。記録はこの端末に残ります。</span>
@@ -212,7 +216,7 @@
         <span class="arrow">→</span>
       </a>
       <a href="chimei/">
-        <span class="num serif">03</span>
+        <span class="picto"><svg viewBox="0 0 48 48"><path d="M24 42s-13-11.5-13-21a13 13 0 0 1 26 0c0 9.5-13 21-13 21z"/><circle cx="24" cy="21" r="5"/></svg><span class="num serif">03</span></span>
         <span class="main">
           <span class="title serif">地名読みクイズ</span>
           <span class="desc" style="display:block;">麓郷、布礼別、占冠…読めますか？全24地名からランダムに10問出題。</span>
@@ -220,7 +224,7 @@
         <span class="arrow">→</span>
       </a>
       <a href="https://note.com/furano_event" target="_blank" rel="noopener">
-        <span class="num serif">04</span>
+        <span class="picto"><svg viewBox="0 0 48 48"><path d="M12 8h20l6 6v26H12z"/><path d="M32 8v6h6M18 22h14M18 29h14M18 36h9"/></svg><span class="num serif">04</span></span>
         <span class="main">
           <span class="title serif">note</span>
           <span class="desc" style="display:block;">イベント情報のまとめ読みや、地域の話題はこちら。</span>
