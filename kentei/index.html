@@ -1,0 +1,2225 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>富良野検定【BETA版】｜圏域6市町村</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f3efe9;
+        --app-bg: #faf7f1;
+        --card: #ffffff;
+        --ink: #2b2430;
+        --ink-soft: #6f6577;
+        --line: #e7dfd2;
+        --lav: #6a4bc4;
+        --lav-deep: #4a2f96;
+        --lav-soft: #ece5fb;
+        --green: #35704a;
+        --green-soft: #e2f0e5;
+        --red: #c0453d;
+        --red-soft: #fbe9e7;
+        --gold: #b8860b;
+        --gold-soft: #faf0d3;
+        --shadow: 0 10px 30px rgba(74, 47, 150, .14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #100d16;
+          --app-bg: #17131f;
+          --card: #221c2e;
+          --ink: #f0ebf7;
+          --ink-soft: #a99dbd;
+          --line: #372d49;
+          --lav: #a68bf0;
+          --lav-deep: #c4b0ff;
+          --lav-soft: #2d2350;
+          --green: #7fc794;
+          --green-soft: #1d3325;
+          --red: #ef8d85;
+          --red-soft: #3d2321;
+          --gold: #e3b959;
+          --gold-soft: #38300f;
+          --shadow: 0 10px 30px rgba(0,0,0,.45);
+        }
+      }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100dvh;
+      }
+      button { font-family: inherit; cursor: pointer; min-height: 44px; }
+      .stage { min-height: 100dvh; display: flex; justify-content: center; }
+      .app {
+        width: 100%; max-width: 480px;
+        background: var(--app-bg);
+        min-height: 100dvh;
+        display: flex; flex-direction: column;
+        position: relative;
+      }
+      @media (min-width: 560px) {
+        .stage { padding: 28px 12px; align-items: flex-start; }
+        .app {
+          min-height: auto; border-radius: 36px; overflow: hidden;
+          box-shadow: 0 30px 80px rgba(40, 20, 90, .35), 0 0 0 1px var(--line);
+        }
+      }
+      .screen { display: none; flex-direction: column; flex: 1; animation: fadein .28s ease; }
+      .screen.on { display: flex; }
+      @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .screen { animation: none; }
+        * { transition: none !important; }
+      }
+      /* ===== ホーム ===== */
+      .hero { position: relative; }
+      .hero img { display: block; width: 100%; height: 218px; object-fit: cover; transition: opacity .3s ease; }
+      .hero img.fading { opacity: 0; }
+      .hero-photo {
+        display: inline-block; margin-top: 8px !important; font-size: 11.5px !important; font-weight: 800; letter-spacing: .06em;
+        background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.45);
+        padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);
+      }
+      .hero .shade {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(24,12,54,.08) 40%, rgba(24,12,54,.62));
+      }
+      .hero-text { position: absolute; left: 20px; right: 20px; bottom: 16px; color: #fff; }
+      .hero-text .kicker {
+        display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .14em;
+        background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.45);
+        padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(4px);
+      }
+      .hero-text h1 { margin: 8px 0 2px; font-size: 40px; font-weight: 900; letter-spacing: .06em; line-height: 1.1; text-shadow: 0 2px 14px rgba(20,8,50,.45); }
+      .beta-badge {
+        display: inline-block; vertical-align: middle; margin-left: 8px;
+        background: #e9c766; color: #241733; border: 1.5px solid rgba(36,23,51,.85);
+        font-size: 12px; font-weight: 900; letter-spacing: .18em;
+        padding: 4px 10px 4px 12px; border-radius: 999px;
+        box-shadow: 0 3px 10px rgba(20,8,50,.35);
+      }
+      .hero-text h1 .beta-badge { text-shadow: none; }
+      .hero-text p { margin: 0; font-size: 13.5px; font-weight: 500; opacity: .95; }
+      .pad { padding: 18px 18px 8px; }
+      .lead { font-size: 14.5px; line-height: 1.75; color: var(--ink-soft); margin: 0 2px 14px; }
+      .lead strong { color: var(--ink); }
+      .sec-title { font-size: 15px; font-weight: 900; margin: 4px 2px 10px; display: flex; align-items: baseline; gap: 8px; }
+      .sec-title small { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+      /* 市町村カード */
+      .muni-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 16px; }
+      .muni-card {
+        position: relative; text-align: left; background: var(--card);
+        border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 13px 12px;
+        color: var(--ink); overflow: hidden;
+        box-shadow: 0 3px 10px rgba(60,40,110,.05);
+        transition: transform .12s ease, border-color .12s ease;
+      }
+      .muni-card:active { transform: scale(.98); }
+      .muni-card::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--acc);
+      }
+      .muni-card .mn { font-size: 19px; font-weight: 900; margin-top: 2px; line-height: 1.25; }
+      .muni-card .mk { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); letter-spacing: .08em; }
+      .muni-card .mt { font-size: 12px; color: var(--ink-soft); line-height: 1.5; margin-top: 5px; min-height: 36px; }
+      .muni-card .mp {
+        display: inline-block; font-size: 10.5px; font-weight: 800; border-radius: 999px;
+        padding: 3px 9px; margin-top: 7px; background: var(--acc-soft); color: var(--acc-deep);
+      }
+      .muni-card .mp.done { background: var(--gold-soft); color: var(--gold); }
+      .howto {
+        background: var(--card); border: 1.5px dashed var(--line); border-radius: 20px;
+        padding: 14px 16px; margin: 4px 0 14px;
+      }
+      .howto h2 { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--lav); }
+      .howto ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: var(--ink-soft); }
+      .foot-note { text-align: center; font-size: 11.5px; color: var(--ink-soft); padding: 6px 24px 26px; line-height: 1.7; }
+      /* ===== 市町村トップ ===== */
+      .m-head { padding: 16px 18px 0; }
+      .back-btn {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink-soft);
+        border-radius: 999px; padding: 0 14px; font-size: 13px; font-weight: 700; min-height: 38px;
+      }
+      .m-band {
+        margin: 14px 18px 0; border-radius: 20px; padding: 18px;
+        background: var(--acc); color: #fff; position: relative; overflow: hidden;
+      }
+      .m-band .mk { font-size: 11px; font-weight: 800; letter-spacing: .16em; opacity: .85; }
+      .m-band h2 { margin: 4px 0 2px; font-size: 30px; font-weight: 900; letter-spacing: .04em; line-height: 1.15; }
+      .m-band p { margin: 0; font-size: 13px; font-weight: 500; opacity: .95; line-height: 1.6; }
+      .fact-box {
+        margin: 12px 18px 0; background: var(--card); border: 1.5px solid var(--line);
+        border-radius: 16px; padding: 6px 16px;
+      }
+      .fact-box dl { margin: 0; }
+      .fact-box .fr { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+      .fact-box .fr:last-child { border-bottom: none; }
+      .fact-box dt { flex: 0 0 42%; font-size: 11.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.5; }
+      .fact-box dd { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.5; }
+      .lv-wrap { padding: 16px 18px 8px; }
+      .lv-card {
+        display: flex; gap: 14px; align-items: center; width: 100%; text-align: left;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+        padding: 16px; margin-bottom: 12px; color: var(--ink);
+        box-shadow: 0 3px 10px rgba(60,40,110,.05);
+        transition: transform .12s ease, border-color .12s ease;
+      }
+      .lv-card:active { transform: scale(.985); }
+      .lv-badge {
+        flex: 0 0 auto; width: 58px; height: 58px; border-radius: 16px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-weight: 900; line-height: 1.05;
+      }
+      .lv-badge .n { font-size: 21px; }
+      .lv-badge .u { font-size: 10px; letter-spacing: .2em; }
+      .b3 { background: var(--green-soft); color: var(--green); }
+      .b2 { background: var(--lav-soft); color: var(--lav); }
+      .b1 { background: var(--gold-soft); color: var(--gold); }
+      .bS { background: #241733; color: #e9c766; border: 1.5px solid #b8860b; }
+      @media (prefers-color-scheme: dark) { .bS { background: #0d0a14; } }
+      .lv-card.master { border-color: var(--gold); border-width: 2px; background: linear-gradient(180deg, var(--card), var(--gold-soft)); }
+      .lv-main { flex: 1; min-width: 0; }
+      .lv-main .t { font-size: 17.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .lv-main .d { font-size: 12.5px; color: var(--ink-soft); line-height: 1.55; margin-top: 3px; }
+      .best {
+        font-size: 10.5px; font-weight: 800; color: var(--gold);
+        background: var(--gold-soft); border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+      }
+      .best.none { color: var(--ink-soft); background: var(--app-bg); border: 1px solid var(--line); }
+      .lv-arrow { font-size: 20px; color: var(--ink-soft); font-weight: 700; }
+      /* ===== クイズ ===== */
+      .q-head { padding: 16px 18px 0; }
+      .q-top { display: flex; align-items: center; gap: 10px; }
+      .quit {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink-soft);
+        border-radius: 999px; padding: 0 14px; font-size: 13px; font-weight: 700; min-height: 38px;
+      }
+      .q-count { font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-left: auto; }
+      .q-count b { color: var(--lav); font-size: 17px; }
+      .q-muni { font-size: 12px; font-weight: 800; color: var(--ink-soft); margin-top: 10px; }
+      .bar { height: 9px; background: var(--line); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+      .bar i { display: block; height: 100%; width: 0; background: var(--lav); border-radius: 999px; transition: width .35s ease; }
+      .q-body { padding: 18px; flex: 1; }
+      .cat-chip {
+        display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em;
+        color: var(--lav); background: var(--lav-soft); border-radius: 999px; padding: 4px 11px;
+      }
+      .q-text { font-size: 20px; font-weight: 800; line-height: 1.55; margin: 12px 0 20px; }
+      .choice {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        background: var(--card); border: 2px solid var(--line); border-radius: 16px;
+        padding: 13px 15px; margin-bottom: 11px; font-size: 16px; font-weight: 700; color: var(--ink);
+        transition: border-color .12s ease, background .12s ease, transform .1s ease;
+      }
+      .choice:active { transform: scale(.99); }
+      .choice .mark {
+        flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+        border: 2px solid var(--line); display: flex; align-items: center; justify-content: center;
+        font-size: 14px; font-weight: 900; color: var(--ink-soft); background: var(--app-bg);
+      }
+      .choice.right { border-color: var(--green); background: var(--green-soft); }
+      .choice.right .mark { background: var(--green); border-color: var(--green); color: #fff; }
+      .choice.wrong { border-color: var(--red); background: var(--red-soft); }
+      .choice.wrong .mark { background: var(--red); border-color: var(--red); color: #fff; }
+      .choice.dim { opacity: .55; }
+      .choice:disabled { cursor: default; }
+      .explain {
+        display: none; border-radius: 16px; padding: 14px 16px; margin-top: 4px;
+        font-size: 13.5px; line-height: 1.75;
+      }
+      .explain.show { display: block; animation: fadein .25s ease; }
+      .explain.ok { background: var(--green-soft); }
+      .explain.ng { background: var(--red-soft); }
+      .explain .h { font-weight: 900; font-size: 15px; margin-bottom: 4px; }
+      .explain.ok .h { color: var(--green); }
+      .explain.ng .h { color: var(--red); }
+      .q-foot { padding: 0 18px 22px; }
+      .next-btn {
+        width: 100%; border: none; border-radius: 999px; padding: 15px;
+        background: var(--lav); color: #fff; font-size: 16.5px; font-weight: 900; letter-spacing: .05em;
+        box-shadow: var(--shadow); display: none;
+      }
+      .next-btn.show { display: block; }
+      .next-btn:active { background: var(--lav-deep); }
+      /* ===== 結果 ===== */
+      .r-body { padding: 26px 18px 8px; text-align: center; flex: 1; }
+      .r-level { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--lav); }
+      .ring-wrap { position: relative; width: 168px; height: 168px; margin: 16px auto 6px; }
+      .ring-wrap svg { transform: rotate(-90deg); }
+      .ring-bg { stroke: var(--line); }
+      .ring-fg { stroke: var(--lav); stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+      .ring-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .ring-num .s { font-size: 46px; font-weight: 900; line-height: 1; }
+      .ring-num .s small { font-size: 20px; color: var(--ink-soft); font-weight: 800; }
+      .ring-num .l { font-size: 11.5px; color: var(--ink-soft); font-weight: 700; margin-top: 4px; letter-spacing: .1em; }
+      .r-title { font-size: 23px; font-weight: 900; margin: 10px 0 6px; line-height: 1.4; }
+      .r-msg { font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; margin: 0 auto 18px; max-width: 340px; }
+      .verdict {
+        display: inline-block; font-weight: 900; font-size: 14px; border-radius: 999px; padding: 7px 18px; margin-bottom: 14px;
+      }
+      .verdict.pass { background: var(--gold-soft); color: var(--gold); border: 1.5px solid var(--gold); }
+      .verdict.fail { background: var(--app-bg); color: var(--ink-soft); border: 1.5px solid var(--line); }
+      .cert-zone { display: none; text-align: left; margin-bottom: 18px; }
+      .cert-zone.show { display: block; }
+      .cert-zone label { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); margin: 0 2px 7px; }
+      .name-row { display: flex; gap: 9px; }
+      .name-row input {
+        flex: 1; min-width: 0; border: 2px solid var(--line); border-radius: 14px; background: var(--card);
+        padding: 12px 14px; font-size: 16px; font-family: inherit; color: var(--ink); min-height: 48px;
+      }
+      .name-row button {
+        border: none; border-radius: 14px; background: var(--lav); color: #fff;
+        font-weight: 900; font-size: 14.5px; padding: 0 18px; white-space: nowrap;
+      }
+      .cert {
+        display: none; position: relative; margin-top: 16px; border-radius: 14px;
+        background: #fffdf6; color: #33302a; border: 3px double #b8860b;
+        padding: 22px 20px 18px; text-align: center; overflow: hidden;
+      }
+      @media (prefers-color-scheme: dark) { .cert { background: #f7f1de; } }
+      .cert.show { display: block; animation: fadein .3s ease; }
+      .cert .c1 { font-size: 11px; letter-spacing: .34em; color: #8a6d1f; font-weight: 800; }
+      .cert h3 { margin: 8px 0 2px; font-size: 25px; font-weight: 900; letter-spacing: .12em; color: #33302a; }
+      .cert .grade { font-size: 15px; font-weight: 900; color: #8a6d1f; letter-spacing: .2em; }
+      .cert .who { font-size: 21px; font-weight: 900; margin: 14px 0 4px; border-bottom: 1.5px solid #d8c88f; display: inline-block; padding: 0 18px 5px; }
+      .cert .who small { font-size: 13px; font-weight: 700; }
+      .cert p { font-size: 12px; line-height: 1.8; color: #5c5546; margin: 10px 0 4px; }
+      .cert .date { font-size: 11.5px; color: #8a8271; margin-top: 8px; }
+      .stamp {
+        position: absolute; right: 16px; bottom: 14px; width: 66px; height: 66px; border-radius: 50%;
+        border: 3px solid rgba(192,69,61,.85); color: rgba(192,69,61,.9);
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        font-size: 11.5px; font-weight: 900; line-height: 1.35; letter-spacing: .08em;
+        transform: rotate(-11deg); background: rgba(255,255,255,.35);
+      }
+      .cert.show .stamp { animation: stampin .45s cubic-bezier(.2,2.2,.4,1) .25s both; }
+      @keyframes stampin { from { transform: rotate(-11deg) scale(2.1); opacity: 0; } to { transform: rotate(-11deg) scale(1); opacity: 1; } }
+      .r-actions { padding: 4px 18px 26px; display: flex; flex-direction: column; gap: 10px; }
+      .btn-main {
+        border: none; border-radius: 999px; padding: 15px; background: var(--lav); color: #fff;
+        font-size: 16px; font-weight: 900; box-shadow: var(--shadow); width: 100%;
+      }
+      .btn-sub {
+        border: 2px solid var(--line); border-radius: 999px; padding: 13px; background: var(--card); color: var(--ink);
+        font-size: 15px; font-weight: 800; width: 100%;
+      }
+      .resume-btn {
+        width: 100%; border: none; border-radius: 16px; padding: 14px 16px; margin: 0 0 12px;
+        background: var(--lav); color: #fff; font-size: 15px; font-weight: 900;
+        box-shadow: var(--shadow); text-align: left;
+      }
+      .master-banner {
+        background: var(--gold-soft); border: 1.5px solid var(--gold); color: var(--gold);
+        border-radius: 16px; padding: 12px 16px; font-weight: 900; font-size: 14.5px;
+        margin: 0 0 12px; text-align: center;
+      }
+      .muni-card .mp.resume { background: var(--lav-soft); color: var(--lav-deep); }
+      .best.pass { color: #fff; background: var(--green); }
+      .best.prog { color: var(--lav-deep); background: var(--lav-soft); }
+      .cert-actions { display: none; gap: 9px; margin-top: 12px; }
+      .cert-actions.show { display: flex; }
+      .cert-actions .btn-sub { flex: 1; width: auto; }
+      .master-zone {
+        display: none; text-align: left; border: 2px solid var(--gold); border-radius: 16px;
+        background: linear-gradient(180deg, var(--card), var(--gold-soft));
+        padding: 16px; margin-bottom: 18px;
+      }
+      .master-zone.show { display: block; }
+      .master-zone .mz-head { font-size: 16px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
+      .master-zone p { font-size: 13px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 12px; }
+      .master-zone .mz-share { margin-top: 9px; }
+      .reset-zone { text-align: center; padding: 2px 18px 10px; }
+      /* ===== 振り返り ===== */
+      .rev-head { padding: 16px 18px 4px; display: flex; align-items: center; gap: 10px; }
+      .rev-head h2 { font-size: 18px; font-weight: 900; margin: 0; }
+      .rev-list { padding: 12px 18px 26px; }
+      .rev-item { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 11px; }
+      .rev-item .rq { font-size: 14.5px; font-weight: 800; line-height: 1.6; }
+      .rev-item .ra { font-size: 13px; margin-top: 7px; line-height: 1.65; }
+      .rev-item .ra .ok { color: var(--green); font-weight: 900; }
+      .rev-item .ra .ng { color: var(--red); font-weight: 900; }
+      .rev-item .re { font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; margin-top: 6px; }
+      /* ===== ご意見・出題ミス報告 ===== */
+      .fb-entry {
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 20px;
+        padding: 16px; margin: 0 0 14px;
+      }
+      .fb-entry h2 { margin: 0 0 6px; font-size: 15px; font-weight: 900; }
+      .fb-entry p { margin: 0 0 12px; font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+      .fb-open-btn {
+        width: 100%; border: 1.5px solid var(--lav); background: var(--lav-soft); color: var(--lav-deep);
+        border-radius: 999px; padding: 12px; font-size: 14.5px; font-weight: 900;
+      }
+      .text-link-btn {
+        background: none; border: none; color: var(--ink-soft); font-size: 12.5px; font-weight: 700;
+        text-decoration: underline; text-underline-offset: 3px; min-height: 36px; padding: 4px 8px;
+      }
+      .q-report-wrap { text-align: center; margin-bottom: 6px; }
+      .rev-report {
+        margin-top: 10px; border: 1.5px solid var(--line); background: var(--app-bg); color: var(--ink-soft);
+        border-radius: 999px; padding: 0 13px; font-size: 12px; font-weight: 800; min-height: 36px;
+      }
+      .fb-body { padding: 14px 18px 26px; }
+      .fb-lead { font-size: 13.5px; line-height: 1.75; color: var(--ink-soft); margin: 0 2px 16px; }
+      .fb-lead strong { color: var(--ink); }
+      .field { margin-bottom: 14px; }
+      .field label { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); margin: 0 2px 7px; }
+      .field label .req { color: var(--red); font-weight: 900; }
+      .field select, .field input[type="text"], .field textarea {
+        width: 100%; border: 2px solid var(--line); border-radius: 14px; background: var(--card);
+        padding: 12px 14px; font-size: 15px; font-family: inherit; color: var(--ink);
+      }
+      .field textarea { line-height: 1.65; resize: vertical; }
+      .fb-note {
+        font-size: 12px; line-height: 1.75; color: var(--ink-soft);
+        background: var(--card); border: 1.5px dashed var(--line); border-radius: 14px;
+        padding: 12px 14px; margin: 2px 0 16px;
+      }
+      .fb-note a { color: var(--lav); font-weight: 800; }
+      .fb-error {
+        display: none; color: var(--red); background: var(--red-soft); border-radius: 12px;
+        padding: 10px 14px; font-size: 13px; font-weight: 700; line-height: 1.6; margin-bottom: 12px;
+      }
+      .fb-error.show { display: block; }
+      .fb-submit {
+        width: 100%; border: none; border-radius: 999px; padding: 15px;
+        background: var(--lav); color: #fff; font-size: 16px; font-weight: 900; letter-spacing: .04em;
+        box-shadow: var(--shadow);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ig-browser-banner" style="display:none;background:#fff3cd;border-bottom:2px solid #c9a227;color:#4a3b00;padding:12px 16px;font-size:13.5px;line-height:1.6;text-align:center;">
+      Instagramのアプリ内ブラウザで開いています。認定証の保存・シェアがうまく使えないことがあるので、リンクをコピーして、ブラウザ（ChromeやSafari）で開いてください。
+      <button id="ig-copy-link" style="display:block;margin:8px auto 0;background:#1e3a5f;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:14px;font-weight:700;cursor:pointer;">リンクをコピー</button>
+      <span id="ig-copy-done" style="display:none;color:#1e3a5f;font-weight:700;">コピーしました</span>
+    </div>
+    <script>
+// 問題データ: {cat, q, c:[選択肢], a:正解index, e:解説, src:出典（任意・未記入可）}。出典情報は各問の src に保持できる。
+      (function(){
+        if(/Instagram/i.test(navigator.userAgent)){
+          var b=document.getElementById('ig-browser-banner');
+          b.style.display='block';
+          document.getElementById('ig-copy-link').addEventListener('click',function(){
+            var url=location.href.split('#')[0];
+            function done(){document.getElementById('ig-copy-done').style.display='inline';}
+            if(navigator.clipboard&&navigator.clipboard.writeText){
+              navigator.clipboard.writeText(url).then(done,function(){fallback();});
+            }else{fallback();}
+            function fallback(){
+              var ta=document.createElement('textarea');
+              ta.value=url;document.body.appendChild(ta);ta.select();
+              try{document.execCommand('copy');done();}catch(e){}
+              document.body.removeChild(ta);
+            }
+          });
+        }
+      })();
+    </script>
+    <div class="stage">
+      <div class="app">
+
+        <!-- ===== ホーム：市町村を選ぶ ===== -->
+        <section class="screen on" id="scr-home">
+          <div class="hero">
+            <img id="hero-img" src="images/hero.jpg" alt="紅葉と実りの丘越しに初雪の十勝岳連峰を望む秋の景色（イメージ画像）" />
+            <div class="shade"></div>
+            <div class="hero-text">
+              <span class="kicker">FURANO KENTEI</span><span class="beta-badge">BETA版</span>
+              <h1>富良野検定</h1>
+              <p>富良野圏域6市町村、それぞれの検定ができました（BETA版：公開しながら改善中です）</p>
+              <p class="hero-photo" id="hero-photo">秋の景色 ― 紅葉</p>
+            </div>
+          </div>
+          <div class="pad">
+            <p class="lead">まずは<strong>市町村を選んで</strong>ください。各市町村ごとに<strong>3級・2級・1級・特級</strong>の4つの級があり、タップで即採点＆解説つきの3択クイズに挑戦できます。合格すると名前入りの認定証が発行されます。6市町村すべての特級を制覇したら、あなたは真の富良野圏域マスターです。</p>
+            <div class="sec-title">市町村を選ぶ <small>富良野圏域 6市町村</small></div>
+            <div id="resume-zone"></div>
+            <div id="master-banner"></div>
+            <div class="muni-grid" id="muni-list"></div>
+            <div class="howto">
+              <h2>受験のしかた</h2>
+              <ul>
+                <li>市町村を選ぶ → 級を選ぶ（3級→2級→1級→特級）の順に進みます</li>
+                <li>富良野市は各級10問、その他の市町村は各級8問・3択です</li>
+                <li>合格ラインは10問の級で8問以上、8問の級で6問以上（特級はそれぞれ9問・7問以上）</li>
+                <li>特級は各市町村の記録を掘る最終関門。満点の称号は「○○マスター」です</li>
+                <li>何度でも受験OK。ベストスコアと進行状況はこの端末のブラウザに保存され、途中から再開できます</li>
+              </ul>
+            </div>
+            <div class="fb-entry">
+              <h2>問題へのご意見・出題ミス</h2>
+              <p>「正解が違う気がする」「解説に誤りがある」「この問題はこうしたら」など、気づいたことがあれば教えてください。報告はメールで届き、内容を確認して、必要に応じて問題を修正します。</p>
+              <button class="fb-open-btn" id="home-report-btn" type="button">ご意見・出題ミスを報告する</button>
+            </div>
+          </div>
+          <div class="reset-zone"><button class="text-link-btn" id="reset-btn" type="button">保存した受験記録をリセットする</button></div>
+          <p class="foot-note">富良野イベント情報局が作った非公式の検定です（公式の資格ではありません）。<br />問題は各市町村の公式資料・ファーム富田公式・JR北海道・気象庁などの公開資料をもとに作成し、数字には時点と統計の種類を添えています。<br /><span id="foot-photo">画像：富良野の秋 ― 紅葉と実りの丘（イメージ画像）</span></p>
+        </section>
+
+        <!-- ===== 市町村トップ：級を選ぶ ===== -->
+        <section class="screen" id="scr-muni">
+          <div class="m-head">
+            <button class="back-btn" id="m-back" type="button">← 市町村を選ぶ</button>
+          </div>
+          <div class="m-band" id="m-band">
+            <div class="mk" id="m-kana"></div>
+            <h2 id="m-name"></h2>
+            <p id="m-tag"></p>
+          </div>
+          <div class="fact-box"><dl id="m-facts"></dl></div>
+          <div class="lv-wrap">
+            <div class="sec-title">級を選ぶ <small>3級 → 特級</small></div>
+            <div id="level-list"></div>
+          </div>
+          <p class="foot-note" id="m-foot"></p>
+        </section>
+
+        <!-- ===== クイズ ===== -->
+        <section class="screen" id="scr-quiz">
+          <div class="q-head">
+            <div class="q-top">
+              <button class="quit" id="quit-btn" type="button">← やめる</button>
+              <span class="q-count"><b id="q-now">1</b> / <span id="q-total">10</span> 問</span>
+            </div>
+            <div class="q-muni" id="q-muni"></div>
+            <div class="bar"><i id="q-bar"></i></div>
+          </div>
+          <div class="q-body">
+            <span class="cat-chip" id="q-cat"></span>
+            <p class="q-text" id="q-text"></p>
+            <div id="q-choices"></div>
+            <div class="explain" id="q-explain">
+              <div class="h" id="q-explain-h"></div>
+              <div id="q-explain-t"></div>
+            </div>
+          </div>
+          <div class="q-foot">
+            <div class="q-report-wrap">
+              <button class="text-link-btn" id="q-report-btn" type="button">この問題について報告する（ご意見・出題ミス）</button>
+            </div>
+            <button class="next-btn" id="next-btn" type="button">次の問題へ →</button>
+          </div>
+        </section>
+
+        <!-- ===== 結果 ===== -->
+        <section class="screen" id="scr-result">
+          <div class="r-body">
+            <div class="r-level" id="r-level"></div>
+            <div class="ring-wrap">
+              <svg width="168" height="168" viewBox="0 0 168 168">
+                <circle class="ring-bg" cx="84" cy="84" r="74" fill="none" stroke-width="13" />
+                <circle class="ring-fg" id="ring" cx="84" cy="84" r="74" fill="none" stroke-width="13"
+                        stroke-dasharray="464.96" stroke-dashoffset="464.96" />
+              </svg>
+              <div class="ring-num">
+                <div class="s"><span id="r-score">0</span><small> / <span id="r-total">10</span></small></div>
+                <div class="l">正解数</div>
+              </div>
+            </div>
+            <div><span class="verdict" id="r-verdict"></span></div>
+            <div class="r-title" id="r-title"></div>
+            <p class="r-msg" id="r-msg"></p>
+            <div class="cert-zone" id="cert-zone">
+              <label for="name-input">認定証に名前を入れる（任意）</label>
+              <div class="name-row">
+                <input id="name-input" type="text" maxlength="20" placeholder="名前を入力" autocomplete="off" />
+                <button id="cert-btn" type="button">認定証を発行</button>
+              </div>
+              <div class="cert" id="cert">
+                <div class="c1">FURANO KENTEI CERTIFICATE</div>
+                <h3 id="cert-title">富良野検定 認定証</h3>
+                <div class="grade" id="cert-grade"></div>
+                <div><span class="who"><span id="cert-name"></span> <small>殿</small></span></div>
+                <p id="cert-body">右の者は、富良野検定において優秀な成績を収め、<br />富良野の知識を有することをここに認定します。</p>
+                <div class="date" id="cert-date"></div>
+                <div class="stamp" id="cert-stamp">富良野<br />検定<br />認定</div>
+              </div>
+              <div class="cert-actions" id="cert-actions">
+                <button class="btn-sub" id="cert-dl-btn" type="button">認定証を画像で保存</button>
+                <button class="btn-sub" id="cert-share-btn" type="button">認定証をシェア</button>
+              </div>
+            </div>
+            <div class="master-zone" id="master-zone">
+              <div class="mz-head">👑 全市町村・全級 制覇！</div>
+              <p>6市町村すべての検定で、3級・2級・1級・特級の全級に合格しました。特別な「制覇証書」を画像で発行できます。</p>
+              <label for="master-name-input" style="display:block;font-size:12.5px;font-weight:800;color:var(--ink-soft);margin:0 2px 7px;">制覇証書に名前を入れる（任意）</label>
+              <div class="name-row">
+                <input id="master-name-input" type="text" maxlength="20" placeholder="名前を入力" autocomplete="off" />
+                <button id="master-dl-btn" type="button">画像で保存</button>
+              </div>
+              <button class="btn-sub mz-share" id="master-share-btn" type="button">制覇証書をシェア</button>
+            </div>
+          </div>
+          <div class="r-actions">
+            <button class="btn-main" id="retry-btn" type="button">もう一度挑戦する</button>
+            <button class="btn-sub" id="review-btn" type="button">答え合わせを見る</button>
+            <button class="btn-sub" id="muni-btn" type="button">級の選択にもどる</button>
+            <button class="btn-sub" id="home-btn" type="button">市町村の選択にもどる</button>
+            <button class="btn-sub" id="result-report-btn" type="button">問題へのご意見・出題ミスを報告する</button>
+          </div>
+        </section>
+
+        <!-- ===== 振り返り ===== -->
+        <section class="screen" id="scr-review">
+          <div class="rev-head">
+            <button class="quit" id="rev-back" type="button">← 結果にもどる</button>
+            <h2>答え合わせ</h2>
+          </div>
+          <div class="rev-list" id="rev-list"></div>
+        </section>
+
+        <!-- ===== ご意見・出題ミス報告 ===== -->
+        <section class="screen" id="scr-feedback">
+          <div class="rev-head">
+            <button class="quit" id="fb-back" type="button">← もどる</button>
+            <h2>ご意見・出題ミスの報告</h2>
+          </div>
+          <div class="fb-body">
+            <p class="fb-lead">出題ミスの指摘も、問題や解説へのご意見も歓迎します。書いて送信すると<strong>メールアプリが開き</strong>、宛先 <strong>furanoevent@muse.ai</strong> へ報告メールを送れます。届いた報告は受け取り担当が内容を確認し、事実関係を調べたうえで、必要に応じて問題・解説を修正します。</p>
+            <div class="fb-error" id="fb-error"></div>
+            <div class="field">
+              <label for="fb-type">報告の種類</label>
+              <select id="fb-type">
+                <option value="出題ミス（正解・選択肢の誤り）">出題ミス（正解・選択肢の誤り）</option>
+                <option value="問題文・解説の誤り、わかりにくさ">問題文・解説の誤り、わかりにくさ</option>
+                <option value="ご意見・ご感想">ご意見・ご感想</option>
+                <option value="その他">その他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fb-muni">対象の検定（市町村）</label>
+              <select id="fb-muni"></select>
+            </div>
+            <div class="field">
+              <label for="fb-grade">級</label>
+              <select id="fb-grade">
+                <option value="">指定なし</option>
+                <option value="3級">3級</option>
+                <option value="2級">2級</option>
+                <option value="1級">1級</option>
+                <option value="特級">特級</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fb-qnum">問題番号</label>
+              <input id="fb-qnum" type="text" maxlength="20" placeholder="例：第3問（わからなければ空欄でOK）" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="fb-qtext">対象の問題文</label>
+              <textarea id="fb-qtext" rows="3" maxlength="500" placeholder="問題から報告すると自動で入ります。手入力でもOKです。"></textarea>
+            </div>
+            <div class="field">
+              <label for="fb-body-text">内容 <span class="req">＊必須</span></label>
+              <textarea id="fb-body-text" rows="6" maxlength="2000" placeholder="例：正解は○○ではなく△△ではないでしょうか。根拠は○○の資料です。／解説の年号が違うと思います。など、気づいたことをそのまま書いてください。"></textarea>
+            </div>
+            <div class="field">
+              <label for="fb-name">お名前・連絡先（任意）</label>
+              <input id="fb-name" type="text" maxlength="60" placeholder="確認結果の連絡を希望する場合のみ" autocomplete="off" />
+            </div>
+            <p class="fb-note">送信ボタンを押すと、お使いのメールアプリが開きます（このページ自体に書き込みが保存されることはありません）。メールアプリが開かない場合は、<a href="mailto:furanoevent@muse.ai">furanoevent@muse.ai</a> 宛に直接メールをお送りください。その際、検定名・級・問題番号を添えていただけると確認が早くなります。</p>
+            <button class="fb-submit" id="fb-submit" type="button">メールで報告を送る</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+      var GRADES = [
+        { id: "l3", grade: "3級", name: "初級", badgeCls: "b3",
+          desc: "入り口の級。観光で出会う、その町の顔から。" },
+        { id: "l2", grade: "2級", name: "中級", badgeCls: "b2",
+          desc: "日付や固有名詞がカギになる中級編。" },
+        { id: "l1", grade: "1級", name: "上級", badgeCls: "b1",
+          desc: "地元民でも唸る上級編。数字と年号が効いてきます。" },
+        { id: "lS", grade: "特級", name: "最終関門", badgeCls: "bS", special: true,
+          desc: "その町の記録を掘る最終関門。合格ラインは高め、満点の称号はマスター。" }
+      ];
+      function passLineFor(lv) {
+        var total = lv.questions.length;
+        if (lv.special) return total >= 10 ? 9 : 7;
+        return total >= 10 ? 8 : 6;
+      }
+      var MUNIS = [];
+
+      /* ================= 富良野市 ================= */
+      MUNIS.push({
+        id: "furano", name: "富良野市", short: "富良野", quizName: "富良野検定",
+        kana: "FURANO CITY", tagline: "へそ・ラベンダー・北の国から。北海道の真ん中の市。",
+        accent: "#6a4bc4", accentSoft: "#ece5fb", accentDeep: "#4a2f96",
+        facts: [
+          ["人口（2025年国勢調査）", "19,274人"],
+          ["人口ピーク", "1965年国勢調査で36,627人"],
+          ["面積", "600.71km²（約7割が山林）"],
+          ["市の花", "エゾムラサキツツジ"]
+        ],
+        titlesByGrade: {
+          l3: ["へそ入門者", "富良野ビギナー", "富良野ファン見習い", "富良野通の卵", "へその申し子"],
+          l2: ["富良野ビギナー", "富良野ファン", "富良野通", "富良野博士の弟子", "歩く富良野事典"],
+          l1: ["富良野ファン", "富良野通", "富良野博士", "富良野の生き字引", "富良野マイスター"],
+          lS: ["富良野通", "富良野博士", "富良野の生き字引", "富良野マイスター", "富良野マスター"]
+        },
+        levels: {
+          l3: [
+            { cat: "地理", q: "富良野が「北海道のへそ」と呼ばれるのは、なぜでしょう？",
+              c: ["北海道で一番面積が小さいから", "北海道のほぼ真ん中にあるから", "おへその形をした山があるから"], a: 1,
+              e: "富良野市は北海道のほぼ中央に位置します。そのことから「北海道のへそ」と呼ばれています。" },
+            { cat: "ドラマ", q: "ドラマ『北の国から』の舞台になった地区は？",
+              c: ["山部", "麓郷", "東山"], a: 1,
+              e: "倉本聰脚本の『北の国から』（1981年〜）の舞台は富良野市の麓郷（ろくごう）。黒板五郎一家が暮らした地です。" },
+            { cat: "マンガ", q: "『キャプテン翼』の松山光の出身地は？",
+              c: ["帯広市", "旭川市", "富良野市"], a: 2,
+              e: "松山光は富良野出身。富良野市内には『キャプテン翼』のデザインマンホールも設置されています。" },
+            { cat: "自然", q: "富良野市内のラベンダー畑の見頃は、例年いつ頃？",
+              c: ["5月下旬", "7月中旬", "9月上旬"], a: 1,
+              e: "富良野市内のラベンダーも例年7月中旬が見頃のピーク。島ノ下のハイランドふらの「ラベンダーの森」（約3ha、市内最大級とされます）などが紫に染まります。なお有名なファーム富田は、お隣の中富良野町にあります。" },
+            { cat: "祭り", q: "北海へそ祭りで、踊り手たちがお腹に描くものは？",
+              c: ["富良野の地図", "顔", "ラベンダーの花"], a: 1,
+              e: "へそ祭りの名物は、お腹に顔を描いた「図腹（ずっぱら）踊り」。おへそを口に見立てて踊ります。" },
+            { cat: "食", q: "富良野のご当地グルメといえば？",
+              c: ["富良野オムカレー", "富良野ラーメン", "富良野ジンギスカン"], a: 0,
+              e: "「富良野オムカレー」は、地元食材にこだわった富良野のご当地グルメ。小さな旗が立っているのも名物です。" },
+            { cat: "スキー", q: "富良野スキー場の今季（2026-27シーズン）のオープン予定日は？",
+              c: ["11月21日", "11月28日", "12月5日"], a: 1,
+              e: "今季の富良野スキー場は11月28日オープン予定。雪の状況で変わることがあるので、行く前に公式情報で確認を。" },
+            { cat: "地理", q: "富良野の市街地の近くを流れる大きな川は？",
+              c: ["十勝川", "釧路川", "空知川"], a: 2,
+              e: "富良野盆地を流れるのは空知川。下流で石狩川に合流する、石狩川水系の一級河川です。" },
+            { cat: "まちネタ", q: "富良野チーズ工房で配布されている、コレクターに人気のカードは？",
+              c: ["マンホールカード", "トレーディングカード", "図書カード"], a: 0,
+              e: "富良野チーズ工房では2026年7月31日からマンホールカードを配布中。デザインは『キャプテン翼』のデザインマンホールです。" },
+            { cat: "食", q: "「ふらのワイン」をつくっている施設の名前は？",
+              c: ["ふらのワイナリー", "ふらのブドウ園", "へそワイン工場"], a: 0,
+              e: "「ふらのワイナリー」は富良野市ぶどう果樹研究所が運営する市営のワイン工場。見学や試飲ができます。" }
+          ],
+          l2: [
+            { cat: "祭り", q: "北海へそ祭りが毎年開かれる日程は？",
+              c: ["7月第3土日", "7月28日・29日", "8月1日・2日"], a: 1,
+              e: "北海へそ祭りは毎年7月28日・29日の固定開催。「北海道のへそ」富良野の、真夏の一大イベントです。" },
+            { cat: "マンガ", q: "松山光の必殺シュートの名前は？",
+              c: ["イーグルショット", "ファルコンシュート", "スカイラブハリケーン"], a: 0,
+              e: "低く鋭く滑空する「イーグルショット」が松山光の代名詞。ちなみに新田瞬の必殺技は「隼シュート」、立花兄弟の技は「スカイラブハリケーン」です。" },
+            { cat: "ドラマ", q: "『北の国から』の主人公一家の姓は？",
+              c: ["田中", "黒板", "中島"], a: 1,
+              e: "東京から麓郷へ移り住んだ黒板五郎と、純・蛍の兄妹。五郎を演じたのは田中邦衛さんです。" },
+            { cat: "地名", q: "富良野の地名の由来とされるアイヌ語「フラヌイ」の意味は？",
+              c: ["硫黄臭い火炎の土地", "紫の花が咲く野原", "清らかな川が流れる所"], a: 0,
+              e: "「富良野」はアイヌ語の「フラヌイ」に由来し、「硫黄臭い火炎の土地」という意味とされます。十勝岳の硫黄の臭いや噴気にちなむ名で、今のラベンダーの香りのイメージとは正反対の語源です。市内には今も「フラヌイ温泉」の名が残っています。" },
+            { cat: "食", q: "富良野オムカレーの上に立っているものは？",
+              c: ["ラベンダーの花", "小さな旗", "ゆで卵"], a: 1,
+              e: "富良野オムカレーのシンボルは、オムライスに刺さった小さな旗。地元産の食材を使うことなどがルールになっています。" },
+            { cat: "交通", q: "JR富良野線は、富良野駅からどこまで走っている？",
+              c: ["札幌駅", "旭川駅", "新得駅"], a: 1,
+              e: "富良野線は富良野〜旭川間を結ぶ路線。美瑛の丘めぐりの足としても使われます。" },
+            { cat: "食", q: "「ふらのワイン」の市販が始まったのは何年？",
+              c: ["1972年", "1978年", "1983年"], a: 1,
+              e: "市販開始は1978年。1972年に市がぶどう果樹研究所を設置し、1976年に清水山へワイナリーを建設して醸造を本格化、1978年から「ふらのワイン」が市販されました。1983年はふらのチーズ工場の年です。" },
+            { cat: "スキー", q: "富良野スキー場で過去に開催された国際大会は？",
+              c: ["アルペンスキー・ワールドカップ", "スキージャンプ・ワールドカップ", "ノルディック世界選手権"], a: 0,
+              e: "富良野スキー場はアルペンスキーのワールドカップを複数回開催した実績のある、国際格式のゲレンデです。" },
+            { cat: "スポット", q: "森の中のクラフトショップが並ぶ「ニングルテラス」があるのは？",
+              c: ["富良野チーズ工房の隣", "新富良野プリンスホテルの森", "富良野駅前"], a: 1,
+              e: "ニングルテラスは新富良野プリンスホテルの敷地の森の中。倉本聰の作品に登場する小人「ニングル」が名前の由来です。" },
+            { cat: "ドラマ", q: "『北の国から』の脚本を手がけたのは？",
+              c: ["三谷幸喜", "倉本聰", "山田太一"], a: 1,
+              e: "脚本は富良野に移住した倉本聰。富良野塾や富良野演劇工場など、富良野の文化そのものにも深く関わっています。" }
+          ],
+          l1: [
+            { cat: "ドラマ", q: "『北の国から』で黒板五郎を演じた俳優は？",
+              c: ["田中邦衛", "緒形拳", "高倉健"], a: 0,
+              e: "五郎さんといえば田中邦衛。麓郷の森には五郎が建てた「石の家」などが今も残り、訪れることができます。" },
+            { cat: "行政", q: "富良野市が属する振興局は？",
+              c: ["空知総合振興局", "上川総合振興局", "十勝総合振興局"], a: 1,
+              e: "富良野市は上川総合振興局の管内。旭川市や美瑛町などと同じ圏域です。" },
+            { cat: "地理", q: "空知川は下流でどの川に合流する？",
+              c: ["十勝川", "天塩川", "石狩川"], a: 2,
+              e: "空知川は滝川市付近で石狩川に合流します。名前は「空知」でも、富良野を流れる川です。" },
+            { cat: "ドラマ", q: "ドラマ『優しい時間』の舞台となったカフェの名前は？",
+              c: ["森の時計", "風の音", "丘の上"], a: 0,
+              e: "『優しい時間』（2005年）の舞台は麓郷のカフェ「森の時計」。倉本聰脚本、二宮和也さん出演のドラマです。" },
+            { cat: "まちネタ", q: "富良野の『キャプテン翼』デザインマンホール第1弾（2025年10月設置）のモチーフになったのは、原作コミックス何巻の表紙？",
+              c: ["7巻", "20巻", "37巻"], a: 1,
+              e: "第1弾は20巻の表紙がモチーフで、富良野チーズ工房に設置。第2弾は7巻表紙で、ふらのワイン工場側に置かれています。" },
+            { cat: "行政", q: "富良野市が市制を施行したのは何年？",
+              c: ["1956年", "1966年", "1976年"], a: 1,
+              e: "1966年5月1日、富良野町と山部町が合併して富良野市が誕生しました（道内29番目の市）。1956年は、その前に富良野町が東山村と合併した年です。十勝岳は富良野市から望めますが、山自体は上富良野町と美瑛町にまたがります。" },
+            { cat: "ドラマ", q: "麓郷に残る、黒板五郎が廃材で建てた家として有名なのは？",
+              c: ["石の家", "拾ってきた家", "丸太の家"], a: 1,
+              e: "「拾ってきた家」は、五郎が拾い集めた廃材で建てた家。麓郷に残る五郎の家の一つで、ドラマの世界を今に伝えています。石の家は石を積み上げて建てた別の家です。" },
+            { cat: "祭り", q: "北海へそ祭りが始まった年は？",
+              c: ["1969年", "1979年", "1989年"], a: 0,
+              e: "北海へそ祭りは1969年にスタート。「北海道の中心＝へそ」を打ち出した、半世紀以上の歴史ある祭りです。" },
+            { cat: "スキー", q: "富良野スキー場のゲレンデは、富良野ゾーンと、もうひとつ何ゾーン？",
+              c: ["へそゾーン", "北の峰ゾーン", "麓郷ゾーン"], a: 1,
+              e: "富良野スキー場は「富良野ゾーン」と「北の峰ゾーン」の2エリア構成。市街地から近いのが自慢です。" },
+            { cat: "文化", q: "演劇人を育てる「富良野塾」を創設したのは？",
+              c: ["倉本聰", "蜷川幸雄", "坂元裕二"], a: 0,
+              e: "富良野塾は1984年に倉本聰が創設した俳優・脚本家の養成所。富良野演劇工場を拠点に活動しました。" }
+          ],
+          lS: [
+            { cat: "歴史", q: "富良野小学校の校庭で「北海道中心標」が建立され、観測標が市指定文化財第2号になったのは何年？",
+              c: ["1956年", "1971年", "1981年"], a: 1,
+              e: "1971年7月13日。もとの観測標の台座は1914年に富良野尋常小学校（現・富良野小学校）校庭へ設置されたもので、1956年に「北海道中央経緯度観測標」と名付けられて北海道文化財百選に入選。1971年に市指定文化財となり中心標が建立され、今は北海道中心標公園として整えられています。" },
+            { cat: "文化", q: "2010年に閉塾した「富良野塾」から巣立った塾生は、全部で何人？",
+              c: ["175人", "275人", "375人"], a: 2,
+              e: "375人。1984年に倉本聰が開いた富良野塾は、農作業や共同生活を通して俳優とシナリオライターを育て、2010年の閉塾までに375人が巣立ちました。後進の活動は富良野GROUPへ継承されています。" },
+            { cat: "まちネタ", q: "富良野の『キャプテン翼』デザインマンホール第1弾が設置されている場所は？",
+              c: ["富良野駅前", "富良野チーズ工房", "ふらのワイン工場"], a: 1,
+              e: "第1弾（2025年10月）は富良野チーズ工房。郊外の施設をあえて選んだのがポイントで、ふらのワイン工場側の第2弾（2026年10月）と合わせて市内を結ぶ仕掛けになっています。" },
+            { cat: "まちネタ", q: "マンホールカードの配布が始まったのはいつ？",
+              c: ["2026年4月1日", "2026年7月31日", "2026年10月1日"], a: 1,
+              e: "マンホールカードは2026年7月31日から、富良野チーズ工房で配布開始。デザインは第1弾のデザインマンホールです。" },
+            { cat: "歴史", q: "富良野開拓の起点とされ、1897年に扇山地区へ入植した中村千幹の出身地は？",
+              c: ["福岡県", "三重県", "兵庫県"], a: 0,
+              e: "福岡県出身の中村千幹らが1897年に現在の扇山地区へ入植したことが、富良野市公式の沿革が示す「本市の開拓」の始まりです。三重県からの団体入植は、お隣・上富良野の開拓の起点とされる話です。" },
+            { cat: "産業", q: "1983年にふらの農産公社が設立されチーズ工場がオープンしたとき、第1号製品となった日本初のワイン入りチーズの名前は？",
+              c: ["ワインチェダー", "ふらのカマンベール", "へそチーズ"], a: 0,
+              e: "「ワインチェダー」です。1983年、市が富良野農協に呼びかけて第3セクター「ふらの農産公社」を設立し、チーズ工場がオープン。第1号製品は富良野市と酪農学園大学が開発した、日本初のワイン入りチーズでした。" },
+            { cat: "スキー", q: "富良野スキー場でアルペンスキー・ワールドカップは、1995年までに全部で何回開催された？",
+              c: ["5回", "10回", "15回"], a: 1,
+              e: "全部で10回（大会の回数）。開催年は1977・1979・1981・1983・1985・1986・1987・1989・1991・1995年で、FIS公式記録とふらの観光協会の年表「1995年まで10回開催」が一致します。市内の富良野スキー場だけの記録です。" },
+            { cat: "交通", q: "JR根室本線の富良野〜新得間が廃止され、富良野駅が終着駅になったのは何年？",
+              c: ["2016年", "2020年", "2024年"], a: 2,
+              e: "2024年4月1日に81.7km区間が廃止され（最終運行は3月31日）、富良野駅は根室本線・富良野線の終着駅になりました。背景には2016年の台風被害による東鹿越〜新得間の長期不通もありました。国設南ふらのスキー場は南富良野町の施設なので、南富良野検定の題材です。" },
+            { cat: "行政", q: "1973年に制定された富良野市のシンボルで、2種類あるのはどれ？",
+              c: ["市の花", "市の木", "市の鳥"], a: 1,
+              e: "市の木です。1973年9月14日制定で、花＝エゾムラサキツツジ、木＝イチイとホオノキの2種、鳥＝クマゲラ、獣＝エゾリス。「市の木だけ2つある」のが富良野市のひっかけポイントです。なお「占冠（しむかっぷ）」の読みは占冠検定の題材です。" },
+            { cat: "文化", q: "2000年にオープンした富良野演劇工場は、全国初の何とされる劇場？",
+              c: ["公設民営劇場", "国立劇場", "歌舞伎専用劇場"], a: 0,
+              e: "全国初の公設民営劇場です。富良野市が建設し、NPO法人ふらの演劇工房が管理・運営。設計段階から倉本聰や照明・音響のプロが参加した「創り手のための劇場」として、2000年10月にオープンしました。" }
+          ]
+        }
+      });
+
+      /* ================= 美瑛町 ================= */
+      MUNIS.push({
+        id: "biei", name: "美瑛町", short: "美瑛", quizName: "美瑛検定",
+        kana: "BIEI TOWN", tagline: "パッチワークの丘と青い池。写真家を魅了し続ける丘のまち。",
+        accent: "#2f7fa8", accentSoft: "#e0eef6", accentDeep: "#1d5a7a",
+        facts: [
+          ["人口（2025年国勢調査）", "9,327人"],
+          ["人口ピーク", "1960年国勢調査で21,743人"],
+          ["見どころ", "青い池・白金温泉・パッチワークの丘"],
+          ["町名の由来", "アイヌ語「ピイエ（油ぎった川）」"]
+        ],
+        titles: ["丘の散歩者", "丘のファン", "丘の通", "歩く美瑛事典", "美瑛マスター"],
+        levels: {
+          l3: [
+            { cat: "景観", q: "美瑛の畑がモザイクのように広がる景観の呼び名は？",
+              c: ["パッチワークの丘", "ラベンダーの丘", "へその丘"], a: 0,
+              e: "波状丘陵に畑が広がる「パッチワークの丘」が美瑛の代名詞。火砕流台地が侵食されてできた地形が土台です。" },
+            { cat: "スポット", q: "水面が青く見えることで世界的に有名になった池は？",
+              c: ["青い池", "白い池", "緑の池"], a: 0,
+              e: "白金地区の「青い池」。立ち枯れたカラマツと青い水面のコントラストが人気です。" },
+            { cat: "温泉", q: "青い池の近くにある温泉地は？",
+              c: ["白金温泉", "十勝岳温泉", "吹上温泉"], a: 0,
+              e: "白金温泉は1950年に開湯。十勝岳登山と結びついた、美瑛の観光の起点です。" },
+            { cat: "景観", q: "CMで有名になった、丘のポプラの木の愛称は？",
+              c: ["ケンとメリーの木", "セブンスターの木", "マイルドセブンの木"], a: 0,
+              e: "「ケンとメリーの木」は1972年に日産スカイラインのCMに登場したポプラ。丘のシンボルツリーの先駆けです。" },
+            { cat: "人物", q: "美瑛の丘を撮り続け、全国に知らしめた風景写真家は？",
+              c: ["前田真三", "土門拳", "木村伊兵衛"], a: 0,
+              e: "前田真三は1971年に美瑛の丘と出合い、以後撮り続けました。写真集や企業広告を通じて「美瑛の丘」が広まりました。" },
+            { cat: "交通", q: "美瑛町の玄関口となるJR富良野線の駅は？",
+              c: ["美瑛駅", "美馬牛駅", "上富良野駅"], a: 0,
+              e: "美瑛駅は1899年に開業。駅を中心に市街地が形成されました。" },
+            { cat: "食・産業", q: "2007年にオープンした、美瑛の農産物のブランド・直売拠点は？",
+              c: ["美瑛選果", "美瑛市場", "丘の駅"], a: 0,
+              e: "「美瑛選果」は農産物のショールームとして2007年にオープン。美瑛の畑作ブランド化の拠点です。" },
+            { cat: "地理", q: "青い池がある川は？",
+              c: ["美瑛川", "富良野川", "空知川"], a: 0,
+              e: "青い池は美瑛川本流の堰堤に水が溜まってできた池です。" }
+          ],
+          l2: [
+            { cat: "行政", q: "美瑛村が神楽村から分かれて成立したのは何年？",
+              c: ["1894年", "1900年", "1915年"], a: 1,
+              e: "1900年6月1日に美瑛村が成立（戸長役場開庁）。開村時は297戸・1,197人でした。" },
+            { cat: "行政", q: "美瑛町が町制を施行したのは何年？",
+              c: ["1923年", "1940年", "1955年"], a: 1,
+              e: "1940年4月1日に町制を施行し、美瑛町となりました。" },
+            { cat: "地名", q: "町名「美瑛」のもとになったアイヌ語「ピイエ」の意味は？",
+              c: ["油ぎった川・濁った川", "静かで平和な川", "硫黄のにおいのする川"], a: 0,
+              e: "「ピイエ」は「油ぎった川、濁った川」の意。どこを掘っても濁水が湧く土地柄に由来すると町の資料は説明します。" },
+            { cat: "スポット", q: "青い池がAppleのコンピュータの壁紙に採用され、世界的に知られるようになったのは何年？",
+              c: ["2005年", "2012年", "2018年"], a: 1,
+              e: "2012年にAppleが青い池の写真を壁紙に採用し、知名度が世界規模に拡大しました（美瑛町観光協会の年表）。" },
+            { cat: "温泉", q: "白金温泉が開湯したのは何年？",
+              c: ["1935年", "1950年", "1962年"], a: 1,
+              e: "白金温泉は1950年に湧出し旅館営業を開始。「農業と観光のまち」への歩みが始まりました。" },
+            { cat: "人物", q: "前田真三が美瑛・上富良野の丘を初めて訪れたのは何年？",
+              c: ["1965年", "1971年", "1980年"], a: 1,
+              e: "1971年7月12日、日本列島縦断撮影旅行の帰路に初めて訪れたと観光協会は伝えます。" },
+            { cat: "文化", q: "前田真三の写真ギャラリー「拓真館」が開館したのは何年？",
+              c: ["1977年", "1987年", "1997年"], a: 1,
+              e: "拓真館は1987年7月、旧千代田小学校跡地に開館。最盛期には年20万人以上が訪れました。" },
+            { cat: "文化", q: "「日本で最も美しい村」連合が設立されたのは何年、どこで？",
+              c: ["2000年・札幌市", "2005年・美瑛町", "2010年・京都市"], a: 1,
+              e: "2005年10月4日、浜田哲町長（当時）の呼びかけで、美瑛町を含む7町村が美瑛町で設立総会を開きました。美瑛は発起人の町です。" }
+          ],
+          l1: [
+            { cat: "交通", q: "美瑛駅が開業したのは何年？",
+              c: ["1899年", "1905年", "1913年"], a: 0,
+              e: "1899年9月、十勝線（現・JR富良野線）の美瑛―旭川間が開通し美瑛駅が開業しました。" },
+            { cat: "開拓", q: "美瑛の入植者第一号とされ、旭農場を創設した人物は？",
+              c: ["小林直三郎", "中村千幹", "富田徳馬"], a: 0,
+              e: "1894年9月、兵庫県出身の小林直三郎が旭地区に入植し旭農場を創設したとされます。" },
+            { cat: "景観", q: "「ケンとメリーの木」が登場したCMは、何のCMで何年？",
+              c: ["1972年・日産スカイライン", "1980年・トヨタ・カローラ", "1990年・スバル・レガシィ"], a: 0,
+              e: "1972年、日産スカイラインのCMに丘のポプラが登場。丘のシンボルツリーの先駆けとなりました。" },
+            { cat: "スポット", q: "青い池ができたきっかけとなった工事は？",
+              c: ["ダム建設", "1988年噴火後の火山泥流対策の堰堤工事", "温泉掘削工事"], a: 1,
+              e: "1988年の十勝岳噴火後の泥流対策として美瑛川に築かれた堰堤の一つに水が溜まり、偶発的にできた人造池です（1989年着工・完成）。" },
+            { cat: "自然", q: "青い池の水が青く見える理由とされる物質は？",
+              c: ["コロイド状の水酸化アルミニウム", "藍藻の色素", "硫黄の成分"], a: 0,
+              e: "水中のコロイド状水酸化アルミニウムが光を散乱させて青く見えるとされます。立ち枯れたカラマツが景観を作っています。" },
+            { cat: "自然", q: "美瑛町と上富良野町の「十勝岳ジオパーク」が日本ジオパークに認定されたのは何年？",
+              c: ["2015年", "2022年", "2025年"], a: 1,
+              e: "2022年1月28日に認定。波状丘陵の農業景観と活火山との共生が評価されました。" },
+            { cat: "データ", q: "美瑛町の人口は、2025年国勢調査で何人？",
+              c: ["8,152人", "9,327人", "10,348人"], a: 1,
+              e: "2025年国勢調査では9,327人（2020年比−3.5％）。ピーク時の4割強まで減少しています。" },
+            { cat: "文化", q: "美瑛町観光協会が結成されたのは何年？",
+              c: ["1945年", "1951年", "1971年"], a: 1,
+              e: "1951年に結成され、組織的な観光振興が始まりました。" }
+          ],
+          lS: [
+            { cat: "データ", q: "美瑛町の人口ピークは、国勢調査で何年・何人？",
+              c: ["1955年・19,842人", "1960年・21,743人", "1965年・20,105人"], a: 1,
+              e: "国勢調査ベースのピークは1960年の21,743人。住民基本台帳のピーク（1959年・22,391人）とは別統計なので混同注意です。" },
+            { cat: "開拓", q: "1900年の開村当時、美瑛村の戸数と人口は？",
+              c: ["150戸・820人", "297戸・1,197人", "512戸・2,340人"], a: 1,
+              e: "分村・開庁時は297戸1,197人でした（美瑛町「びえいの都市建設 2024」）。" },
+            { cat: "行政", q: "美瑛の一級町村制の施行年は、町の公式資料同士で食い違っていましたが、調査で確定したのは？",
+              c: ["1921年（大正10年）", "1923年（大正12年）4月1日", "1925年（大正14年）"], a: 1,
+              e: "1923年4月1日で確定。1921年説は同一系列の資料内での転用誤記でした。" },
+            { cat: "災害", q: "1988〜89年の十勝岳噴火で、白金地区の住民27人が送った避難生活の長さは？",
+              c: ["30日間", "87日間", "127日間"], a: 2,
+              e: "避難命令の解除（1989年5月1日）まで127日間。死者は出ませんでした（美瑛町公式記録）。" },
+            { cat: "災害", q: "1926年の大正泥流で、美瑛川流域の死者・行方不明者は何人？（全体は144人）",
+              c: ["7人", "37人", "137人"], a: 0,
+              e: "美瑛川流域は7人。137人は富良野川流域の数字です。流域の数字と町村の数字は別物なので、母数を添えて語るのが美瑛通の作法です。" },
+            { cat: "スポット", q: "道の駅びえい「白金ビルケ」がオープンしたのは何年？",
+              c: ["2012年", "2018年", "2022年"], a: 1,
+              e: "2018年に白金地区に開業し、青い池・白金温泉方面の観光拠点となりました。" },
+            { cat: "文化", q: "丘のまち郷土学館「美宙」が開館したのは何年？",
+              c: ["2010年", "2016年", "2021年"], a: 1,
+              e: "2016年に開館。郷土・自然・天文を学ぶ施設で、愛称「美宙」は後に町内小中学生から募集して決まりました。" },
+            { cat: "産業", q: "戦後の緊急開拓入植で、美瑛の農耕地面積はおよそどれだけ拡大した？",
+              c: ["約1,000ha", "約3,000ha", "約5,000ha"], a: 2,
+              e: "第7師団陸軍演習場だった国有地などが開放され、約5,000ha拡大。人口と農業生産額が飛躍的に増えました。" }
+          ]
+        }
+      });
+
+      /* ================= 上富良野町 ================= */
+      MUNIS.push({
+        id: "kami", name: "上富良野町", short: "上富良野", quizName: "上富良野検定",
+        kana: "KAMIFURANO TOWN", tagline: "ラベンダー発祥の地。ホップと自衛隊と十勝岳のまち。",
+        accent: "#5f7f1f", accentSoft: "#edf2dc", accentDeep: "#42590f",
+        facts: [
+          ["人口（2025年国勢調査）", "9,152人"],
+          ["人口ピーク期", "1960年国勢調査で17,101人"],
+          ["ラベンダー発祥", "1948年・東中地区の委託栽培"],
+          ["町花／町木", "ラベンダー／アカエゾマツ"]
+        ],
+        titles: ["ラベンダー見習い", "ラベンダー通", "東中の語り部", "ラベンダーの生き字引", "上富良野マスター"],
+        levels: {
+          l3: [
+            { cat: "花", q: "上富良野町が「発祥の地」とされる花は？",
+              c: ["ラベンダー", "チューリップ", "ひまわり"], a: 0,
+              e: "1948年に東中地区で委託栽培が始まったのが、富良野圏域のラベンダーの原点です。" },
+            { cat: "スポット", q: "ラベンダーの名所として知られる、上富良野町の公園は？",
+              c: ["日の出公園", "北星山公園", "麓郷公園"], a: 0,
+              e: "日の出公園には「ラベンダー発祥の地」碑があります。もとは町営日の出山スキー場の地でした。" },
+            { cat: "花", q: "上富良野町の町花は？",
+              c: ["ラベンダー", "エゾムラサキツツジ", "ハマナス"], a: 0,
+              e: "1981年10月1日に町花に制定。町木のアカエゾマツと同時の制定です。" },
+            { cat: "まち", q: "上富良野町にある陸上自衛隊の施設は？",
+              c: ["上富良野駐屯地", "富良野駐屯地", "旭川駐屯地"], a: 0,
+              e: "1955年に開設された上富良野駐屯地。町の人口の約3割が自衛隊員とその家族とされます（二次資料による）。" },
+            { cat: "産業", q: "上富良野が北海道で唯一の産地とされる、ビールの原料作物は？",
+              c: ["ホップ", "大麦", "米"], a: 0,
+              e: "ホップは現在、北海道で唯一の産地が上富良野とされ、町内にサッポロビールの原料開発研究所があります。" },
+            { cat: "自然", q: "上富良野町から望む、噴煙を上げる活火山は？",
+              c: ["十勝岳", "旭岳", "羊蹄山"], a: 0,
+              e: "十勝岳は上富良野町と美瑛町にまたがる活火山。1926年には大正泥流の災害をもたらしました。" },
+            { cat: "地名", q: "「上富良野」の読み方は？",
+              c: ["かみふらの", "うえふらの", "じょうふらの"], a: 0,
+              e: "「かみふらの」と読みます。富良野川の上流側にあることが「上」の由来です。" },
+            { cat: "温泉", q: "十勝岳のふもとにある、上富良野町の温泉郷は？",
+              c: ["十勝岳温泉郷", "白金温泉", "層雲峡温泉"], a: 0,
+              e: "吹上温泉・十勝岳温泉を擁する十勝岳温泉郷があります。" }
+          ],
+          l2: [
+            { cat: "花", q: "富良野圏域でラベンダーの委託栽培が始まったのは何年、どこの地区？",
+              c: ["1940年・札幌", "1948年・東中地区", "1958年・中富良野"], a: 1,
+              e: "1948年、上富良野町東中地区で曽田香料の委託栽培が開始。これが圏域の発祥です。日本での先行例は1940年の札幌・南ノ沢なので「日本初」ではありません。" },
+            { cat: "花", q: "委託栽培を始めた香料会社は？",
+              c: ["曽田香料", "資生堂", "小川香料"], a: 0,
+              e: "曽田香料株式会社。創始者・曽田政治氏が1937年にフランスから種5kgを入手したのが日本のラベンダー産業栽培の起点です。" },
+            { cat: "産業", q: "大日本麦酒（現・サッポロビール等の前身）が上富良野ホップ園を開設したのは何年？",
+              c: ["1912年", "1926年", "1945年"], a: 1,
+              e: "1926年に開設。以後、サッポロビールとの協働契約栽培が約100年続いています。" },
+            { cat: "産業", q: "上富良野で育成され、米国クラフトビール界で評価されたホップ品種は？",
+              c: ["ソラチエース", "ふらのエース", "とかちエース"], a: 0,
+              e: "「ソラチエース」は1984年に品種登録されたサッポロビール初の登録品種。2020年に上富良野で本格的な国内生産が始まりました。" },
+            { cat: "まち", q: "陸上自衛隊上富良野駐屯地が開設されたのは何年？",
+              c: ["1945年", "1955年", "1965年"], a: 1,
+              e: "1955年9月1日に開設。町の公式計画は、駐屯により「農業に加え商業などがめざましく発展」と記します。" },
+            { cat: "行政", q: "上富良野町が町制を施行したのは何年？",
+              c: ["1919年", "1951年", "1964年"], a: 1,
+              e: "1951年に町制を施行。以後、合併による町域変更を経ずに現在に至ります。" },
+            { cat: "開拓", q: "三重県からの団体が入植し、富良野盆地開拓の起点となったのは何年？",
+              c: ["1897年", "1903年", "1917年"], a: 0,
+              e: "1897年、田中常次郎らが入地したのが起点とされます。上富良野は後に富良野市・中富良野町を分村した「母村」にあたります。" },
+            { cat: "花", q: "ラベンダーが上富良野町の町花に制定されたのは何年？",
+              c: ["1971年", "1981年", "1991年"], a: 1,
+              e: "1981年10月1日、町木アカエゾマツとともに制定。翌1982年には第1回町花指定記念ラベンダー祭りが開かれました。" }
+          ],
+          l1: [
+            { cat: "行政", q: "中富良野村が上富良野村から分村したのは何年？",
+              c: ["1903年", "1917年", "1940年"], a: 1,
+              e: "1917年に分村し、中富良野村（現・中富良野町）となりました。" },
+            { cat: "行政", q: "下富良野村（現・富良野市）を分村し、上富良野村と改称したのは何年？",
+              c: ["1899年", "1903年", "1919年"], a: 1,
+              e: "1903年、富良野村の南方を割いて下富良野村を置き、残部が上富良野村となりました。" },
+            { cat: "スポット", q: "日の出公園が開園したのは何年？",
+              c: ["1970年", "1977年", "1985年"], a: 1,
+              e: "1977年7月4日に開園し、約2,000株のラベンダーを植栽。1980年までに15,000㎡のラベンダー圃園が造成されました。" },
+            { cat: "祭り", q: "第1回「町花指定記念ラベンダー祭り」が日の出公園で開かれたのは何年？",
+              c: ["1982年", "1987年", "1992年"], a: 0,
+              e: "1982年に第1回を開催。1983年には約5万人が来場したと記録されます。" },
+            { cat: "データ", q: "上富良野町の人口ピーク期、1960年国勢調査の人口は？",
+              c: ["14,870人", "17,101人", "19,540人"], a: 1,
+              e: "1960年は17,101人。1955年の自衛隊駐屯で急増した後のピーク期です（町の人口ビジョン）。" },
+            { cat: "データ", q: "上富良野町の人口は、2025年国勢調査で何人？",
+              c: ["9,152人", "10,348人", "11,020人"], a: 0,
+              e: "2025年国勢調査では9,152人。2020年の10,348人から大きく減りました。" },
+            { cat: "景観", q: "町民の推薦で町内8か所の絶景が選ばれた「かみふらの八景」の選定年は？",
+              c: ["1989年", "1999年", "2009年"], a: 1,
+              e: "1999年に選定。日の出ラベンダー園、パノラマロード江花、千望峠などが含まれます。" },
+            { cat: "スポット", q: "観光農園「フラワーランドかみふらの」が開園したのは何年？",
+              c: ["1985年", "1992年", "2001年"], a: 1,
+              e: "1992年に開園。かみふらの十勝岳観光協会の年表に明記されています。" }
+          ],
+          lS: [
+            { cat: "災害", q: "1926年の大正泥流で、死者・行方不明者144人のうち富良野川流域の内訳は何人？",
+              c: ["97人", "117人", "137人"], a: 2,
+              e: "富良野川流域が137人、美瑛川流域が7人。流域の数字であり、「上富良野町で144人」は誤りです。" },
+            { cat: "災害", q: "1962年の十勝岳噴火で亡くなった5人は、どんな人たち？",
+              c: ["登山者", "火口付近の硫黄鉱山関係者", "白金地区の住民"], a: 1,
+              e: "第1噴火の噴石で大正火口縁の硫黄鉱山事務所が破壊され、鉱山関係者5人が死亡・11人が負傷。市街地の災害にはなりませんでした。" },
+            { cat: "花", q: "上富良野で曽田香料からラベンダー契約委託の解除通告があったのは何年？",
+              c: ["1973年", "1977年", "1981年"], a: 1,
+              e: "1977年に通告があり、1978年にはほとんどの農家が作付けを取りやめました。中富良野周辺の買い上げ中止（1973年）より遅く、地域で時期がずれます。" },
+            { cat: "花", q: "最盛期の上富良野町内のラベンダー作付面積は、野尻巳知雄氏の回顧録によればおよそ？",
+              c: ["約25ha", "約55ha", "約85ha"], a: 2,
+              e: "約85haに達したと回顧録は記します。1958年に道の奨励特用作物に指定され拡大しました。" },
+            { cat: "スポット", q: "ファーム富田の「ラベンダーイースト」が、発祥の地・東中地区に開園したのは何年？",
+              c: ["2000年", "2008年", "2016年"], a: 1,
+              e: "2008年6月、上富良野町東中地区に開園。栽培面積14ha・約9万本で、ファーム富田のラベンダー栽培50周年記念事業でした。運営は中富良野町のファーム富田ですが、畑の所在地は発祥の地である上富良野町です。" },
+            { cat: "行政", q: "上富良野町が開基120年を迎えたのは何年？",
+              c: ["2012年", "2017年", "2022年"], a: 1,
+              e: "1897年の入植から120年で、2017年に開基120年を迎えました（町の公式計画）。" },
+            { cat: "文学", q: "1926年の大正泥流を題材にした、三浦綾子の長編小説は？",
+              c: ["『泥流地帯』", "『氷点』", "『塩狩峠』"], a: 0,
+              e: "『泥流地帯』は北海道新聞日曜版に1976年から連載され、1977年に単行本化。続編とあわせ、町の災害記憶を全国に伝えました。" },
+            { cat: "まち", q: "上富良野町の人口に占める自衛隊員とその家族の割合は、二次資料によればおよそ？",
+              c: ["約1割", "約3割", "約5割"], a: 1,
+              e: "約3割とされます（二次資料による目安）。駐屯地のまちとしての上富良野の姿を表す数字です。" }
+          ]
+        }
+      });
+
+      /* ================= 中富良野町 ================= */
+      MUNIS.push({
+        id: "naka", name: "中富良野町", short: "中富良野", quizName: "中富良野検定",
+        kana: "NAKAFURANO TOWN", tagline: "ファーム富田と北星山。ラベンダー観光の中心地。",
+        accent: "#a34a7d", accentSoft: "#f6e6ef", accentDeep: "#7c3460",
+        facts: [
+          ["人口（2025年国勢調査）", "4,280人"],
+          ["人口ピーク", "1955年国勢調査で11,105人"],
+          ["名所", "ファーム富田・北星山ラベンダー園"],
+          ["基幹作物", "玉ねぎ（ブランド化を推進）"]
+        ],
+        titles: ["花畑の訪問者", "花人の卵", "中富良野通", "歩くファーム通", "中富良野マスター"],
+        levels: {
+          l3: [
+            { cat: "スポット", q: "ラベンダーで全国的に有名な観光農園「ファーム富田」がある町は？",
+              c: ["中富良野町", "上富良野町", "美瑛町"], a: 0,
+              e: "ファーム富田は中富良野町。富良野市内にあると思われがちですが、町はお隣です。" },
+            { cat: "交通", q: "ファーム富田の最寄りの、JR富良野線の臨時駅は？",
+              c: ["ラベンダー畑駅", "花畑駅", "富田駅"], a: 0,
+              e: "ラベンダー畑駅は1999年に臨時駅として開設。もともとは「富良野・美瑛ノロッコ号」のみが停車しました。" },
+            { cat: "スポット", q: "中富良野町のシンボルで、町営ラベンダー園がある山は？",
+              c: ["北星山", "日の出山", "十勝岳"], a: 0,
+              e: "北星山ラベンダー園は町のシンボル・北星山の中腹にあり、ラベンダーまつりの会場にもなります。" },
+            { cat: "産業", q: "ファーム富田が1977年に玄関先で売り始めた、香りの小物は？",
+              c: ["ポプリ・サシェ（匂い袋）", "石けん", "キャンドル"], a: 0,
+              e: "旅行者から作り方を習って販売を開始。「畑の管理費用だけでも得られたら畑をつぶさなくてすむ」という発想が観光農園化の出発点でした。" },
+            { cat: "産業", q: "中富良野町が基幹作物としてブランド化を図る野菜は？",
+              c: ["玉ねぎ", "じゃがいも", "にんじん"], a: 0,
+              e: "玉ねぎを基幹作物とし、アスパラガス・南瓜・スイートコーン・トマト・メロン等を地域振興作物に位置づけています。" },
+            { cat: "交通", q: "中富良野町を走る鉄道路線は？",
+              c: ["JR富良野線", "JR根室本線", "JR石勝線"], a: 0,
+              e: "富良野線が町を縦断します。中富良野駅は1900年に開業しました。" },
+            { cat: "花", q: "「ふらののラベンダー」が選定された、環境省の香りの景観の選定は？",
+              c: ["かおり風景100選", "日本の音風景100選", "花の名所100選"], a: 0,
+              e: "2001年に環境省「かおり風景100選」に選定されました。" },
+            { cat: "観光", q: "ファーム富田のラベンダー畑が全国に紹介されるきっかけになったのは？",
+              c: ["国鉄のカレンダー", "テレビドラマ", "万国博覧会"], a: 0,
+              e: "1976年、国鉄カレンダーに採用され観光客が訪れ始めました。香料農業から観光農園への転換点です。" }
+          ],
+          l2: [
+            { cat: "花", q: "中富良野でラベンダー栽培が始まったのは何年？",
+              c: ["1948年", "1952年", "1962年"], a: 1,
+              e: "1952年、ファーム富田公式年表に明記された開始年。香料作物としての栽培でした。上富良野・東中の1948年開始が圏域全体の先行です。" },
+            { cat: "花", q: "富田忠雄がラベンダー栽培を本格的に始めたのは何年、どれくらいの畑から？",
+              c: ["1953年・1ha", "1958年・10a", "1965年・5ha"], a: 1,
+              e: "1958年、妻・幸子と10aの畑で本格開始。現在のトラディショナルラベンダー畑が誕生しました。" },
+            { cat: "開拓", q: "ファーム富田の歴史の起点、初代・富田徳馬が中富良野原野に鍬を入れたのは何年？",
+              c: ["1897年", "1903年", "1912年"], a: 1,
+              e: "1903年。富田徳馬の入植・開墾から同園の歴史が始まります。" },
+            { cat: "花", q: "富田忠雄がラベンダーと出会うきっかけになったのは、誰の畑との出会い？（1953年）",
+              c: ["上田美一", "曽田政治", "前田真三"], a: 0,
+              e: "富良野地方のラベンダー栽培の先駆者・上田美一の畑に、21歳の忠雄が出会ったことが契機でした。" },
+            { cat: "行政", q: "中富良野町が町制を施行したのは何年？",
+              c: ["1951年", "1964年", "1967年"], a: 1,
+              e: "1964年5月1日に町制を施行。以後、合併を経ず現在の町域が続いています。" },
+            { cat: "行政", q: "中富良野村が上富良野村から分村して成立したのは何年？",
+              c: ["1903年", "1917年", "1923年"], a: 1,
+              e: "1917年に分村（二級町村制）。背景には排水工事の負担をめぐる地域事情があったとされます。" },
+            { cat: "交通", q: "ラベンダー畑駅が開業したのは何年？",
+              c: ["1989年", "1999年", "2009年"], a: 1,
+              e: "1999年6月11日、夏のラベンダー観光客を見込んだ臨時駅として開業しました。" },
+            { cat: "観光", q: "ファーム富田が稲作をやめ、花卉・加工・販売に専念するようになったのは何年？",
+              c: ["1976年", "1989年", "1999年"], a: 1,
+              e: "1989年。ラベンダー・ハーブ・花卉の栽培、加工、販売への専業化で観光農園の体制が固まりました。" }
+          ],
+          l1: [
+            { cat: "データ", q: "中富良野町の人口ピーク、1955年国勢調査の人口は？",
+              c: ["9,845人", "11,105人", "12,460人"], a: 1,
+              e: "1955年国勢調査で11,105人（1,771戸）。町の公式計画に明記された最盛期です。" },
+            { cat: "データ", q: "中富良野町の人口は、2025年国勢調査で何人？",
+              c: ["4,280人", "4,733人", "5,069人"], a: 0,
+              e: "2025年国勢調査では4,280人（2020年比−9.6％、高齢化率38.2％）。" },
+            { cat: "産業", q: "ファーム富田が独自蒸留で作った初の香水の名前と発売年は？",
+              c: ["1980年・「フロム」", "1984年・「フラノ」", "1990年・「ラベンダー」"], a: 0,
+              e: "1980年に独自蒸留に成功し、委託製造で初の香水「フロム」を販売しました。" },
+            { cat: "産業", q: "ファーム富田が化粧品製造業の免許を取り、自社製造の香水「フラノ」を作ったのは何年？",
+              c: ["1980年", "1984年", "1992年"], a: 1,
+              e: "1984年。1987年には石けん製造業の免許取得と「ソープラベンダー」発売が続きました。" },
+            { cat: "文化", q: "1990年にファーム富田が南フランスの生産者組織から授与された称号は？",
+              c: ["オートプロヴァンス・ラベンダー修道騎士", "ラベンダー名誉市民", "プロヴァンス騎士団員"], a: 0,
+              e: "「オートプロヴァンス・ラベンダー修道騎士」の称号を授与。同時のオイル品評会では同園の「おかむらさき」が第1位を獲得しました。" },
+            { cat: "災害", q: "1926年の大正泥流で、中富良野町内で被害が最も大きかったと町の計画が記す方面は？",
+              c: ["西中方面", "東中方面", "南中方面"], a: 0,
+              e: "富良野川が氾濫し泥土が水田に侵入・埋没。「被害は西中方面がもっとも大きかった」と町強靱化計画は記します。" },
+            { cat: "産業", q: "国営農地再編整備事業・富良野盆地事業が完了し、約240haの畑地化が行われたのは何年？",
+              c: ["2010年", "2020年", "2025年"], a: 1,
+              e: "2020年に完了。水田の有効活用と玉ねぎ等の高収益作物への転換を支える基盤となりました。" },
+            { cat: "行政", q: "中富良野が一級町村制を施行したのは何年？",
+              c: ["1919年", "1923年", "1932年"], a: 1,
+              e: "1923年4月1日に一級町村制を実施したと町の公式計画にあります。" }
+          ],
+          lS: [
+            { cat: "データ", q: "中富良野町の2020年国勢調査の「実績値」は何人？（町のビジョン表の推計系4,947人とは別）",
+              c: ["4,662人", "4,733人", "4,947人"], a: 1,
+              e: "実績値は4,733人。4,947人は人口ビジョン表の推計系の数値で、混同しないよう調査でも区別されています。" },
+            { cat: "データ", q: "中富良野町の2015年人口について、後の調査で訂正された正しい実績値は？",
+              c: ["5,069人", "5,214人", "5,477人"], a: 0,
+              e: "正しくは5,069人。5,214人は社人研推計値の誤用でした。5,477人は2010年の国勢調査値です。" },
+            { cat: "産業", q: "1988年に結成された減農薬・有機栽培のモデル稲作集団から始まった米づくりの取り組み名は？",
+              c: ["クリーン米", "エコ米", "安心米"], a: 0,
+              e: "「クリーン米」生産の始まり。米余り時代を受け、良質米比率の向上と安全性を重視する転換でした。" },
+            { cat: "花", q: "富田家のラベンダー畑が1958年の開始から1.2haに拡大するまでにかかった年数は？",
+              c: ["3年", "7年", "12年"], a: 1,
+              e: "1965年に1.2haへ。7年を要した拡大で、香料作物期の規模感が分かります。" },
+            { cat: "文化", q: "天皇皇后両陛下がファーム富田に行幸啓したのは何年？",
+              c: ["1995年", "2003年", "2012年"], a: 1,
+              e: "2003年。同年に「ドライフラワーの舎」もオープンしました。" },
+            { cat: "文化", q: "ファーム富田（中富良野町）に「香りの体験室」が開設されたのは何年？",
+              c: ["2018年", "2021年", "2024年"], a: 1,
+              e: "2021年。ファーム富田公式の年表に記録された、中富良野町の園内施設の節目です。なお同園の「ラベンダーイースト」（2008年開園）の畑は上富良野町東中地区にあるため、上富良野検定の題材に移しました。" },
+            { cat: "文化", q: "ファーム富田に「日本のラベンダーとファーム富田の歴史資料室」がオープンしたのは何年？",
+              c: ["2018年", "2021年", "2024年"], a: 2,
+              e: "2024年、花人の舎2階に開設。同園自身がラベンダー産業史の展示主体となりました。" },
+            { cat: "調査", q: "北星山ラベンダー園（町営）の「開園年」について、徹底調査で分かったことは？",
+              c: ["1976年と確定した", "1985年と確定した", "公開資料では確認できず、町史等での確認が必要とされた"], a: 2,
+              e: "所在地や施設概要は確認できましたが、開園年は町公式・観光協会・道庁の現行ページのいずれにも記載がなく未確認。「分からない」を正確に残すのも検定の姿勢です。" }
+          ]
+        }
+      });
+
+      /* ================= 南富良野町 ================= */
+      MUNIS.push({
+        id: "minami", name: "南富良野町", short: "南富良野", quizName: "南富良野検定",
+        kana: "MINAMIFURANO TOWN", tagline: "太陽と森と湖のまち。かなやま湖と『鉄道員』の舞台。",
+        accent: "#b06f14", accentSoft: "#f7ecd9", accentDeep: "#7d4e0c",
+        facts: [
+          ["人口（2025年国勢調査）", "2,190人"],
+          ["人口ピーク", "1965年国勢調査で11,029人"],
+          ["シンボル", "かなやま湖（ダム湖百選）"],
+          ["森林の割合", "町面積の約9割"]
+        ],
+        titles: ["湖畔の訪問者", "かなやま湖ファン", "南富良野通", "幌舞の語り部", "南富良野マスター"],
+        levels: {
+          l3: [
+            { cat: "スポット", q: "かなやま湖は、どんな湖？",
+              c: ["火山湖", "ダム湖（人造湖）", "潟湖"], a: 1,
+              e: "金山ダムの湛水で1967年に生まれた人造湖。ダム湖百選にも選ばれています。" },
+            { cat: "映画", q: "映画『鉄道員（ぽっぽや）』で終着駅「幌舞駅」として使われた駅は？",
+              c: ["幾寅駅", "金山駅", "落合駅"], a: 0,
+              e: "幾寅駅が「幌舞駅」になりました。駅名標は撮影時の「幌舞駅」のまま残されています。" },
+            { cat: "自然", q: "かなやま湖で冬に賑わう、氷上の釣りといえば？",
+              c: ["ワカサギ釣り", "イトウ釣り", "ヤマメ釣り"], a: 0,
+              e: "冬は氷上ワカサギ釣りで賑わいます。夏はカヌーのメッカです。" },
+            { cat: "スキー", q: "南富良野町にあるスキー場の名前は？",
+              c: ["国設南ふらのスキー場", "富良野スキー場", "トマムスキー場"], a: 0,
+              e: "国設南ふらのスキー場。富良野圏域7つのスキー場のひとつです。" },
+            { cat: "スポーツ", q: "かなやま湖が平成元年国体の会場になった競技は？",
+              c: ["カヌー", "ボート", "トライアスロン"], a: 0,
+              e: "1989年の国体カヌー会場になって以来、かなやま湖は「カヌーのメッカ」とされます。" },
+            { cat: "まち", q: "南富良野町のテーマとして掲げられる言葉は？",
+              c: ["太陽と森と湖のまち", "へそとスキーとワインのまち", "丘と花のまち"], a: 0,
+              e: "「太陽と森と湖のまち」。かなやま湖がその核です。「へそとスキーとワイン」は富良野市のキャッチフレーズです。" },
+            { cat: "映画", q: "幾寅駅の駅名標に、今も撮影時のまま残されている駅名は？",
+              c: ["幌舞駅", "幾寅駅", "南富良野駅"], a: 0,
+              e: "「幌舞駅」の駅名標とロケセット3棟、展示が残り、鉄道遺構・観光資源として町が維持する方針です。" },
+            { cat: "地理", q: "南富良野町を流れる川は？",
+              c: ["空知川", "鵡川", "十勝川"], a: 0,
+              e: "空知川が町の6集落（幾寅・北落合・落合・下金山・東鹿越・金山）を貫いて流れます。" }
+          ],
+          l2: [
+            { cat: "行政", q: "南富良野町が町制を施行したのは何年？",
+              c: ["1951年", "1964年", "1967年"], a: 2,
+              e: "1967年に町制を施行。金山ダム竣工・湛水開始と同年の転換点でした。" },
+            { cat: "産業", q: "金山ダムが完成したのは何年？",
+              c: ["1960年", "1967年", "1975年"], a: 1,
+              e: "1966年12月に本体工事が完成し、1967年3月湛水開始、9月竣工（北海道開発局）。" },
+            { cat: "開拓", q: "南富良野の開基は、何年・どんな人たちの入地から？",
+              c: ["1891年・砂金採掘者", "1897年・三重団体", "1902年・小作人7戸"], a: 0,
+              e: "1891年、砂金掘の頭目・皆川友吉らが金山へ入地・定住した年を開基とします（町公式）。" },
+            { cat: "映画", q: "映画『鉄道員（ぽっぽや）』の幾寅駅での撮影が行われたのは何年？",
+              c: ["1995年", "1999年", "2003年"], a: 1,
+              e: "1999年1月17〜30日に町の協力のもと撮影。公開後、幾寅駅は年間約4万人も訪れる観光地になりました。" },
+            { cat: "行政", q: "南富良野村が独立村として誕生したのは何年？",
+              c: ["1908年", "1919年", "1932年"], a: 0,
+              e: "1908年、南富良野村外1ヶ村役場を幾寅に設置し独立村が誕生しました。" },
+            { cat: "産業", q: "金山ダムの形式は？",
+              c: ["アーチ式ダム", "北海道唯一の中空重力式コンクリートダム", "ロックフィルダム"], a: 1,
+              e: "堤高57.3m、北海道唯一の中空重力式コンクリートダム。洪水調節・かんがい・水道・発電の多目的ダムです。" },
+            { cat: "データ", q: "南富良野町の人口ピーク、1965年国勢調査の人口は？",
+              c: ["9,540人", "11,029人", "12,310人"], a: 1,
+              e: "1965年に11,029人でピーク。生産年齢人口のピークも同年の7,653人でした。" },
+            { cat: "自然", q: "かなやま湖・空知川に生息するイトウを守るため、2009年に制定されたとされる条例は？",
+              c: ["イトウ保護管理条例", "空知川環境条例", "かなやま湖保全条例"], a: 0,
+              e: "「南富良野町イトウ保護管理条例」。国内初の単一魚種の条例とされます（二次資料による）。" }
+          ],
+          l1: [
+            { cat: "産業", q: "金山ダムの完成で水没したのは、何集落・何世帯？",
+              c: ["1集落・120世帯", "2集落・261世帯", "3集落・402世帯"], a: 1,
+              e: "金山・鹿越の2集落261世帯が水没し、1,200人余りが離町を余儀なくされました。町は東西に分断されました。" },
+            { cat: "データ", q: "南富良野町の人口は、2025年国勢調査で何人？",
+              c: ["2,190人", "2,376人", "2,814人"], a: 0,
+              e: "2025年国勢調査では2,190人。2,376人は2020年、2,814人は2010年の国勢調査値です。" },
+            { cat: "災害", q: "2016年の台風10号で氾濫し、幾寅地区を浸水させた川は？",
+              c: ["空知川", "鵡川", "富良野川"], a: 0,
+              e: "空知川の堤防が2か所で決壊・越水し、幾寅地区などで約130haが浸水、住家約107戸が被害を受けました。" },
+            { cat: "交通", q: "幾寅駅が開業したのは何年？",
+              c: ["1900年", "1902年", "1913年"], a: 1,
+              e: "1902年12月、十勝線の駅として開業。2024年の廃止まで121年の歴史がありました。" },
+            { cat: "スポーツ", q: "かなやま湖が国体のカヌー会場になったのは何年？",
+              c: ["1979年", "1989年", "1999年"], a: 1,
+              e: "1989年（平成元年）の国体。以後「カヌーのメッカ」と呼ばれるようになりました。" },
+            { cat: "地理", q: "南富良野町の総面積に占める森林の割合はおよそ？",
+              c: ["約5割", "約7割", "約9割"], a: 2,
+              e: "総面積665.54km²の約9割が森林です。" },
+            { cat: "行政", q: "占冠村との組合役場が解消され、単独の南富良野村となったのは何年？",
+              c: ["1919年", "1932年", "1945年"], a: 1,
+              e: "1932年、道内唯一だった組合役場が消滅し、単独の南富良野村となりました。" },
+            { cat: "スポット", q: "かなやま湖が選定されている、ダム湖の選定制度は？",
+              c: ["ダム湖百選", "日本の湖100選", "人造湖名所選"], a: 0,
+              e: "かなやま湖は「ダム湖百選」に選定されています。" }
+          ],
+          lS: [
+            { cat: "災害", q: "2016年豪雨で、串内観測所の累加雨量はおよそ何mm？（学会要旨による）",
+              c: ["315mm", "515mm", "715mm"], a: 1,
+              e: "515mm。8月1か月分の3倍近い雨が3日間で降りました。" },
+            { cat: "災害", q: "2016年豪雨時の金山ダムへの流入量は、計画量と比べてどうだった？",
+              c: ["計画1,000m³/sに対し約600m³/s", "計画1,000m³/sに対し約1,600m³/s", "計画1,000m³/sに対し約1,000m³/s"], a: 1,
+              e: "計画量の約1.6倍、約1,600m³/sに達したとする調査報告があります。" },
+            { cat: "歴史", q: "『南富良野町史第2巻』が編さん対象とした期間の終わりは？",
+              c: ["1991年", "2000年", "2008年3月"], a: 2,
+              e: "第2巻は1991年刊行後から2008年3月までを編さんし、町が販売しています（1冊1,000円）。" },
+            { cat: "開拓", q: "幾寅へ入地した「伊勢団体」の入地年は、徹底調査で何年と確定した？（町公式ページの表記は二重の誤記）",
+              c: ["1898年", "1901年", "1909年"], a: 1,
+              e: "1901年（明治34年）で確定。町公式歴史ページの「1898年（明治33年）」は西暦・元号の二重の誤記でした。1909年は越中団体の落合入地の年です。" },
+            { cat: "データ", q: "南富良野町の2024年1月1日現在の住民基本台帳人口は？",
+              c: ["2,288人", "2,540人", "2,930人"], a: 0,
+              e: "2,288人（地域再生計画に記載）。国勢調査とは数え方が異なります。" },
+            { cat: "データ", q: "町の過疎計画によれば、1960年と2020年を比べた人口の減少率は？",
+              c: ["約50％減", "約65％減", "76.5％減"], a: 2,
+              e: "76.5％減。ダム水没者の離町と高度経済成長期の都市への流出が要因と総括されています。" },
+            { cat: "映画", q: "映画公開後、幾寅駅を訪れる人は年間およそ何人になったと廃止時の報道は伝えた？",
+              c: ["約1万人", "約4万人", "約10万人"], a: 1,
+              e: "年間約4万人。小さな無人駅が、映画で全国区の観光地になりました。" },
+            { cat: "地理", q: "かなやま湖の湛水面積は？",
+              c: ["5.4km²", "9.2km²", "15.0km²"], a: 1,
+              e: "湛水面積9.2km²、最大貯水量は約1億5,000万m³（北海道開発局）。" }
+          ]
+        }
+      });
+
+      /* ================= 占冠村 ================= */
+      MUNIS.push({
+        id: "shimukappu", name: "占冠村", short: "占冠", quizName: "占冠検定",
+        kana: "SHIMUKAPPU VILLAGE", tagline: "鵡川源流の山村。トマムリゾートと雲海の村、圏域唯一の「村」。",
+        accent: "#2e6e5e", accentSoft: "#e0efe9", accentDeep: "#1d4f42",
+        facts: [
+          ["人口（2025年国勢調査）", "1,486人（圏域で唯一増加）"],
+          ["人口ピーク", "1960年国勢調査で4,705人"],
+          ["森林率", "村域の約93％（うち国有林が約85％）"],
+          ["所属", "勇払郡・上川総合振興局管内"]
+        ],
+        titles: ["森の訪問者", "トマムファン", "占冠通", "鵡川源流の語り部", "占冠マスター"],
+        levels: {
+          l3: [
+            { cat: "地名", q: "「占冠」の読み方は？",
+              c: ["しむかっぷ", "せんかん", "うらかん"], a: 0,
+              e: "「しむかっぷ」と読みます。村公式ではアイヌ語「シモカプ（とても静かで平和な上流の場所）」に由来すると説明されます（諸説あり）。" },
+            { cat: "スポット", q: "占冠村にある、雲海で有名なリゾート地は？",
+              c: ["トマム", "ルスツ", "ニセコ"], a: 0,
+              e: "トマムは占冠村のリゾート地。星野リゾート トマムの雲海テラスで知られます。" },
+            { cat: "交通", q: "トマムの最寄り駅は？",
+              c: ["トマム駅", "占冠駅", "新夕張駅"], a: 0,
+              e: "JR石勝線のトマム駅が玄関口。駅からリゾート中心部は約1kmで送迎バスが連絡します。" },
+            { cat: "地理", q: "占冠村が源流域を占める川は？",
+              c: ["鵡川", "空知川", "十勝川"], a: 0,
+              e: "鵡川の最上流部（源流域）を占める山村です。" },
+            { cat: "自然", q: "占冠村の村域のほとんどを占めるのは？",
+              c: ["山林", "畑", "湖"], a: 0,
+              e: "村域571.41km²の約93％が山林で、そのうち約85％が国有林とされます。" },
+            { cat: "行政", q: "富良野圏域6市町村の中で、占冠村だけが違う点は？",
+              c: ["唯一の「村」である", "唯一の「市」である", "唯一、海に面している"], a: 0,
+              e: "圏域で唯一の村。平成の大合併でも合併せず、村のまま存続しています。" },
+            { cat: "交通", q: "トマム駅・占冠駅があるJRの路線は？",
+              c: ["石勝線", "富良野線", "根室本線"], a: 0,
+              e: "石勝線は道央と十勝を結ぶ路線。1981年の開通で、占冠村に初めて鉄道が通りました。" },
+            { cat: "行政", q: "占冠村は勇払郡ですが、管轄する振興局は？",
+              c: ["上川総合振興局", "胆振総合振興局", "空知総合振興局"], a: 0,
+              e: "勇払郡に属しながら上川管内という、ねじれた所属。起源は1906年に室蘭支庁から上川支庁へ移管されたことです。" }
+          ],
+          l2: [
+            { cat: "交通", q: "石勝線が開通し、占冠村に初めて鉄道が通ったのは何年？",
+              c: ["1966年", "1981年", "1991年"], a: 1,
+              e: "1981年10月1日に石勝線が開通し、占冠駅・石勝高原駅（現・トマム駅）が開業しました。" },
+            { cat: "交通", q: "トマム駅の開業当初の駅名は？",
+              c: ["石勝高原駅", "上トマム駅", "シムカップ駅"], a: 0,
+              e: "開業時は「石勝高原駅」。1987年2月1日にトマム駅へ改称されました。「上トマム」は計画段階の仮称です。" },
+            { cat: "開拓", q: "占冠村の開基とされる最初の入植は何年？",
+              c: ["1897年", "1902年", "1919年"], a: 1,
+              e: "1902年5月、日蔭長松が小作人7戸を連れて入地したのが始まり。2002年に開基100年を迎えました。" },
+            { cat: "開拓", q: "最初の入植を率いた、佐藤農場支配人の名前は？",
+              c: ["日蔭長松", "中村千幹", "富田徳馬"], a: 0,
+              e: "日蔭長松。入植者は双珠別川に沿って農地を耕し、豆などの穀物を育てました。" },
+            { cat: "交通", q: "トマム駅が現在の駅名に改称されたのは何年？",
+              c: ["1981年", "1987年", "1995年"], a: 1,
+              e: "1987年2月1日に改称。理由は「地区名及びスキー場名と同一としイメージアップを図りたい」こととされます。" },
+            { cat: "文化", q: "占冠村で初めての学校（簡易教育所）が開所したのは何年？",
+              c: ["1904年", "1923年", "1945年"], a: 0,
+              e: "1904年に字占冠に開所し、のちの占冠小学校に。開校100周年の2004年に閉校しました。" },
+            { cat: "文化", q: "広島県からの入植者が伝え、今も保存会が継承する占冠の芸能は？",
+              c: ["占冠神楽", "占冠太鼓", "双珠別踊り"], a: 0,
+              e: "「広島神楽」が双珠別地区で伝わり、現在は「占冠神楽」として継承されています。" },
+            { cat: "産業", q: "道路のない時代、鵡川で丸太を下流へ運んだ方法は？",
+              c: ["流送", "筏流し", "馬そり"], a: 0,
+              e: "冬に伐採した丸太を雪解け水で増水した川に流す「流送」。赤岩青巌峡付近は材木であふれ、木の上を渡って対岸へ行けたといいます。" }
+          ],
+          l1: [
+            { cat: "データ", q: "占冠村の人口ピーク、1960年国勢調査の人口は？",
+              c: ["3,437人", "4,705人", "5,920人"], a: 1,
+              e: "1960年に4,705人（842世帯）でピーク。製炭や農林業で発展していた時期です（村勢要覧の全回系列で確認）。" },
+            { cat: "データ", q: "占冠村の人口は、2025年国勢調査で何人？",
+              c: ["1,306人", "1,486人", "1,720人"], a: 1,
+              e: "1,486人。2020年の1,306人から増え、富良野圏域6市町村で唯一の増加となりました。1,306人は2020年の値です。" },
+            { cat: "交通", q: "トマム駅の標高と、その記録は？",
+              c: ["標高537.13m・北海道内の旅客駅で最も高いとされる", "標高402m・道内で2番目に高い", "標高650m・日本一高い"], a: 0,
+              e: "標高537.13mで、現存し旅客を扱う停車場としては北海道内で最も標高が高いとされます。駅番号はK22です。" },
+            { cat: "行政", q: "南富良野との組合役場を解消し、占冠村が単独で独立したのは何年？",
+              c: ["1919年", "1932年", "1951年"], a: 1,
+              e: "1932年4月に独立。以後、合併を経ずに村として存続しています。" },
+            { cat: "産業", q: "鵡川全体の木材流送が幕を閉じたのは何年？",
+              c: ["1945年", "1961年", "1975年"], a: 1,
+              e: "自動車輸送の発達で1958年頃から姿を消し、1961年に幕を閉じました。" },
+            { cat: "交通", q: "鉄道のない時代の占冠を結んだ「三国横断バス」が運行開始したのは何年？",
+              c: ["1908年", "1923年", "1938年"], a: 1,
+              e: "1923年、金山（南富良野側）から右左府（現・日高側）間を結びました。1981年の石勝線開通まで占冠は鉄道のない村でした。" },
+            { cat: "地理", q: "占冠村の面積はおよそ？",
+              c: ["約380km²", "571.41km²", "約720km²"], a: 1,
+              e: "571.41km²。その約93％が山林という山村です。" },
+            { cat: "産業", q: "占冠村の山林のうち、国有林の割合はおよそ？",
+              c: ["約50％", "約70％", "約85％"], a: 2,
+              e: "約85％が国有林とされます。耕地は鵡川と支流の河谷に限られます。" }
+          ],
+          lS: [
+            { cat: "行政", q: "占冠村の成立は3段階に整理されます。「区域・名称の成立」にあたる年は？",
+              c: ["1905年", "1919年", "1932年"], a: 0,
+              e: "1905年に辺富内村（現・むかわ町の一部）から分離し区域・名称が成立。1919年が二級町村制での発足、1932年が単独役場での独立です。どの段階を指すかで「成立年」が変わります。" },
+            { cat: "データ", q: "2025年国勢調査で、占冠村の人口は2020年比でどれだけ増えた？",
+              c: ["＋3.2％", "＋8.5％", "＋13.8％"], a: 2,
+              e: "＋180人、＋13.8％。圏域6市町村で唯一の増加でした。" },
+            { cat: "データ", q: "2025年の住民基本台帳をもとに記録された、占冠村の外国人比率（全国最高とされる）は？",
+              c: ["18.4％", "26.9％", "36.6％"], a: 2,
+              e: "36.6％。トマムのリゾートを抱える村ならではの人口構造として調査に記録されています。" },
+            { cat: "文化", q: "開基100年を記念した『占冠村百年史』が刊行されたのは何年？",
+              c: ["2002年", "2006年", "2012年"], a: 1,
+              e: "2006年2月に刊行。開基100年は2002年で、その記念事業として編さんされました。村史の初編『占冠村史』は1963年刊行です。" },
+            { cat: "観光", q: "トマムのリゾート開発を担った「シムカップ・リゾート開発公社」が設立されたのは何年？",
+              c: ["1975年", "1982年", "1990年"], a: 1,
+              e: "1982年に設立された第三セクター。当初は国鉄も参画する計画でしたが、経営悪化で手を引いたとされます。" },
+            { cat: "観光", q: "シムカップ・リゾート開発公社への占冠村の出資比率は？",
+              c: ["28.6％", "51％", "70％"], a: 1,
+              e: "占冠村51％、ホテルアルファ28.6％、関兵精麦20.4％。28.6％はホテルアルファの比率です。" },
+            { cat: "データ", q: "1960年の人口ピーク時の、占冠村の世帯数は？",
+              c: ["512世帯", "842世帯", "1,204世帯"], a: 1,
+              e: "842世帯（男2,927人・女1,778人）。村勢要覧の国勢調査全回表で確認できます。第2の山は1990年の2,721人です。" },
+            { cat: "交通", q: "トマム駅は計画段階で、どんな仮称で予定されていた？",
+              c: ["上トマム", "トマム高原", "占冠高原"], a: 0,
+              e: "建設線・狩勝線の認可（1966年）の際、「上トマム」の仮称で駅新設が予定されていました。一時は信号場とする案もありましたが、旅客駅として開業しました。" }
+          ]
+        }
+      });
+
+      /* ================= ロジック ================= */
+      var state = { muni: null, grade: null, level: null, idx: 0, score: 0, picked: [], order: [] };
+      /* ===== 保存（localStorage）：ベストスコア・合否・受験/合格回数・進行中の受験 ===== */
+      var SAVE_KEY = "furanoKenteiSaveV1";
+      var best = {};      // { "市町村id:級id": ベストスコア }
+      var stats = {};     // { "市町村id:級id": { attempts: 回, passes: 回 } }
+      var progress = null; // 進行中の受験 { muniId, gradeId, idx, score, picked, order, answered }
+      function loadSave() {
+        try {
+          var raw = window.localStorage.getItem(SAVE_KEY);
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (!d || d.v !== 1) return;
+          if (d.best && typeof d.best === "object") best = d.best;
+          if (d.stats && typeof d.stats === "object") stats = d.stats;
+          if (d.progress && typeof d.progress === "object") progress = d.progress;
+        } catch (e) { /* 保存が読めない環境ではメモリのみで動作 */ }
+      }
+      function persist() {
+        try {
+          window.localStorage.setItem(SAVE_KEY, JSON.stringify({
+            v: 1, best: best, stats: stats, progress: progress
+          }));
+        } catch (e) { /* 保存できない環境では何もしない */ }
+      }
+      function findMuni(id) {
+        for (var i = 0; i < MUNIS.length; i++) if (MUNIS[i].id === id) return MUNIS[i];
+        return null;
+      }
+      function findGrade(id) {
+        for (var i = 0; i < GRADES.length; i++) if (GRADES[i].id === id) return GRADES[i];
+        return null;
+      }
+      function isPassed(muniId, gradeId) {
+        var m = findMuni(muniId), g = findGrade(gradeId);
+        if (!m || !g) return false;
+        var b = best[bestKey(muniId, gradeId)];
+        return b != null && b >= passLineFor(levelOf(m, g));
+      }
+      function allPassed() {
+        return MUNIS.every(function (m) {
+          return GRADES.every(function (g) { return isPassed(m.id, g.id); });
+        });
+      }
+      loadSave();
+
+      function $(id) { return document.getElementById(id); }
+      function show(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) screens[i].classList.remove("on");
+        $(id).classList.add("on");
+        window.scrollTo(0, 0);
+      }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function levelOf(muni, grade) {
+        return { grade: grade.grade, name: grade.name, badgeCls: grade.badgeCls, special: !!grade.special, questions: muni.levels[grade.id] };
+      }
+      function bestKey(muniId, gradeId) { return muniId + ":" + gradeId; }
+
+      /* ===== 背景の季節（春＝桜／夏＝ラベンダー／秋＝紅葉／冬＝雪景色） ===== */
+      var SEASONS = {
+        spring: { label: "春", scenery: "桜", img: "images/cert-spring.jpg",
+          alt: "桜越しに富良野盆地と残雪の十勝岳連峰を望む春の景色（イメージ画像）",
+          credit: "富良野の春 ― 桜と十勝岳連峰（イメージ画像）" },
+        summer: { label: "夏", scenery: "ラベンダー", img: "images/cert-summer.jpg",
+          alt: "ラベンダー畑越しに富良野盆地と十勝岳連峰を望む夏の景色（イメージ画像）",
+          credit: "富良野の夏 ― ラベンダーと十勝岳連峰（イメージ画像）" },
+        autumn: { label: "秋", scenery: "紅葉", img: "images/cert-autumn.jpg",
+          alt: "紅葉と実りの丘越しに初雪の十勝岳連峰を望む秋の景色（イメージ画像）",
+          credit: "富良野の秋 ― 紅葉と実りの丘（イメージ画像）" },
+        winter: { label: "冬", scenery: "雪景色", img: "images/cert-winter.jpg",
+          alt: "雪原と霧氷の木々越しに雪の十勝岳連峰を望む冬の景色（イメージ画像）",
+          credit: "富良野の冬 ― 雪原と十勝岳連峰（イメージ画像）" }
+      };
+      var autoSeason = null;
+      var currentSeason = null;
+      function seasonForDate(d) {
+        var m = d.getMonth() + 1;
+        if (m >= 3 && m <= 5) return "spring";
+        if (m >= 6 && m <= 8) return "summer";
+        if (m >= 9 && m <= 11) return "autumn";
+        return "winter";
+      }
+      function applySeason(id) {
+        var s = SEASONS[id];
+        if (!s) return;
+        currentSeason = id;
+        var img = $("hero-img");
+        img.src = s.img;
+        img.alt = s.alt;
+        img.classList.remove("fading");
+        $("hero-photo").textContent = s.label + "の景色 ― " + s.scenery;
+        $("foot-photo").textContent = "画像：" + s.credit;
+      }
+      function initSeason() {
+        autoSeason = seasonForDate(new Date());
+        applySeason(autoSeason);
+      }
+
+      /* ホーム：再開バナー・制覇バナー */
+      function renderHomeExtras() {
+        var rz = $("resume-zone");
+        if (rz) {
+          rz.innerHTML = "";
+          if (progress) {
+            var m = findMuni(progress.muniId), g = findGrade(progress.gradeId);
+            if (m && g) {
+              var rb = document.createElement("button");
+              rb.type = "button";
+              rb.className = "resume-btn";
+              rb.textContent = "▶ つづきから再開 ― " + m.quizName + " " + g.grade + " 第" + (progress.idx + 1) + "問から";
+              rb.addEventListener("click", resumeQuiz);
+              rz.appendChild(rb);
+            }
+          }
+        }
+        var mb = $("master-banner");
+        if (mb) {
+          mb.innerHTML = allPassed()
+            ? '<div class="master-banner">👑 全市町村・全級 制覇達成！おめでとうございます</div>'
+            : "";
+        }
+      }
+
+      /* ホーム：市町村カード */
+      function renderMunis() {
+        renderHomeExtras();
+        var wrap = $("muni-list");
+        wrap.innerHTML = "";
+        MUNIS.forEach(function (m) {
+          var passed = 0, tried = 0;
+          GRADES.forEach(function (g) {
+            var lv = levelOf(m, g);
+            var b = best[bestKey(m.id, g.id)];
+            if (b != null) { tried++; if (b >= passLineFor(lv)) passed++; }
+          });
+          var prog = passed === GRADES.length
+            ? '<span class="mp done">全級合格 制覇！</span>'
+            : (tried === 0
+                ? '<span class="mp">未受験 ― 3級から特級まで</span>'
+                : '<span class="mp">合格 ' + passed + ' / ' + GRADES.length + ' 級</span>');
+          if (progress && progress.muniId === m.id) {
+            var pg = findGrade(progress.gradeId);
+            if (pg) prog += ' <span class="mp resume">挑戦中：' + escapeHtml(pg.grade) + ' 第' + (progress.idx + 1) + '問</span>';
+          }
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "muni-card";
+          b.style.setProperty("--acc", m.accent);
+          b.style.setProperty("--acc-soft", m.accentSoft);
+          b.style.setProperty("--acc-deep", m.accentDeep);
+          b.innerHTML =
+            '<span class="mk">' + escapeHtml(m.kana) + '</span>' +
+            '<span class="mn" style="display:block">' + escapeHtml(m.name) + '</span>' +
+            '<span class="mt" style="display:block">' + escapeHtml(m.tagline) + '</span>' +
+            prog;
+          b.addEventListener("click", function () { openMuni(m); });
+          wrap.appendChild(b);
+        });
+      }
+
+      /* 市町村トップ：級カード */
+      function openMuni(m) {
+        state.muni = m;
+        $("m-band").style.background = m.accent;
+        $("m-kana").textContent = m.kana + " ― " + m.quizName;
+        $("m-name").textContent = m.name;
+        $("m-tag").textContent = m.tagline;
+        var dl = $("m-facts");
+        dl.innerHTML = "";
+        m.facts.forEach(function (f) {
+          var row = document.createElement("div");
+          row.className = "fr";
+          row.innerHTML = "<dt>" + escapeHtml(f[0]) + "</dt><dd>" + escapeHtml(f[1]) + "</dd>";
+          dl.appendChild(row);
+        });
+        $("m-foot").textContent = m.quizName + "は富良野イベント情報局の非公式検定です。数字は各市町村の公式資料・国勢調査など公開資料に基づきます。";
+        renderLevels();
+        show("scr-muni");
+      }
+      function renderLevels() {
+        var m = state.muni;
+        var wrap = $("level-list");
+        wrap.innerHTML = "";
+        GRADES.forEach(function (g) {
+          var lv = levelOf(m, g);
+          var total = lv.questions.length;
+          var key = bestKey(m.id, g.id);
+          var bScore = best[key];
+          var bestHtml = (bScore != null)
+            ? '<span class="best">ベスト ' + bScore + ' / ' + total + '</span>'
+            : '<span class="best none">未受験</span>';
+          if (bScore != null && bScore >= passLineFor(lv)) bestHtml += ' <span class="best pass">合格</span>';
+          var st = stats[key];
+          if (st && st.attempts) bestHtml += ' <span class="best none">受験' + st.attempts + '回</span>';
+          var inProg = progress && progress.muniId === m.id && progress.gradeId === g.id;
+          if (inProg) bestHtml += ' <span class="best prog">挑戦中 第' + (progress.idx + 1) + '問</span>';
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "lv-card" + (lv.special ? " master" : "");
+          b.innerHTML =
+            '<span class="lv-badge ' + lv.badgeCls + '"><span class="n">' + lv.grade + '</span><span class="u">' + lv.name + '</span></span>' +
+            '<span class="lv-main"><span class="t">' + escapeHtml(m.quizName) + ' ' + lv.grade + ' ' + bestHtml + '</span>' +
+            '<span class="d">' + escapeHtml(g.desc) + '（全' + total + '問・合格は' + passLineFor(lv) + '問以上）</span></span>' +
+            '<span class="lv-arrow">›</span>';
+          b.addEventListener("click", function () {
+            if (progress && progress.muniId === m.id && progress.gradeId === g.id) resumeQuiz();
+            else startQuiz(m, g);
+          });
+          wrap.appendChild(b);
+        });
+      }
+
+      /* 進行中の受験を再開する */
+      function resumeQuiz() {
+        if (!progress) return;
+        var m = findMuni(progress.muniId), g = findGrade(progress.gradeId);
+        if (!m || !g || !progress.order || progress.idx >= levelOf(m, g).questions.length) {
+          progress = null; persist(); renderMunis(); show("scr-home"); return;
+        }
+        state.muni = m;
+        state.grade = g;
+        state.level = levelOf(m, g);
+        state.idx = progress.idx;
+        state.score = progress.score || 0;
+        state.picked = (progress.picked || []).slice();
+        state.order = progress.order;
+        $("q-total").textContent = state.level.questions.length;
+        show("scr-quiz");
+        renderQuestion();
+        if (progress.answered) restoreAnswered();
+      }
+      /* 再開時：回答済みの問題の表示（正誤・解説）を復元する */
+      function restoreAnswered() {
+        var lv = state.level;
+        var q = lv.questions[state.idx];
+        var mine = state.picked[state.idx];
+        if (mine == null) return;
+        var buttons = $("q-choices").querySelectorAll(".choice");
+        buttons.forEach(function (b, i) {
+          b.disabled = true;
+          var oi = state.order[state.idx][i];
+          if (oi === q.a) b.classList.add("right");
+          else if (oi === mine) b.classList.add("wrong");
+          else b.classList.add("dim");
+        });
+        var correct = (mine === q.a);
+        var ex = $("q-explain");
+        ex.className = "explain show " + (correct ? "ok" : "ng");
+        $("q-explain-h").textContent = correct ? "正解！" : "残念… 正解は「" + q.c[q.a] + "」";
+        $("q-explain-t").textContent = q.e;
+        $("q-bar").style.width = ((state.idx + 1) / lv.questions.length * 100) + "%";
+        $("next-btn").classList.add("show");
+      }
+
+      function startQuiz(m, g) {
+        state.muni = m;
+        state.grade = g;
+        state.level = levelOf(m, g);
+        state.idx = 0;
+        state.score = 0;
+        state.picked = [];
+        state.order = state.level.questions.map(function () { return shuffle([0, 1, 2]); });
+        progress = {
+          muniId: m.id, gradeId: g.id, idx: 0, score: 0,
+          picked: [], order: state.order, answered: false
+        };
+        persist();
+        $("q-total").textContent = state.level.questions.length;
+        show("scr-quiz");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        var lv = state.level;
+        var q = lv.questions[state.idx];
+        var total = lv.questions.length;
+        $("q-now").textContent = state.idx + 1;
+        $("q-bar").style.width = (state.idx / total * 100) + "%";
+        $("q-muni").textContent = state.muni.quizName + " " + lv.grade + "（" + lv.name + "）";
+        $("q-cat").textContent = lv.grade + "・" + q.cat;
+        $("q-text").textContent = "Q" + (state.idx + 1) + ". " + q.q;
+        var box = $("q-choices");
+        box.innerHTML = "";
+        var marks = ["①", "②", "③"];
+        state.order[state.idx].forEach(function (origIdx, pos) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice";
+          btn.innerHTML = '<span class="mark">' + (pos + 1) + '</span><span></span>';
+          btn.querySelector("span:last-child").textContent = q.c[origIdx];
+          btn.setAttribute("aria-label", marks[pos] + " " + q.c[origIdx]);
+          btn.addEventListener("click", function () { answer(btn, origIdx); });
+          box.appendChild(btn);
+        });
+        $("q-explain").className = "explain";
+        $("next-btn").className = "next-btn";
+        $("next-btn").textContent = (state.idx === total - 1) ? "結果を見る →" : "次の問題へ →";
+      }
+
+      function answer(btn, origIdx) {
+        var lv = state.level;
+        var q = lv.questions[state.idx];
+        var correct = (origIdx === q.a);
+        if (correct) state.score++;
+        state.picked[state.idx] = origIdx;
+        var buttons = $("q-choices").querySelectorAll(".choice");
+        buttons.forEach(function (b, i) {
+          b.disabled = true;
+          var oi = state.order[state.idx][i];
+          if (oi === q.a) b.classList.add("right");
+          else if (b === btn) b.classList.add("wrong");
+          else b.classList.add("dim");
+        });
+        var ex = $("q-explain");
+        ex.className = "explain show " + (correct ? "ok" : "ng");
+        $("q-explain-h").textContent = correct ? "正解！" : "残念… 正解は「" + q.c[q.a] + "」";
+        $("q-explain-t").textContent = q.e;
+        $("q-bar").style.width = ((state.idx + 1) / lv.questions.length * 100) + "%";
+        $("next-btn").classList.add("show");
+        if (progress && progress.muniId === state.muni.id && progress.gradeId === state.grade.id) {
+          progress.score = state.score;
+          progress.picked = state.picked;
+          progress.answered = true;
+          persist();
+        }
+      }
+
+      function titlesFor() {
+        var m = state.muni, g = state.grade;
+        if (m.titlesByGrade && m.titlesByGrade[g.id]) return m.titlesByGrade[g.id];
+        return m.titles;
+      }
+
+      function showResult() {
+        var m = state.muni, lv = state.level;
+        var total = lv.questions.length;
+        var passLine = passLineFor(lv);
+        var passed = state.score >= passLine;
+        var key = bestKey(m.id, state.grade.id);
+        if (best[key] == null || state.score > best[key]) best[key] = state.score;
+        var st2 = stats[key] || (stats[key] = { attempts: 0, passes: 0 });
+        st2.attempts++;
+        if (passed) st2.passes++;
+        progress = null;
+        persist();
+        $("r-level").textContent = m.quizName + " " + lv.grade + "（" + lv.name + "）結果";
+        $("r-score").textContent = state.score;
+        $("r-total").textContent = total;
+        var ring = $("ring");
+        ring.style.strokeDashoffset = "464.96";
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            ring.style.strokeDashoffset = (464.96 * (1 - state.score / total)).toFixed(2);
+          });
+        });
+        var v = $("r-verdict");
+        v.className = "verdict " + (passed ? "pass" : "fail");
+        v.textContent = passed ? "合 格 ― " + m.quizName + " " + lv.grade + " 認定" : "あと少し ― 合格は " + passLine + " 問以上";
+        var titles = titlesFor();
+        var band = state.score >= total ? 4 : state.score >= passLine ? 3 : state.score >= Math.ceil(total * 0.6) ? 2 : state.score >= Math.ceil(total * 0.4) ? 1 : 0;
+        $("r-title").textContent = "称号： " + titles[band];
+        var msg;
+        if (passed) {
+          msg = state.score >= total
+            ? (lv.special
+                ? "特級で満点、称号は「" + titles[4] + "」。この町の検定に、これ以上の級はありません。あなたが到達点です。"
+                : "満点です。地元の人でもなかなか取れません。次の級にも挑戦してみてください。")
+            : (lv.special
+                ? "特級合格おめでとうございます。この町の記録を掘る最終関門、突破です。認定証に名前を入れて発行できます。"
+                : "合格おめでとうございます。認定証に名前を入れて発行できます。スクリーンショットで保存どうぞ。");
+        } else {
+          msg = "合格まであと " + (passLine - state.score) + " 問。答え合わせで復習して、もう一度どうぞ。" + m.name + "は逃げません。";
+        }
+        $("r-msg").textContent = msg;
+        $("cert-zone").className = "cert-zone" + (passed ? " show" : "");
+        $("cert-actions").className = "cert-actions" + (passed ? " show" : "");
+        $("master-zone").className = "master-zone" + (allPassed() ? " show" : "");
+        $("cert").className = "cert";
+        $("name-input").value = "";
+        renderMunis();
+        show("scr-result");
+      }
+
+      function renderReview() {
+        var lv = state.level;
+        var wrap = $("rev-list");
+        wrap.innerHTML = "";
+        lv.questions.forEach(function (q, i) {
+          var mine = state.picked[i];
+          var ok = mine === q.a;
+          var div = document.createElement("div");
+          div.className = "rev-item";
+          div.innerHTML =
+            '<div class="rq">Q' + (i + 1) + ". " + escapeHtml(q.q) + '</div>' +
+            '<div class="ra">あなたの答え： <span class="' + (ok ? "ok" : "ng") + '">' + escapeHtml(q.c[mine]) + (ok ? "（正解）" : "（不正解）") + '</span><br />' +
+            '正解： <span class="ok">' + escapeHtml(q.c[q.a]) + '</span></div>' +
+            '<div class="re">' + escapeHtml(q.e) + '</div>';
+          var rb = document.createElement("button");
+          rb.type = "button";
+          rb.className = "rev-report";
+          rb.textContent = "この問題を報告する";
+          rb.addEventListener("click", function () {
+            openFeedback({
+              muniId: state.muni.id, grade: state.level.grade,
+              qnum: "第" + (i + 1) + "問", qtext: q.q, from: "scr-review"
+            });
+          });
+          div.appendChild(rb);
+          wrap.appendChild(div);
+        });
+        show("scr-review");
+      }
+
+      /* ===== ご意見・出題ミス報告 ===== */
+      var fbReturn = "scr-home";
+      function fillFeedbackMunis() {
+        var sel = $("fb-muni");
+        sel.innerHTML = "";
+        var optAll = document.createElement("option");
+        optAll.value = "";
+        optAll.textContent = "指定なし（検定全体・その他）";
+        sel.appendChild(optAll);
+        MUNIS.forEach(function (m) {
+          var o = document.createElement("option");
+          o.value = m.id;
+          o.textContent = m.quizName + "（" + m.name + "）";
+          sel.appendChild(o);
+        });
+      }
+      function openFeedback(pre) {
+        pre = pre || {};
+        fillFeedbackMunis();
+        fbReturn = pre.from || "scr-home";
+        $("fb-muni").value = pre.muniId || "";
+        $("fb-grade").value = pre.grade || "";
+        $("fb-qnum").value = pre.qnum || "";
+        $("fb-qtext").value = pre.qtext || "";
+        $("fb-error").className = "fb-error";
+        show("scr-feedback");
+      }
+      function sendFeedback() {
+        var bodyText = $("fb-body-text").value.trim();
+        var err = $("fb-error");
+        if (!bodyText) {
+          err.textContent = "「内容」が空欄です。気づいたことを一言でも書いてから送信してください。";
+          err.className = "fb-error show";
+          $("fb-body-text").focus();
+          return;
+        }
+        err.className = "fb-error";
+        var muniSel = $("fb-muni");
+        var muniLabel = muniSel.value ? muniSel.options[muniSel.selectedIndex].textContent : "指定なし";
+        var gradeLabel = $("fb-grade").value || "指定なし";
+        var type = $("fb-type").value;
+        var subject = "【富良野検定】" + type + "：" + muniLabel + " " + gradeLabel;
+        var lines = [
+          "富良野検定への報告です。",
+          "",
+          "■ 種類：" + type,
+          "■ 対象の検定：" + muniLabel,
+          "■ 級：" + gradeLabel,
+          "■ 問題番号：" + ($("fb-qnum").value.trim() || "（未記入）"),
+          "■ 対象の問題文：" + ($("fb-qtext").value.trim() || "（未記入）"),
+          "",
+          "■ 内容",
+          bodyText,
+          "",
+          "■ お名前・連絡先：" + ($("fb-name").value.trim() || "（未記入）")
+        ];
+        window.location.href = "mailto:furanoevent@muse.ai"
+          + "?subject=" + encodeURIComponent(subject)
+          + "&body=" + encodeURIComponent(lines.join("\n"));
+      }
+
+      /* ===== 認定証の画像（Canvas） ===== */
+      function makeCertCanvas(o) {
+        var W = 1200, H = 860;
+        var cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        var ctx = cv.getContext("2d");
+        var grand = !!o.grand;
+        var GOLD = "#b8860b", GOLD_L = "#d9b64a", GOLD_PALE = "#f3d27a";
+        var NAVY = grand ? "#101f36" : "#1e3a5f";
+        var INK = grand ? "#f5edd8" : "#2b2y24";
+        var SUB = grand ? "#cbbd93" : "#5c5546";
+        var MINCHO = "'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif";
+
+        /* 背景 */
+        var bg = ctx.createLinearGradient(0, 0, W, H);
+        if (grand) { bg.addColorStop(0, "#1b2f4d"); bg.addColorStop(0.55, "#14263f"); bg.addColorStop(1, "#0d1a2c"); }
+        else { bg.addColorStop(0, "#fffdf4"); bg.addColorStop(0.55, "#fdf6e0"); bg.addColorStop(1, "#f6ead0"); }
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+        /* 淡い同心円の紋様 */
+        ctx.save();
+        ctx.strokeStyle = grand ? "rgba(217,182,74,.07)" : "rgba(184,134,11,.05)";
+        ctx.lineWidth = 1.2;
+        [[0, 0], [W, 0], [0, H], [W, H]].forEach(function (c) {
+          for (var r = 90; r <= 450; r += 60) {
+            ctx.beginPath(); ctx.arc(c[0], c[1], r, 0, Math.PI * 2); ctx.stroke();
+          }
+        });
+        ctx.restore();
+
+        /* 枠：紺帯＋金のピンストライプ＋内枠 */
+        ctx.strokeStyle = NAVY;
+        ctx.lineWidth = 30;
+        ctx.strokeRect(17, 17, W - 34, H - 34);
+        ctx.strokeStyle = GOLD_L;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(40, 40, W - 80, H - 80);
+        ctx.strokeRect(52, 52, W - 104, H - 104);
+        ctx.strokeStyle = GOLD;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(66, 66, W - 132, H - 132);
+        /* 四隅の飾り（菱形） */
+        ctx.fillStyle = GOLD_L;
+        [[66, 66], [W - 66, 66], [66, H - 66], [W - 66, H - 66]].forEach(function (p) {
+          ctx.save();
+          ctx.translate(p[0], p[1]);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillRect(-8, -8, 16, 16);
+          ctx.restore();
+        });
+
+        function drawStar(cx, cy, r, color) {
+          ctx.save();
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          for (var i = 0; i < 10; i++) {
+            var rr = i % 2 === 0 ? r : r * 0.45;
+            var a = -Math.PI / 2 + i * Math.PI / 5;
+            var x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.textAlign = "center";
+        /* 上部のメダリオン */
+        var mg = ctx.createRadialGradient(W / 2 - 12, 108, 6, W / 2, 128, 52);
+        mg.addColorStop(0, "#f7e08a"); mg.addColorStop(0.6, GOLD_L); mg.addColorStop(1, GOLD);
+        ctx.fillStyle = mg;
+        ctx.beginPath(); ctx.arc(W / 2, 128, 46, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = NAVY;
+        ctx.beginPath(); ctx.arc(W / 2, 128, 35, 0, Math.PI * 2); ctx.fill();
+        drawStar(W / 2, 128, 19, GOLD_PALE);
+        ctx.fillStyle = grand ? GOLD_PALE : "#8a6d1f";
+        ctx.font = "700 21px sans-serif";
+        ctx.fillText(grand ? "F U R A N O   K E N T E I   G R A N D   C E R T I F I C A T E" : "F U R A N O   K E N T E I   C E R T I F I C A T E", W / 2, 208);
+
+        /* タイトル */
+        ctx.fillStyle = INK;
+        ctx.font = "900 64px " + MINCHO;
+        ctx.fillText(o.title, W / 2, 282);
+        /* 金の区切り線（中央に菱形） */
+        ctx.strokeStyle = GOLD_L;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 210, 312); ctx.lineTo(W / 2 - 22, 312); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W / 2 + 22, 312); ctx.lineTo(W / 2 + 210, 312); ctx.stroke();
+        ctx.save();
+        ctx.translate(W / 2, 312); ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = GOLD_L; ctx.fillRect(-7, -7, 14, 14);
+        ctx.restore();
+
+        /* 級のバナー */
+        ctx.font = "900 33px sans-serif";
+        var gw = ctx.measureText(o.gradeText).width + 92;
+        var gx = W / 2 - gw / 2, gy = 338;
+        ctx.fillStyle = NAVY;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(gx, gy, gw, 60, 8); else ctx.rect(gx, gy, gw, 60);
+        ctx.fill();
+        ctx.strokeStyle = GOLD_L;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = GOLD_PALE;
+        ctx.fillText(o.gradeText, W / 2, gy + 42);
+
+        /* 名前 */
+        ctx.fillStyle = INK;
+        ctx.font = "900 54px " + MINCHO;
+        var nameText = o.name + "　殿";
+        ctx.fillText(nameText, W / 2, 500);
+        var nw = ctx.measureText(nameText).width;
+        ctx.strokeStyle = GOLD_L;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(W / 2 - nw / 2 - 18, 524); ctx.lineTo(W / 2 + nw / 2 + 18, 524); ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(W / 2 - nw / 2 - 18, 531); ctx.lineTo(W / 2 + nw / 2 + 18, 531); ctx.stroke();
+
+        /* 本文 */
+        ctx.fillStyle = SUB;
+        ctx.font = "26px " + MINCHO;
+        o.bodyLines.forEach(function (line, i) {
+          ctx.fillText(line, W / 2, 592 + i * 44);
+        });
+        var afterBody = 592 + o.bodyLines.length * 44;
+        if (o.scoreText) {
+          ctx.fillStyle = grand ? GOLD_PALE : "#8a6d1f";
+          var sSize = 29;
+          ctx.font = "900 " + sSize + "px sans-serif";
+          var sW = ctx.measureText(o.scoreText).width;
+          if (sW > 720) {
+            sSize = Math.max(19, Math.floor(29 * 720 / sW));
+            ctx.font = "900 " + sSize + "px sans-serif";
+          }
+          ctx.fillText(o.scoreText, W / 2, afterBody + 22);
+        }
+
+        /* 日付と発行者 */
+        ctx.fillStyle = grand ? "#a99c78" : "#8a8271";
+        ctx.font = "22px sans-serif";
+        ctx.fillText(o.dateText, W / 2, H - 116);
+        ctx.fillText("富良野イベント情報局　ふらの検定委員会（非公式）", W / 2, H - 80);
+
+        /* 左下のロゼット（金の勲章） */
+        ctx.save();
+        ctx.translate(172, H - 196);
+        for (var k = 0; k < 12; k++) {
+          var aa = k * Math.PI / 6;
+          ctx.fillStyle = k % 2 ? GOLD : GOLD_L;
+          ctx.beginPath();
+          ctx.arc(34 * Math.cos(aa), 34 * Math.sin(aa), 13, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        var rg = ctx.createRadialGradient(-8, -8, 4, 0, 0, 34);
+        rg.addColorStop(0, "#f7e08a"); rg.addColorStop(1, GOLD);
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.fill();
+        drawStar(0, 0, 15, NAVY);
+        ctx.fillStyle = "#a52a2a";
+        ctx.beginPath();
+        ctx.moveTo(-24, 34); ctx.lineTo(-4, 34); ctx.lineTo(-12, 84); ctx.lineTo(-26, 66); ctx.lineTo(-38, 82); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#c0392b";
+        ctx.beginPath();
+        ctx.moveTo(4, 34); ctx.lineTo(24, 34); ctx.lineTo(38, 82); ctx.lineTo(26, 66); ctx.lineTo(12, 84); ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        /* 右下の認定印 */
+        ctx.save();
+        ctx.translate(W - 168, H - 208);
+        ctx.rotate(-0.19);
+        ctx.strokeStyle = "rgba(192,69,61,.85)";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(0, 0, 58, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(192,69,61,.9)";
+        ctx.font = "900 21px sans-serif";
+        o.stampLines.forEach(function (line, i) {
+          ctx.fillText(line, 0, -16 + i * 27);
+        });
+        ctx.restore();
+        return cv;
+      }
+      function dateTextOf(d) {
+        return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+      }
+      function buildCertCanvas() {
+        var m = state.muni, lv = state.level;
+        var name = $("name-input").value.trim() || ("名無しの" + m.short + "通");
+        return makeCertCanvas({
+          title: m.quizName + " 認定証",
+          gradeText: lv.special ? "特 級 合 格" : "第 " + lv.grade.replace("級", "") + " 級 合 格",
+          name: name,
+          bodyLines: [
+            "右の者は、" + m.quizName + "において優秀な成績を収め、",
+            m.name + "の知識を有することをここに認定します。"
+          ],
+          scoreText: "成績： 全" + lv.questions.length + "問中 " + state.score + "問正解",
+          dateText: dateTextOf(new Date()),
+          stampLines: [m.short, "検定", "認定"]
+        });
+      }
+      function buildMasterCanvas() {
+        var name = $("master-name-input").value.trim() || "名無しの圏域通";
+        return makeCertCanvas({
+          grand: true,
+          title: "富良野圏域検定 制覇証書",
+          gradeText: "全市町村 ・ 全級 合 格",
+          name: name,
+          bodyLines: [
+            "右の者は、富良野圏域6市町村すべての検定において、",
+            "3級・2級・1級・特級の全級に合格したことをここに認定します。"
+          ],
+          scoreText: "富良野・美瑛・上富良野・中富良野・南富良野・占冠 ― 全24コース制覇",
+          dateText: dateTextOf(new Date()),
+          stampLines: ["圏域", "検定", "制覇"]
+        });
+      }
+      function downloadCanvas(cv, filename) {
+        function go(url) {
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        if (cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) { go(cv.toDataURL("image/png")); return; }
+            var url = URL.createObjectURL(blob);
+            go(url);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          }, "image/png");
+        } else {
+          go(cv.toDataURL("image/png"));
+        }
+      }
+      function shareCanvas(cv, filename, text) {
+        if (navigator.share && navigator.canShare && cv.toBlob) {
+          cv.toBlob(function (blob) {
+            if (!blob) { downloadCanvas(cv, filename); return; }
+            var file = new File([blob], filename, { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: text, text: text }).catch(function () {});
+            } else {
+              downloadCanvas(cv, filename);
+            }
+          }, "image/png");
+        } else {
+          downloadCanvas(cv, filename);
+        }
+      }
+
+      /* イベント */
+      $("m-back").addEventListener("click", function () { renderMunis(); show("scr-home"); });
+      $("home-report-btn").addEventListener("click", function () { openFeedback({ from: "scr-home" }); });
+      $("result-report-btn").addEventListener("click", function () {
+        openFeedback({
+          muniId: state.muni ? state.muni.id : "",
+          grade: state.level ? state.level.grade : "",
+          from: "scr-result"
+        });
+      });
+      $("q-report-btn").addEventListener("click", function () {
+        var q = state.level.questions[state.idx];
+        openFeedback({
+          muniId: state.muni.id, grade: state.level.grade,
+          qnum: "第" + (state.idx + 1) + "問", qtext: q.q, from: "scr-quiz"
+        });
+      });
+      $("fb-back").addEventListener("click", function () { show(fbReturn); });
+      $("fb-submit").addEventListener("click", sendFeedback);
+      $("quit-btn").addEventListener("click", function () { openMuni(state.muni); });
+      $("next-btn").addEventListener("click", function () {
+        if (state.idx < state.level.questions.length - 1) {
+          state.idx++;
+          if (progress && progress.muniId === state.muni.id && progress.gradeId === state.grade.id) {
+            progress.idx = state.idx;
+            progress.score = state.score;
+            progress.picked = state.picked;
+            progress.answered = false;
+            persist();
+          }
+          renderQuestion();
+        }
+        else showResult();
+      });
+      $("retry-btn").addEventListener("click", function () { startQuiz(state.muni, state.grade); });
+      $("muni-btn").addEventListener("click", function () { openMuni(state.muni); });
+      $("home-btn").addEventListener("click", function () { renderMunis(); show("scr-home"); });
+      $("review-btn").addEventListener("click", renderReview);
+      $("rev-back").addEventListener("click", function () { show("scr-result"); });
+      $("cert-dl-btn").addEventListener("click", function () {
+        downloadCanvas(buildCertCanvas(), "furano-kentei-cert-" + state.muni.id + "-" + state.grade.id + ".png");
+      });
+      $("cert-share-btn").addEventListener("click", function () {
+        shareCanvas(buildCertCanvas(), "furano-kentei-cert-" + state.muni.id + "-" + state.grade.id + ".png",
+          state.muni.quizName + " " + state.level.grade + " 認定証");
+      });
+      $("master-dl-btn").addEventListener("click", function () {
+        downloadCanvas(buildMasterCanvas(), "furano-kentei-master-cert.png");
+      });
+      $("master-share-btn").addEventListener("click", function () {
+        shareCanvas(buildMasterCanvas(), "furano-kentei-master-cert.png", "富良野圏域検定 制覇証書");
+      });
+      $("reset-btn").addEventListener("click", function () {
+        if (!window.confirm("保存した受験記録（ベストスコア・合否・受験回数・進行中の受験）をすべて消します。よろしいですか？")) return;
+        try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
+        best = {};
+        stats = {};
+        progress = null;
+        renderMunis();
+      });
+      $("cert-btn").addEventListener("click", function () {
+        var m = state.muni, lv = state.level;
+        var name = $("name-input").value.trim() || ("名無しの" + m.short + "通");
+        $("cert-name").textContent = name;
+        $("cert-title").textContent = m.quizName + " 認定証";
+        $("cert-grade").textContent = lv.special ? "特 級 合 格" : "第 " + lv.grade.replace("級", "") + " 級 合 格";
+        $("cert-body").innerHTML = "右の者は、" + escapeHtml(m.quizName) + "において優秀な成績を収め、<br />" + escapeHtml(m.name) + "の知識を有することをここに認定します。";
+        $("cert-stamp").innerHTML = escapeHtml(m.short) + "<br />検定<br />認定";
+        var d = new Date();
+        $("cert-date").textContent = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日　富良野イベント情報局 ふらの検定委員会（非公式）";
+        var cert = $("cert");
+        cert.classList.remove("show");
+        void cert.offsetWidth;
+        cert.classList.add("show");
+        cert.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      initSeason();
+      renderMunis();
+    </script>
+  <script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

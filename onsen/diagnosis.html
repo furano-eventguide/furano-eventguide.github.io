@@ -104,7 +104,7 @@
     </div>
   </div>
 
-  <p class="note">営業時間・料金は変わることがあります。お出かけ前に各施設の公式情報でご確認ください。冬は天候や道路状況で営業が変わることもあります。十勝岳温泉方面は冬道の運転にもご注意を。</p>
+  <p class="note">営業時間・料金は変わることがあります。お出かけ前に各施設の公式情報でご確認ください。冬は天候や道路状況で営業が変わることもあります。冬道の運転にはどこへ行くにもご注意を。適応症の記載は施設の公表情報によるもので、効果を保証するものではありません。</p>
 
   <footer>
     <div class="f-en">Furano Event Guide</div>
@@ -118,91 +118,91 @@
 // 施設データ。タグは確認済みの事実で確認済みの事実の範囲で付けている。
 // 料金の具体額・営業時間は入れない（変わるため）。
 const FACILITIES = [
-  {name:"新富良野プリンスホテル「紫彩の湯」", area:"富良野市", img:"images/shisai.jpg", credit:true,
+  {name:"新富良野プリンスホテル「紫彩の湯」", area:"富良野市", onsenType:"天然温泉", spring:"含よう素-ナトリウム・カルシウム－塩化物泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"shisai", img:"images/shisai.jpg", credit:true,
    feat:"ホテルの日帰り入浴。リゾート気分で冬の夜を。",
-   tags:["hotel","resort","gohoubi","area-furano","eff-fatigue","eff-nerve"],
+   tags:["hotel","resort","gohoubi","area-furano","eff-fatigue","eff-nerve","sys-chloride"],
    map:"新富良野プリンスホテル 紫彩の湯 富良野市", url:"https://www.princehotels.co.jp/shinfurano/facility/onsen/", urlLabel:"公式HP →"},
-  {name:"SAUNA HUT OSOTO", area:"富良野市", img:"images/osoto.jpg",
+  {name:"SAUNA HUT OSOTO", area:"富良野市", onsenType:"温泉以外（サウナ）", spring:"—", saunaDay:true, saunaNote:"予約制・貸切サウナ", anchor:"osoto", img:"images/osoto.jpg",
    feat:"森の中に佇むプライベートサウナ。バレルサウナ。",
    tags:["private","gohoubi","quiet","few","area-furano"],
    map:"SAUNA HUT OSOTO 富良野市", url:"https://osoto-saunahut.com/", urlLabel:"公式HP →"},
-  {name:"ホテル ベルヒルズ", area:"富良野市", img:"images/bellhills.jpg",
+  {name:"ホテル ベルヒルズ", area:"富良野市", onsenType:"光明石温泉（人工温泉）", spring:"光明石温泉（人工温泉）", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"bellhills", img:"images/bellhills.jpg",
    feat:"富良野市街のホテルの日帰り入浴。",
    tags:["hotel","city","area-furano","eff-shoulder","eff-cold","eff-fatigue","eff-nerve"],
    map:"ホテルベルヒルズ 富良野市", url:"https://www.bellhills.jp/", urlLabel:"公式HP →"},
-  {name:"ハイランドふらの", area:"富良野市", img:"images/highland-furano.jpg",
+  {name:"ハイランドふらの", area:"富良野市", onsenType:"天然温泉（冷鉱泉）", spring:"弱アルカリ性低張性冷鉱泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"highland", img:"images/highland-furano.jpg",
    feat:"気軽に立ち寄れる、富良野の日帰り温泉。",
    tags:["cheap","casual","area-furano"],
    map:"ハイランドふらの 富良野市", url:"https://www.highland-furano.jp/", urlLabel:"公式HP →"},
-  {name:"吹上温泉保養センター白銀荘", area:"上富良野町", img:"images/hakuginso.jpg",
+  {name:"吹上温泉保養センター白銀荘", area:"上富良野町", onsenType:"天然温泉", spring:"カルシウム・ナトリウム-硫酸塩・塩化物温泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"hakuginso", img:"images/hakuginso.jpg",
    feat:"サウナ界隈では「北の聖地」と言われる一軒。2026年11月に営業再開。冬期は経路に注意。",
-   tags:["mountain","onsenchi","quiet","area-kami","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   tags:["mountain","onsenchi","quiet","area-kami","eff-cold","eff-fatigue","eff-nerve","eff-skin","sys-sulfate","sys-chloride"],
    map:"吹上温泉保養センター白銀荘 上富良野町", url:"http://kamifurano-hokkaido.com/", urlLabel:"公式HP →"},
-  {name:"十勝岳温泉 湯元 凌雲閣", area:"上富良野町", img:"images/ryounkaku.jpg",
+  {name:"十勝岳温泉 湯元 凌雲閣", area:"上富良野町", onsenType:"天然温泉", spring:"酸性・含鉄－硫酸塩温泉ほか2源泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"ryounkaku", img:"images/ryounkaku.jpg",
    feat:"標高1280m、北海道で最も高地にある温泉宿。露天風呂からは絶景。冬道の運転には注意。",
-   tags:["mountain","onsenchi","area-kami","eff-beauty","eff-skin"],
+   tags:["mountain","onsenchi","area-kami","eff-beauty","eff-skin","sys-sulfate"],
    map:"十勝岳温泉 湯元 凌雲閣 上富良野町", url:"https://www.ryounkaku.jp/", urlLabel:"公式HP →"},
-  {name:"十勝岳温泉 カミホロ荘", area:"上富良野町", img:"images/kamihoro.jpg",
+  {name:"十勝岳温泉 カミホロ荘", area:"上富良野町", onsenType:"天然温泉", spring:"アルミニウム・カルシウムー硫酸塩泉", saunaDay:false, saunaNote:"日帰りでのサウナ利用は公式で確認できず", anchor:"kamihoro", img:"images/kamihoro.jpg",
    feat:"圧倒的な山小屋感を楽しめます。",
-   tags:["mountain","onsenchi","area-kami","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   tags:["mountain","onsenchi","area-kami","eff-cold","eff-fatigue","eff-nerve","eff-skin","sys-sulfate"],
    map:"十勝岳温泉 カミホロ荘 上富良野町", url:"https://kamihorosou.com/", urlLabel:"公式HP →"},
-  {name:"フロンティア フラヌイ温泉", area:"上富良野町", img:"images/flanui.jpg",
+  {name:"フロンティア フラヌイ温泉", area:"上富良野町", onsenType:"天然温泉", spring:"ナトリウム－炭酸水素塩・塩化物泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"flanui", img:"images/flanui.jpg",
    feat:"『北の国から』で黒板五郎を演じた俳優の田中邦衛さんが、撮影の合間にプライベートで足繁く通ったお気に入りの温泉。",
-   tags:["cheap","local","casual","area-kami","eff-fatigue","eff-beauty"],
+   tags:["cheap","local","casual","area-kami","eff-fatigue","eff-beauty","sys-bicarbonate","sys-chloride"],
    map:"フロンティア フラヌイ温泉 上富良野町", url:"https://furanui.com/", urlLabel:"公式HP →"},
-  {name:"碧の美 ゆゆ", area:"美瑛町", img:"images/yuyu.jpg",
+  {name:"碧の美 ゆゆ", area:"美瑛町", onsenType:"天然温泉", spring:"ナトリウム・マグネシウム−硫酸塩・塩化物温泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"yuyu", img:"images/yuyu.jpg",
    feat:"白金温泉にある大型リゾート温泉ホテル。",
-   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin","sys-sulfate","sys-chloride"],
    map:"碧の美ゆゆ 美瑛町", url:"http://www.shiroganeonsen.com/", urlLabel:"公式HP →"},
-  {name:"森の雫 RIN", area:"美瑛町", img:"images/rin.jpg",
+  {name:"森の雫 RIN", area:"美瑛町", onsenType:"天然温泉", spring:"ナトリウム・マグネシウム・カルシウム−硫酸塩・塩化物温泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"rin", img:"images/rin.jpg",
    feat:"白金温泉にある大型リゾート温泉ホテル。",
-   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin","sys-sulfate","sys-chloride"],
    map:"森の雫 RIN 美瑛町", url:"https://www.shirogane-kankou.com/", urlLabel:"公式HP →"},
-  {name:"松の湯", area:"美瑛町", img:"images/matsunoyu.jpg",
+  {name:"松の湯", area:"美瑛町", onsenType:"温泉以外（公衆浴場）", spring:"—", saunaDay:true, saunaNote:"サウナあり", anchor:"matsunoyu", img:"images/matsunoyu.jpg",
    feat:"地元に愛される公衆浴場。",
    tags:["local","casual","area-biei"],
    map:"松の湯 美瑛町", url:"https://www.kita-no-sento.com/sento/828-2/", urlLabel:"紹介ページ →"},
-  {name:"ホテル パークヒルズ", area:"美瑛町", img:"images/parkhills.jpg",
+  {name:"ホテル パークヒルズ", area:"美瑛町", onsenType:"天然温泉", spring:"ナトリウム・マグネシウム・カルシウム一硫酸塩・塩化物泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"parkhills", img:"images/parkhills.jpg",
    feat:"白金温泉にある大型リゾート温泉ホテル。",
-   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin","sys-sulfate","sys-chloride"],
    map:"白金温泉ホテルパークヒルズ 美瑛町", url:"https://www.biei-hotelparkhills.com/", urlLabel:"公式HP →"},
-  {name:"ふらのラテール 万華の湯", area:"中富良野町", img:"images/mange.jpg",
+  {name:"ふらのラテール 万華の湯", area:"中富良野町", onsenType:"天然温泉", spring:"ナトリウム・カルシウム－塩化物泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可（公式本文では未確認）", anchor:"mange", img:"images/mange.jpg",
    feat:"ホテル内の日帰り温泉。",
-   tags:["hotel","casual","area-naka"],
+   tags:["hotel","casual","area-naka","sys-chloride"],
    map:"ふらのラテール 万華の湯 中富良野町", url:"https://www.f-laterre.com/spa", urlLabel:"公式HP →"},
-  {name:"湯の沢温泉 森の四季", area:"占冠村", img:"images/morinoshiki.jpg",
+  {name:"湯の沢温泉 森の四季", area:"占冠村", onsenType:"天然温泉（冷鉱泉）", spring:"含よう素泉 ナトリウム・カルシウム―塩化物冷鉱泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"morinoshiki", img:"images/morinoshiki.jpg",
    feat:"源泉7.6℃をそのまま使う水風呂が名物。",
-   tags:["mizuburo","unique","cheap","area-shimu"],
+   tags:["mizuburo","unique","cheap","area-shimu","sys-chloride"],
    map:"湯の沢温泉 森の四季 占冠村", url:"https://yunosawa.com/onsen.php", urlLabel:"公式HP →"},
-  {name:"星野リゾート トマム「木林の湯」", area:"占冠村", img:"images/kirinoyu.jpg", credit:true,
+  {name:"星野リゾート トマム「木林の湯」", area:"占冠村", onsenType:"温泉以外", spring:"—", saunaDay:true, saunaNote:"日帰りでサウナ利用可", anchor:"kirinoyu", img:"images/kirinoyu.jpg", credit:true,
    feat:"トマムのリゾートで入る日帰り入浴。",
    tags:["resort","hotel","gohoubi","area-shimu"],
    map:"星野リゾート トマム 木林の湯 占冠村", url:"https://www.snowtomamu.jp/winter/spa/kirin.php", urlLabel:"公式HP →"},
-  {name:"富良野リゾートホテル エーデルヴェルメ", area:"富良野市", img:"images/edelwarme-bath.jpg", credit:true,
+  {name:"富良野リゾートホテル エーデルヴェルメ", area:"富良野市", onsenType:"光明石温泉（人工温泉）", spring:"光明石温泉（人工温泉）", saunaDay:false, saunaNote:"サウナなし", anchor:"edelwarme", img:"images/edelwarme-bath.jpg", credit:true,
    feat:"北の峰エリアのホテルの大浴場。光明石温泉（人工温泉）。",
    tags:["hotel","resort","casual","area-furano"],
    map:"富良野リゾートホテル エーデルヴェルメ 富良野市", url:"https://www.edelwarme.jp/", urlLabel:"公式HP →"},
-  {name:"富良野ナチュラクスホテル", area:"富良野市", img:"images/naturax.jpg", credit:true,
+  {name:"富良野ナチュラクスホテル", area:"富良野市", onsenType:"光明石温泉（人工温泉）", spring:"光明石温泉（人工温泉）", saunaDay:true, saunaNote:"サウナは男性浴場のみ", anchor:"naturax", img:"images/naturax.jpg", credit:true,
    feat:"富良野市街のホテルの浴場。人工温泉 光明石温泉。",
    tags:["hotel","city","area-furano"],
    map:"富良野ナチュラクスホテル 富良野市", url:"https://www.natulux.com/", urlLabel:"公式HP →"},
-  {name:"ホテル ナトゥールヴァルト富良野", area:"富良野市", img:"images/naturwald.jpg", credit:true,
+  {name:"ホテル ナトゥールヴァルト富良野", area:"富良野市", onsenType:"光明石温泉（準天然温泉）", spring:"光明石温泉（準天然温泉）", saunaDay:false, saunaNote:"サウナなし", anchor:"naturwald", img:"images/naturwald.jpg", credit:true,
    feat:"北の峰エリアのホテル。光明石温泉（準天然温泉）。",
    tags:["hotel","resort","casual","area-furano","eff-shoulder","eff-cold","eff-fatigue","eff-nerve"],
    map:"ホテル ナトゥールヴァルト富良野 富良野市", url:"https://naturwald-furano.com/", urlLabel:"公式HP →"},
-  {name:"CHALET BURLAP FURANUI", area:"富良野市", img:"images/burlap-bath.jpg", credit:true,
+  {name:"CHALET BURLAP FURANUI", area:"富良野市", onsenType:"トロン温泉（人工温泉）", spring:"トロン温泉（人工温泉）", saunaDay:false, saunaNote:"日帰りでのサウナ利用は公式で確認できず", anchor:"burlap", img:"images/burlap-bath.jpg", credit:true,
    feat:"北の峰エリアの宿。トロン温泉（人工温泉）とサウナ。",
    tags:["hotel","resort","unique","area-furano"],
    map:"CHALET BURLAP FURANUI 富良野市", url:"https://burlapfuranui.com/", urlLabel:"公式HP →"},
-  {name:"森の旅亭 びえい", area:"美瑛町", img:"images/morinoryotei.jpg", credit:true,
+  {name:"森の旅亭 びえい", area:"美瑛町", onsenType:"天然温泉", spring:"ナトリウム・カルシウム・マグネシウム硫酸塩・塩化物", saunaDay:false, saunaNote:"サウナは宿泊者のみ", anchor:"morinoryotei", img:"images/morinoryotei.jpg", credit:true,
    feat:"白金温泉の源泉かけ流しの宿。日帰りではサウナ利用不可。",
-   tags:["hotel","onsenchi","quiet","area-biei","eff-nerve","eff-skin"],
+   tags:["hotel","onsenchi","quiet","area-biei","eff-nerve","eff-skin","sys-sulfate","sys-chloride"],
    map:"森の旅亭 びえい 美瑛町", url:"https://www.biei-hotel.com/", urlLabel:"公式HP →"},
-  {name:"湯処 杖忘れの湯", area:"美瑛町", img:"images/tsuewasure.jpg", credit:true,
+  {name:"湯処 杖忘れの湯", area:"美瑛町", onsenType:"天然温泉", spring:"ナトリウム・カルシウム・マグネシウム－硫酸塩・塩化物泉", saunaDay:false, saunaNote:"サウナなし", anchor:"tsuewasure", img:"images/tsuewasure.jpg", credit:true,
    feat:"白金温泉の日帰り入浴。源泉そのままの湯、サウナなし。",
-   tags:["onsenchi","unique","casual","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   tags:["onsenchi","unique","casual","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin","sys-sulfate","sys-chloride"],
    map:"湯処 杖忘れの湯 美瑛町", url:"https://www.tsuewasure.com/", urlLabel:"公式HP →"},
-  {name:"かなやま湖保養センター", area:"南富良野町", img:"images/kanayama.jpg", credit:true,
+  {name:"かなやま湖保養センター", area:"南富良野町", onsenType:"温泉以外（日帰り浴場）", spring:"—", saunaDay:false, saunaNote:"サウナなし", anchor:"kanayama", img:"images/kanayama.jpg", credit:true,
    feat:"かなやま湖畔の日帰り浴場。キャンプ場の近く。",
    tags:["local","casual","cheap","area-minami"],
    map:"かなやま湖保養センター 南富良野町", url:"https://www.minamifurano.jp/tourism.html?id=3a480a5d33373558c6000072", urlLabel:"紹介ページ →"},
@@ -218,10 +218,15 @@ const TAG_LABEL = {
   "eff-shoulder":"適応症に肩こりの記載","eff-cold":"適応症に冷え性の記載",
   "eff-fatigue":"適応症に疲労回復の記載","eff-beauty":"美肌の記載",
   "eff-nerve":"適応症に神経痛・関節痛の記載","eff-skin":"適応症に慢性皮膚病等の記載",
+  "sys-chloride":"塩化物泉","sys-sulfate":"硫酸塩泉","sys-bicarbonate":"炭酸水素塩泉",
   "area-biei":"美瑛エリア", "area-naka":"中富良野エリア", "area-minami":"南富良野エリア", "area-shimu":"占冠エリア"
 };
 
 const QUESTIONS = [
+  {text:"今回の入浴でサウナを利用したいですか？", options:[
+    {label:"サウナを利用したい", w:{}, sauna:true},
+    {label:"サウナはなくてもよい", w:{}, sauna:false},
+  ]},
   {text:"誰と行きますか？", options:[
     {label:"一人でじっくり", w:{quiet:2, private:1}},
     {label:"二人・少人数で特別に", w:{private:3, gohoubi:2, few:2}},
@@ -241,10 +246,10 @@ const QUESTIONS = [
     {label:"ホテルの安心感", w:{hotel:2, resort:1}},
   ]},
   {text:"どのエリアがいいですか？", options:[
-    {label:"富良野市", w:{"area-furano":4}},
-    {label:"上富良野町・十勝岳方面", w:{"area-kami":4}},
-    {label:"美瑛町", w:{"area-biei":4}},
-    {label:"中富良野町・南富良野町・占冠村", w:{"area-naka":4, "area-minami":4, "area-shimu":4}},
+    {label:"富良野市", w:{"area-furano":4}, areas:["富良野市"]},
+    {label:"上富良野町・十勝岳方面", w:{"area-kami":4}, areas:["上富良野町"]},
+    {label:"美瑛町", w:{"area-biei":4}, areas:["美瑛町"]},
+    {label:"中富良野町・南富良野町・占冠村", w:{"area-naka":4, "area-minami":4, "area-shimu":4}, areas:["中富良野町","南富良野町","占冠村"]},
     {label:"こだわらない", w:{}},
   ]},
   {text:"どんな雰囲気で過ごしたいですか？", options:[
@@ -253,25 +258,31 @@ const QUESTIONS = [
     {label:"ごほうび・特別感", w:{gohoubi:3, resort:1, private:1}},
     {label:"気軽にサクッと", w:{casual:3, cheap:1}},
   ]},
-  {text:"泉質にこだわりますか？", options:[
-    {label:"はい、効能で選びたい", w:{}, next:"spring"},
+  {text:"泉質や施設が公表している適応症も参考にして選びますか？", options:[
+    {label:"はい、参考にして選びたい", w:{}, next:"spring"},
     {label:"いいえ、こだわらない", w:{}},
   ]},
 ];
 
-const SPRING_QUESTION = {text:"気になるのは？（各施設の公式の適応症・効能の記載をもとにしています）", options:[
-    {label:"肩こり", w:{"eff-shoulder":4}},
-    {label:"冷え性", w:{"eff-cold":4}},
-    {label:"疲労回復", w:{"eff-fatigue":4}},
-    {label:"美肌", w:{"eff-beauty":4}},
-    {label:"神経痛・関節痛", w:{"eff-nerve":4}},
-    {label:"肌の悩み", w:{"eff-skin":4}},
+const SPRING_QUESTION = {text:"気になるのは？（適応症は各施設の公表記載をもとにしています。効果を保証するものではありません）", options:[
+    {label:"塩化物泉（熱の湯）", w:{"sys-chloride":6}, must:"sys-chloride"},
+    {label:"硫酸塩泉（傷の湯）", w:{"sys-sulfate":6}, must:"sys-sulfate"},
+    {label:"炭酸水素塩泉（美肌の湯）", w:{"sys-bicarbonate":6}, must:"sys-bicarbonate"},
+    {label:"肩こり", w:{"eff-shoulder":6}, must:"eff-shoulder"},
+    {label:"冷え性", w:{"eff-cold":6}, must:"eff-cold"},
+    {label:"疲労回復", w:{"eff-fatigue":6}, must:"eff-fatigue"},
+    {label:"美肌", w:{"eff-beauty":6}, must:"eff-beauty"},
+    {label:"神経痛・関節痛", w:{"eff-nerve":6}, must:"eff-nerve"},
+    {label:"肌の悩み", w:{"eff-skin":6}, must:"eff-skin"},
   ]};
 
 let step = 0;
 let flow = QUESTIONS.slice();
 let scores = {};
 let springChosen = false;
+let saunaWanted = false;
+let areaFilter = null;
+let mustTag = null;
 let matched = {};
 
 function renderQuestion(){
@@ -293,6 +304,9 @@ function renderQuestion(){
 function answer(opt){
   const weights = opt.w || {};
   if (opt.next === "spring") { flow.splice(step+1, 0, SPRING_QUESTION); springChosen = true; }
+  if (opt.sauna !== undefined) saunaWanted = opt.sauna;
+  if (opt.areas) areaFilter = opt.areas;
+  if (opt.must) mustTag = opt.must;
   FACILITIES.forEach((f, i) => {
     f.tags.forEach(t => {
       if (weights[t]) {
@@ -311,13 +325,23 @@ function answer(opt){
 
 function showResult(){
   document.getElementById("diag-panel").classList.add("hidden");
-  const pool = springChosen
-    ? FACILITIES.map((f, i) => ({f, i})).filter(x => x.f.tags.some(t => t.startsWith("eff-")))
-    : FACILITIES.map((f, i) => ({f, i}));
+  let pool = FACILITIES.map((f, i) => ({f, i}));
+  if (saunaWanted) pool = pool.filter(x => x.f.saunaDay);
+  if (areaFilter) pool = pool.filter(x => areaFilter.includes(x.f.area));
+  if (mustTag) pool = pool.filter(x => x.f.tags.includes(mustTag));
   const ranked = pool
     .map(x => ({f: x.f, i: x.i, score: scores[x.i] || 0, tie: Math.random()}))
     .sort((a, b) => b.score - a.score || a.tie - b.tie)
     .slice(0, 3);
+  if (!ranked.length) {
+    document.getElementById("result-title").textContent = "条件に合う施設がありません";
+    document.getElementById("result-list").innerHTML =
+      '<p class="feat">サウナ・エリア・泉質／適応症の条件をゆるめると、候補が出てきます。もう一度診断して、条件を変えてみてください。</p>';
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("share-btn").onclick = null;
+    window.scrollTo({top: 0, behavior: "smooth"});
+    return;
+  }
   const top = ranked[0];
   document.getElementById("result-title").textContent =
     "あなたにおすすめは「" + top.f.name + "」";
@@ -332,9 +356,11 @@ function showResult(){
       (r.f.img ? '<span class="photo-wrap"><img class="spot-photo' + (r.f.img === "images/morinoshiki.jpg" ? " spot-photo-full" : "") + '" src="' + r.f.img + '" alt="' + r.f.name + '" loading="lazy">' + (r.f.credit ? '<span class="photo-credit">画像：公式サイトより</span>' : "") + '</span>' : "") +
       '<div class="rank">' + (idx === 0 ? "おすすめ" : "次点 " + idx) + '</div>' +
       '<h3 class="serif">' + r.f.name + '</h3>' +
-      '<div class="area">' + r.f.area + '</div>' +
+      '<div class="area">' + r.f.area + '／' + r.f.onsenType + '</div>' +
+      '<p class="feat">泉質：' + r.f.spring + '<br>サウナ：' + r.f.saunaNote + '</p>' +
       '<p class="feat">' + r.f.feat + '</p>' +
-      (labels.length ? '<p class="why">合うポイント：' + labels.join("／") + '</p>' : "") +
+      (labels.length ? '<p class="why">おすすめ理由：あなたの回答と合う点は「' + labels.join("／") + '」です。</p>' : '<p class="why">おすすめ理由：選んだ条件（サウナ・エリア・泉質／適応症）に合う施設です。</p>') +
+      '<a class="map" href="index.html#' + r.f.anchor + '">施設紹介ページ →</a>' +
       (r.f.url ? '<a class="map" target="_blank" rel="noopener" href="' + r.f.url + '">' + (r.f.urlLabel || "公式HP →") + '</a>' : "") +
       '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
         encodeURIComponent(r.f.map) + '">地図 →</a>';
@@ -357,7 +383,7 @@ function showResult(){
 }
 
 document.getElementById("retry-btn").addEventListener("click", () => {
-  step = 0; scores = {}; matched = {}; springChosen = false; flow = QUESTIONS.slice();
+  step = 0; scores = {}; matched = {}; springChosen = false; saunaWanted = false; areaFilter = null; mustTag = null; flow = QUESTIONS.slice();
   document.getElementById("result").classList.add("hidden");
   document.getElementById("diag-panel").classList.remove("hidden");
   document.getElementById("share-btn").textContent = "結果をシェア";

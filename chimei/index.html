@@ -78,31 +78,32 @@
 </div>
 
 <script>
+// origin（地名の由来）・info（地域情報）は将来追加用。未記入の間は表示しない。
 const POOL = [
-  {place:"麓郷", town:"富良野市", answer:"ろくごう", choices:["ろくごう","ふもとごう","ろっきょう","ふもとさと"]},
-  {place:"布礼別", town:"富良野市", answer:"ふれべつ", choices:["ふれべつ","ぬのれべつ","ふれいべつ","ほれべつ"]},
-  {place:"占冠", town:"占冠村", answer:"しむかっぷ", choices:["しむかっぷ","せんかん","うらかっぷ","しめかっぷ"]},
-  {place:"山部", town:"富良野市", answer:"やまべ", choices:["やまべ","さんぶ","やまぶ","さんべ"]},
-  {place:"布部", town:"富良野市", answer:"ぬのべ", choices:["ぬのべ","ふぶ","ぬのぶ","ほべ"]},
-  {place:"幾寅", town:"南富良野町", answer:"いくとら", choices:["いくとら","きいん","いくどら","きとら"]},
-  {place:"西達布", town:"富良野市", answer:"にしたっぷ", choices:["にしたっぷ","にしだっぷ","さいたっぷ","にしたっぽ"]},
-  {place:"達布", town:"中富良野町", answer:"たっぷ", choices:["たっぷ","だっぷ","たっぽ","たつぶ"]},
-  {place:"美馬牛", town:"美瑛町", answer:"びばうし", choices:["びばうし","みまうし","びばぎゅう","みばうし"]},
-  {place:"置杵牛", town:"美瑛町", answer:"おききねうし", choices:["おききねうし","おきしねうし","おきねうし","おっきねうし"]},
-  {place:"俵真布", town:"美瑛町", answer:"たわらまっぷ", choices:["たわらまっぷ","ひょうまっぷ","たわらまふ","ひょうしんぷ"]},
-  {place:"朗根内", town:"美瑛町", answer:"ろうねない", choices:["ろうねない","あきねない","ろうこんない","ほがらねない"]},
-  {place:"宇莫別", town:"美瑛町", answer:"うばくべつ", choices:["うばくべつ","うまくべつ","うばくべち","うまくべち"]},
-  {place:"中御料", town:"富良野市", answer:"なかごりょう", choices:["なかごりょう","ちゅうごりょう","なかおりょう","なかごりょ"]},
-  {place:"鳥沼", town:"富良野市", answer:"とりぬま", choices:["とりぬま","ちょうしょう","とりしょう","とりぬ"]},
-  {place:"学田", town:"富良野市", answer:"がくでん", choices:["がくでん","がくた","まなびだ","がくで"]},
-  {place:"島ノ下", town:"富良野市", answer:"しまのした", choices:["しまのした","とうのした","しまのもと","しまのしも"]},
-  {place:"金山", town:"南富良野町", answer:"かなやま", choices:["かなやま","きんざん","かねやま","きんやま"]},
-  {place:"双珠別", town:"占冠村", answer:"そうしゅべつ", choices:["そうしゅべつ","ふたたまべつ","そうじゅべつ","そうしゅべち"]},
-  {place:"江花", town:"上富良野町", answer:"えはな", choices:["えはな","えばな","こうか","えは"]},
-  {place:"宇文", town:"上富良野町", answer:"うぶん", choices:["うぶん","うぶみ","うもん","うぶ"]},
-  {place:"清富", town:"上富良野町", answer:"きよとみ", choices:["きよとみ","せいふ","きよふ","きよと"]},
-  {place:"五稜", town:"美瑛町", answer:"ごりょう", choices:["ごりょう","ごりょ","いつりょう","ごれい"]},
-  {place:"横牛", town:"美瑛町", answer:"よこうし", choices:["よこうし","よこぎゅう","よこうじ","よこし"]}
+  {place:"麓郷", town:"富良野市", answer:"ろくごう", choices:["ろくごう","ふもとごう","ろっきょう","ふもとさと"], origin:"", info:""},
+  {place:"布礼別", town:"富良野市", answer:"ふれべつ", choices:["ふれべつ","ぬのれべつ","ふれいべつ","ほれべつ"], origin:"", info:""},
+  {place:"占冠", town:"占冠村", answer:"しむかっぷ", choices:["しむかっぷ","せんかん","うらかっぷ","しめかっぷ"], origin:"", info:""},
+  {place:"山部", town:"富良野市", answer:"やまべ", choices:["やまべ","さんぶ","やまぶ","さんべ"], origin:"", info:""},
+  {place:"布部", town:"富良野市", answer:"ぬのべ", choices:["ぬのべ","ふぶ","ぬのぶ","ほべ"], origin:"", info:""},
+  {place:"幾寅", town:"南富良野町", answer:"いくとら", choices:["いくとら","きいん","いくどら","きとら"], origin:"", info:""},
+  {place:"西達布", town:"富良野市", answer:"にしたっぷ", choices:["にしたっぷ","にしだっぷ","さいたっぷ","にしたっぽ"], origin:"", info:""},
+  {place:"達布", town:"中富良野町", answer:"たっぷ", choices:["たっぷ","だっぷ","たっぽ","たつぶ"], origin:"", info:""},
+  {place:"美馬牛", town:"美瑛町", answer:"びばうし", choices:["びばうし","みまうし","びばぎゅう","みばうし"], origin:"", info:""},
+  {place:"置杵牛", town:"美瑛町", answer:"おききねうし", choices:["おききねうし","おきしねうし","おきねうし","おっきねうし"], origin:"", info:""},
+  {place:"俵真布", town:"美瑛町", answer:"たわらまっぷ", choices:["たわらまっぷ","ひょうまっぷ","たわらまふ","ひょうしんぷ"], origin:"", info:""},
+  {place:"朗根内", town:"美瑛町", answer:"ろうねない", choices:["ろうねない","あきねない","ろうこんない","ほがらねない"], origin:"", info:""},
+  {place:"宇莫別", town:"美瑛町", answer:"うばくべつ", choices:["うばくべつ","うまくべつ","うばくべち","うまくべち"], origin:"", info:""},
+  {place:"中御料", town:"富良野市", answer:"なかごりょう", choices:["なかごりょう","ちゅうごりょう","なかおりょう","なかごりょ"], origin:"", info:""},
+  {place:"鳥沼", town:"富良野市", answer:"とりぬま", choices:["とりぬま","ちょうしょう","とりしょう","とりぬ"], origin:"", info:""},
+  {place:"学田", town:"富良野市", answer:"がくでん", choices:["がくでん","がくた","まなびだ","がくで"], origin:"", info:""},
+  {place:"島ノ下", town:"富良野市", answer:"しまのした", choices:["しまのした","とうのした","しまのもと","しまのしも"], origin:"", info:""},
+  {place:"金山", town:"南富良野町", answer:"かなやま", choices:["かなやま","きんざん","かねやま","きんやま"], origin:"", info:""},
+  {place:"双珠別", town:"占冠村", answer:"そうしゅべつ", choices:["そうしゅべつ","ふたたまべつ","そうじゅべつ","そうしゅべち"], origin:"", info:""},
+  {place:"江花", town:"上富良野町", answer:"えはな", choices:["えはな","えばな","こうか","えは"], origin:"", info:""},
+  {place:"宇文", town:"上富良野町", answer:"うぶん", choices:["うぶん","うぶみ","うもん","うぶ"], origin:"", info:""},
+  {place:"清富", town:"上富良野町", answer:"きよとみ", choices:["きよとみ","せいふ","きよふ","きよと"], origin:"", info:""},
+  {place:"五稜", town:"美瑛町", answer:"ごりょう", choices:["ごりょう","ごりょ","いつりょう","ごれい"], origin:"", info:""},
+  {place:"横牛", town:"美瑛町", answer:"よこうし", choices:["よこうし","よこぎゅう","よこうじ","よこし"], origin:"", info:""}
 ];
 const TOTAL = 10;
 let questions = [], idx = 0, score = 0;
