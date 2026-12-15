@@ -213,7 +213,7 @@ footer{margin-top:56px;border-top:1px solid rgba(255,255,255,.12);padding-top:22
       var src=(view==="longrun")?DATA.longrun_events:DATA.past_events;
       var items=src.filter(match).slice();
       if(view==="longrun"){
-        items=items.filter(function(e){return e.end>=todayIso;});
+        items=items.filter(function(e){return e.start<=todayIso && e.end>=todayIso;});
         items.sort(function(a,b){return a.end<b.end?-1:1;});
       } else {
         items.sort(function(a,b){return a.start>b.start?-1:1;});
