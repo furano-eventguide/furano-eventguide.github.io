@@ -119,6 +119,11 @@
 
   /* ===== Weekend events ===== */
   .weekend-sub{font-size:12px;color:var(--muted);letter-spacing:.08em;white-space:nowrap;}
+  .we-toggle h2{margin:0;} .we-toggle{display:flex;align-items:center;gap:14px;width:100%;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit;}
+  .we-chevron{color:var(--gold-light);font-size:15px;transition:transform .25s ease;}
+  .we-toggle[aria-expanded="true"] .we-chevron{transform:rotate(180deg);}
+  .we-panel{display:none;}
+  .we-panel.open{display:block;}
   .we-list{display:grid;gap:10px;}
   .we-item{
     display:flex;align-items:center;gap:16px;
@@ -187,12 +192,23 @@
 
   <section class="sec-anim" id="weekend-sec">
     <div class="sec-head">
-      <span class="no">01</span><h2>今週末のイベント</h2><span class="weekend-sub" id="weekend-sub"></span><span class="line"></span>
+      <button class="we-toggle" id="weekend-toggle" aria-expanded="false" aria-controls="weekend-panel">
+        <span class="no">01</span><h2>今週末のイベント</h2><span class="weekend-sub" id="weekend-sub"></span><span class="line"></span><span class="we-chevron">▾</span>
+      </button>
     </div>
-    <div class="we-list" id="weekend-list"></div>
-    <div class="we-more">
-      <a href="https://is.gd/aB5ALC" target="_blank" rel="noopener">イベントカレンダーで全部見る →</a>
+    <div class="we-panel" id="weekend-panel">
+      <div class="we-list" id="weekend-list"></div>
+      <div class="we-more">
+        <a href="https://is.gd/aB5ALC" target="_blank" rel="noopener">イベントカレンダーで全部見る →</a>
+      </div>
     </div>
+    <script>
+      document.getElementById("weekend-toggle").addEventListener("click",function(){
+        var panel=document.getElementById("weekend-panel");
+        var open=panel.classList.toggle("open");
+        this.setAttribute("aria-expanded",open?"true":"false");
+      });
+    </script>
   </section>
 
   <section class="sec-anim">
