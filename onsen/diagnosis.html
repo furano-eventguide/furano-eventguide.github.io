@@ -166,7 +166,7 @@ const FACILITIES = [
    feat:"白金温泉にある大型リゾート温泉ホテル。",
    tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin","sys-sulfate","sys-chloride"],
    map:"白金温泉ホテルパークヒルズ 美瑛町", url:"https://www.biei-hotelparkhills.com/", urlLabel:"公式HP →"},
-  {name:"ふらのラテール 万華の湯", area:"中富良野町", onsenType:"天然温泉", spring:"ナトリウム・カルシウム－塩化物泉", saunaDay:true, saunaNote:"日帰りでサウナ利用可（公式本文では未確認）", anchor:"mange", img:"images/mange.jpg",
+  {name:"ふらのラテール 万華の湯", area:"中富良野町", onsenType:"天然温泉", spring:"ナトリウム・カルシウム－塩化物泉", saunaDay:false, saunaNote:"サウナあり（日帰り利用の可否は要確認）", anchor:"mange", img:"images/mange.jpg",
    feat:"中富良野町にある天然温泉リゾートホテル。",
    tags:["hotel","casual","area-naka","sys-chloride"],
    map:"ふらのラテール 万華の湯 中富良野町", url:"https://www.f-laterre.com/spa", urlLabel:"公式HP →"},
@@ -357,7 +357,7 @@ function showResult(){
       '<div class="rank">' + (idx === 0 ? "おすすめ" : "次点 " + idx) + '</div>' +
       '<h3 class="serif">' + r.f.name + '</h3>' +
       '<div class="area">' + r.f.area + '／' + r.f.onsenType + '</div>' +
-      '<p class="feat">泉質：' + r.f.spring + '<br>サウナ：' + r.f.saunaNote + '</p>' +
+      '<p class="feat">泉質：' + r.f.spring + '<br>日帰り入浴：可<br>サウナ：' + r.f.saunaNote + '</p>' +
       '<p class="feat">' + r.f.feat + '</p>' +
       (labels.length ? '<p class="why">おすすめ理由：あなたの回答と合う点は「' + labels.join("／") + '」です。</p>' : '<p class="why">おすすめ理由：選んだ条件（サウナ・エリア・泉質／適応症）に合う施設です。</p>') +
       '<a class="map" href="index.html#' + r.f.anchor + '">施設紹介ページ →</a>' +
