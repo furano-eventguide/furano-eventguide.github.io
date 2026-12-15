@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>冬に行きたい 富良野美瑛 日帰り入浴22選｜富良野イベント情報局</title>
+<meta name="description" content="富良野美瑛エリア6市町村の日帰り入浴22選。自治体・温泉かどうか・泉質・サウナ有無で絞り込めます。">
+<style>
+  :root{
+    --navy:#1e3a5f; --navy-deep:#101f33; --navy-mid:#16283f;
+    --gold:#c9a227; --gold-light:#e8cf7a;
+    --paper:#eef2f7; --muted:#9db1c6; --faint:#6e8299;
+    --card:rgba(255,255,255,.045); --card-line:rgba(201,162,39,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--paper); line-height:1.9; -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(201,162,39,.14), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(124,93,180,.16), transparent 55%),
+      linear-gradient(168deg, var(--navy) 0%, var(--navy-mid) 46%, var(--navy-deep) 100%);
+    background-attachment:fixed; min-height:100vh;
+  }
+  .serif{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;}
+  .wrap{max-width:720px;margin:0 auto;padding:56px 24px 0;position:relative;}
+  .hero{text-align:center;}
+  .hero svg{width:64px;height:64px;stroke:var(--gold-light);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .kicker{font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--gold-light);text-transform:uppercase;font-weight:600;margin-top:14px;}
+  h1{font-size:clamp(26px,6.4vw,40px);font-weight:600;color:#fff;letter-spacing:.08em;line-height:1.5;margin-top:16px;}
+  .catch{font-size:clamp(15px,4.2vw,19px);color:var(--gold-light);letter-spacing:.12em;margin-top:14px;}
+  .lead{font-size:14px;color:var(--muted);letter-spacing:.04em;margin:18px auto 0;max-width:560px;}
+  .lavender{height:3px;width:min(420px,78%);margin:30px auto 0;border-radius:2px;
+    background:linear-gradient(90deg, transparent, #8a6fc9 18%, #c9a8e0 50%, var(--gold) 84%, transparent);opacity:.9;}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:44px 0 14px;}
+  .sec-head .no{font-size:12px;letter-spacing:.2em;color:var(--gold-light);font-weight:700;}
+  .sec-head h2{font-size:16px;letter-spacing:.3em;color:#fff;font-weight:700;}
+  .sec-head .en{font-size:10px;letter-spacing:.3em;color:var(--faint);text-transform:uppercase;}
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg, var(--card-line), transparent);}
+  .spots{display:grid;gap:22px;}
+  .spot{background:var(--card);border:3px solid var(--gold);box-shadow:0 4px 18px rgba(0,0,0,.45);border-radius:14px;padding:20px 22px;overflow:hidden;}
+  .spot-photo{display:block;width:calc(100% + 44px);margin:-20px -22px 16px;aspect-ratio:16/10;object-fit:cover;}
+  .photo-wrap{position:relative;display:block;width:calc(100% + 44px);margin:-20px -22px 16px;}
+  .photo-wrap .spot-photo{width:100%;margin:0;}
+  .photo-credit{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;letter-spacing:.05em;}
+  .spot-photo-full{aspect-ratio:auto;object-fit:contain;max-height:480px;background:rgba(0,0,0,.25);}
+  .spot h3{font-size:18px;font-weight:600;color:#fff;letter-spacing:.04em;line-height:1.6;}
+  .feat{font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.03em;}
+  .spring{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:10px;padding:8px 12px;background:rgba(201,162,39,.09);border:1px solid rgba(201,162,39,.22);border-radius:10px;line-height:1.7;}
+  .spring-label{font-size:11px;letter-spacing:.22em;color:var(--gold-light);font-weight:700;white-space:nowrap;}
+  .spring-name{font-size:14.5px;color:#e8c766;font-weight:600;letter-spacing:.02em;}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:13px;}
+  .meta a.map:first-child{margin-left:auto;}
+  .map{color:var(--gold-light);text-decoration:none;font-weight:600;letter-spacing:.06em;
+    border:1px solid var(--card-line);border-radius:999px;padding:3px 14px;transition:background .25s ease,border-color .25s ease;}
+  .map:hover{background:rgba(201,162,39,.16);border-color:var(--gold);}
+  .omamori-photo{display:block;width:100%;max-width:520px;margin:0 auto 16px;border-radius:10px;}
+  .omamori{margin-top:44px;text-align:center;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:26px 22px;}
+  .omamori .t{font-size:17px;color:#fff;letter-spacing:.06em;}
+  .omamori p{font-size:13px;color:var(--muted);margin-top:6px;}
+  .diagnosis-cta{display:block;margin-top:18px;text-align:center;text-decoration:none;
+    border:1px solid var(--gold);border-radius:14px;padding:24px 22px;color:var(--paper);
+    transition:background .25s ease,transform .25s ease;}
+  .diagnosis-cta:hover{background:rgba(201,162,39,.12);transform:translateY(-2px);}
+  .diagnosis-cta .t{font-size:19px;color:#fff;letter-spacing:.06em;}
+  .diagnosis-cta p{font-size:13px;color:var(--muted);margin-top:4px;}
+  .note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:36px;text-align:left;}
+  footer{margin-top:64px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0 48px;text-align:center;}
+  footer .f-en{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:var(--faint);text-transform:uppercase;}
+  footer .f-name{font-size:13px;letter-spacing:.2em;color:#fff;margin-top:10px;font-weight:600;}
+  footer .f-note{font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.05em;}
+  footer a{color:var(--gold-light);text-decoration:none;}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .hero{animation:rise .9s ease both;}
+  .filters{margin-top:36px;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:20px 22px;}
+  .filters h2{font-size:15px;letter-spacing:.25em;color:#fff;}
+  .filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;}
+  .filter-row .flabel{font-size:12px;letter-spacing:.15em;color:var(--gold-light);font-weight:700;width:64px;}
+  .chip{background:rgba(255,255,255,.03);border:1px solid var(--card-line);border-radius:999px;padding:8px 16px;min-height:40px;color:var(--paper);font-size:13px;cursor:pointer;font-family:inherit;}
+  .chip:hover{border-color:var(--gold);}
+  .chip.active{background:var(--gold);border-color:var(--gold);color:#1e3a5f;font-weight:700;}
+  .filter-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px;}
+  .filter-hint{font-size:12px;color:var(--muted);}
+  .reset-btn{background:none;border:1px solid var(--card-line);border-radius:999px;padding:8px 16px;min-height:40px;color:var(--gold-light);font-size:13px;cursor:pointer;font-family:inherit;}
+  .reset-btn:hover{border-color:var(--gold);}
+  .count{font-size:13px;color:var(--muted);}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .badge{font-size:11px;color:var(--gold-light);border:1px solid var(--card-line);border-radius:999px;padding:2px 10px;}
+  .somm{font-size:13px;color:var(--paper);margin-top:10px;border-left:2px solid var(--gold);padding-left:12px;line-height:1.8;}
+  .somm-label{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold-light);font-weight:700;}
+  .hidden-card{display:none;}
+  .empty{font-size:14px;color:var(--muted);text-align:center;padding:28px 0;display:none;}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6c-2.5 3.5 2.5 5.5 0 9M24 5c-2.5 3.5 2.5 5.5 0 9M31 6c-2.5 3.5 2.5 5.5 0 9"/><path d="M6 22h36"/><path d="M9 22v4a13 13 0 0 0 13 13h4a13 13 0 0 0 13-13v-4"/><path d="M14 42l-2 3M34 42l2 3"/></svg>
+    <div class="kicker">Day-trip Bathing Guide</div>
+    <h1 class="serif">冬に行きたい<br>富良野美瑛 日帰り入浴22選</h1>
+    <p class="catch serif">温泉も、サウナも、町の湯も。</p>
+    <p class="lead">スキー帰りに、ドライブの途中に。富良野・上富良野・美瑛・中富良野・南富良野・占冠の22スポットを、自治体・温泉かどうか・泉質・サウナ有無で絞り込めます。</p>
+    <div class="lavender"></div>
+  </div>
+
+  <div class="filters" id="filters">
+    <h2 class="serif">条件で選ぶ</h2>
+    <div class="filter-row" data-filter="area"><span class="flabel">自治体</span></div>
+    <div class="filter-row" data-filter="onsen"><span class="flabel">温泉</span></div>
+    <div class="filter-row" data-filter="system"><span class="flabel">泉質</span></div>
+    <div class="filter-row" data-filter="sauna"><span class="flabel">サウナ</span></div>
+    <div class="filter-foot">
+      <p class="count" id="filter-count"></p>
+      <button type="button" class="reset-btn" id="filter-reset">条件をリセット</button>
+    </div>
+    <p class="filter-hint">条件は複数選べます。何も選んでいない項目は「すべて」として扱います。</p>
+  </div>
+  <p class="empty" id="filter-empty">条件に合う施設がありません。条件をゆるめてみてください。</p>
+
+  <section>
+    <div class="sec-head"><span class="no">01</span><h2>富良野市</h2><span class="en">FURANO</span><span class="line"></span></div>
+    <div class="spots">
+      <article class="spot" data-area="富良野市" data-onsen="natural" data-system="chloride" data-sauna="yes">
+        <span class="photo-wrap"><img class="spot-photo" src="images/shisai.jpg" alt="新富良野プリンスホテル「紫彩の湯」" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">新富良野プリンスホテル「紫彩の湯」</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">含よう素-ナトリウム・カルシウム－塩化物泉</span></p>
+        <p class="feat">ホテルの日帰り入浴。リゾート気分で冬の夜を。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>≪熱の湯≫の代表格。塩分とヨウ素で体を包み込み、保温力は富良野エリア最強クラス。スキー後に入ると、湯上がり後もまだ体があたたかい。</p><div class="meta"><a class="map official" href="https://www.princehotels.co.jp/shinfurano/facility/onsen/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AF%8C%E8%89%AF%E9%87%8E%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B9%E3%83%9B%E3%83%86%E3%83%AB%20%E7%B4%AB%E5%BD%A9%E3%81%AE%E6%B9%AF%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="富良野市" data-onsen="non" data-system="other" data-sauna="yes">
+        <img class="spot-photo" src="images/osoto.jpg" alt="SAUNA HUT OSOTO" loading="lazy">
+        <h3 class="serif">SAUNA HUT OSOTO</h3>
+        <p class="feat">森の中に佇むプライベートサウナ。バレルサウナ。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">温泉以外（サウナ）</span><span class="badge">サウナあり</span></div><div class="meta"><a class="map official" href="https://osoto-saunahut.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=SAUNA%20HUT%20OSOTO%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="富良野市" data-onsen="artificial" data-system="other" data-sauna="yes">
+        <img class="spot-photo" src="images/bellhills.jpg" alt="ホテル ベルヒルズ" loading="lazy">
+        <h3 class="serif">ホテル ベルヒルズ</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">光明石温泉（人工温泉）</span></p>
+        <p class="feat">富良野市街のホテルの日帰り入浴。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">光明石温泉（人工温泉）</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>天然の源泉ではなく光明石を使った人工温泉。さらりとした湯ざわり。天候に左右されない半露天風呂がいい。</p><div class="meta"><a class="map official" href="https://www.bellhills.jp/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%99%E3%83%AB%E3%83%92%E3%83%AB%E3%82%BA%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="富良野市" data-onsen="natural" data-system="simple other" data-sauna="yes">
+        <img class="spot-photo" src="images/highland-furano.jpg" alt="ハイランドふらの" loading="lazy">
+        <h3 class="serif">ハイランドふらの</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">単純硫黄泉（弱アルカリ性・低張性・冷鉱泉）</span></p>
+        <p class="feat">気軽に立ち寄れる、富良野の日帰り温泉。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">天然温泉（冷鉱泉）</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>やさしい泉質で長湯がしやすい≪血流の湯≫系。森林浴気分でリラックスしたい日に。</p><div class="meta"><a class="map official" href="https://www.highland-furano.jp/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%8F%E3%82%A4%E3%83%A9%E3%83%B3%E3%83%89%E3%81%B5%E3%82%89%E3%81%AE%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="富良野市" data-onsen="artificial" data-system="other" data-sauna="no">
+        <span class="photo-wrap"><img class="spot-photo" src="images/edelwarme-bath.jpg" alt="富良野リゾートホテル エーデルヴェルメ" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">富良野リゾートホテル エーデルヴェルメ</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">光明石温泉（人工温泉）</span></p>
+        <p class="feat">北の峰エリアのホテルの大浴場。スキー帰りに立ち寄りやすい。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">光明石温泉（人工温泉）</span><span class="badge">サウナなし</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>光明石を使った人工温泉。北の峰エリアで、スキーの帰りに立ち寄りやすい大浴場。</p><div class="meta"><a class="map official" href="https://www.edelwarme.jp/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E8%89%AF%E9%87%8E%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E3%83%9B%E3%83%86%E3%83%AB%20%E3%82%A8%E3%83%BC%E3%83%87%E3%83%AB%E3%83%B4%E3%82%A7%E3%83%AB%E3%83%A1%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="富良野市" data-onsen="artificial" data-system="other" data-sauna="yes">
+        <span class="photo-wrap"><img class="spot-photo" src="images/naturax.jpg" alt="富良野ナチュラクスホテル" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">富良野ナチュラクスホテル</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">光明石温泉（人工温泉）</span></p>
+        <p class="feat">富良野市街のホテルの浴場。女性は岩盤浴、男性はサウナ。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">光明石温泉（人工温泉）</span><span class="badge">サウナあり（男性浴場のみ）</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>富良野の地下水に光明石を使った人工温泉。女性浴場は岩盤浴、男性浴場はサウナという組み合わせ。</p><div class="meta"><a class="map official" href="https://www.natulux.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E8%89%AF%E9%87%8E%E3%83%8A%E3%83%81%E3%83%A5%E3%83%A9%E3%82%AF%E3%82%B9%E3%83%9B%E3%83%86%E3%83%AB%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="富良野市" data-onsen="artificial" data-system="other" data-sauna="no">
+        <span class="photo-wrap"><img class="spot-photo" src="images/naturwald.jpg" alt="ホテル ナトゥールヴァルト富良野" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">ホテル ナトゥールヴァルト富良野</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">光明石温泉（準天然温泉）</span></p>
+        <p class="feat">北の峰エリアのホテル。畳敷きの浴場と露天風呂。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">光明石温泉（準天然温泉）</span><span class="badge">サウナなし</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>公式では光明石の準天然温泉と案内される湯。畳敷きの浴場で、家族連れでも入りやすい。</p><div class="meta"><a class="map official" href="https://naturwald-furano.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%20%E3%83%8A%E3%83%88%E3%82%A5%E3%83%BC%E3%83%AB%E3%83%B4%E3%82%A1%E3%83%AB%E3%83%88%E5%AF%8C%E8%89%AF%E9%87%8E%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="富良野市" data-onsen="artificial" data-system="other" data-sauna="yes">
+        <span class="photo-wrap"><img class="spot-photo" src="images/burlap-bath.jpg" alt="CHALET BURLAP FURANUI" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">CHALET BURLAP FURANUI</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">トロン温泉（人工温泉）</span></p>
+        <p class="feat">北の峰エリアの宿。トロン温泉とサウナ。</p>
+        <div class="badges"><span class="badge">富良野市</span><span class="badge">トロン温泉（人工温泉）</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>トロン浴素を使った人工温泉で、富良野では珍しいタイプ。サウナと合わせて楽しめる。</p><div class="meta"><a class="map official" href="https://burlapfuranui.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=CHALET%20BURLAP%20FURANUI%20%E5%AF%8C%E8%89%AF%E9%87%8E%E5%B8%82" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="no">02</span><h2>上富良野町</h2><span class="en">KAMIFURANO</span><span class="line"></span></div>
+    <div class="spots">
+      <article class="spot" data-area="上富良野町" data-onsen="natural" data-system="sulfate chloride" data-sauna="yes">
+        <img class="spot-photo" src="images/hakuginso.jpg" alt="吹上温泉保養センター白銀荘" loading="lazy">
+        <h3 class="serif">吹上温泉保養センター白銀荘</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">カルシウム・ナトリウム-硫酸塩・塩化物温泉</span></p>
+        <p class="feat">サウナ界隈では「北の聖地」と言われる一軒。2026年11月に営業再開。冬期は道道966号が白金側から通行止めになるため、経路に注意。</p>
+        <div class="badges"><span class="badge">上富良野町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>≪傷の湯≫の硫酸塩泉と、保温力の塩化物泉の両立型。登山や観光のあとの疲れをほどくのに向く。</p><div class="meta"><a class="map official" href="http://kamifurano-hokkaido.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%90%B9%E4%B8%8A%E6%B8%A9%E6%B3%89%E4%BF%9D%E9%A4%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E7%99%BD%E9%8A%80%E8%8D%98%20%E4%B8%8A%E5%AF%8C%E8%89%AF%E9%87%8E%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="上富良野町" data-onsen="natural" data-system="sulfate" data-sauna="yes">
+        <img class="spot-photo" src="images/ryounkaku.jpg" alt="十勝岳温泉 湯元 凌雲閣" loading="lazy">
+        <h3 class="serif">十勝岳温泉 湯元 凌雲閣</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">酸性・含鉄－硫酸塩温泉ほか2源泉</span></p>
+        <p class="feat">標高1280m、北海道で最も高地にある温泉宿。露天風呂からは絶景。冬道の運転には注意。</p>
+        <div class="badges"><span class="badge">上富良野町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>1号井はぴりっとシャープな酸性の≪ツンデレ系≫、2号井はまろやかな中性の癒し系。同じ施設で湯のハシゴができる超レアケース。</p><div class="meta"><a class="map official" href="https://www.ryounkaku.jp/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E5%8B%9D%E5%B2%B3%E6%B8%A9%E6%B3%89%20%E6%B9%AF%E5%85%83%20%E5%87%8C%E9%9B%B2%E9%96%A3%20%E4%B8%8A%E5%AF%8C%E8%89%AF%E9%87%8E%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="上富良野町" data-onsen="natural" data-system="sulfate" data-sauna="yes">
+        <img class="spot-photo" src="images/kamihoro.jpg" alt="十勝岳温泉 カミホロ荘" loading="lazy">
+        <h3 class="serif">十勝岳温泉 カミホロ荘</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">アルミニウム・カルシウムー硫酸塩泉</span></p>
+        <p class="feat">圧倒的な山小屋感を楽しめます。</p>
+        <div class="badges"><span class="badge">上富良野町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>≪傷の湯≫と呼ばれる硫酸塩泉。標高の高い十勝岳温泉で、静かに湯と向き合える。</p><div class="meta"><a class="map official" href="https://kamihorosou.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E5%8B%9D%E5%B2%B3%E6%B8%A9%E6%B3%89%20%E3%82%AB%E3%83%9F%E3%83%9B%E3%83%AD%E8%8D%98%20%E4%B8%8A%E5%AF%8C%E8%89%AF%E9%87%8E%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="上富良野町" data-onsen="natural" data-system="bicarbonate chloride" data-sauna="yes">
+        <img class="spot-photo" src="images/flanui.jpg" alt="フロンティア フラヌイ温泉" loading="lazy">
+        <h3 class="serif">フロンティア フラヌイ温泉</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">ナトリウム－炭酸水素塩・塩化物泉</span></p>
+        <p class="feat">『北の国から』で黒板五郎を演じた俳優の田中邦衛さんが、撮影の合間にプライベートで足繁く通ったお気に入りの温泉。</p>
+        <div class="badges"><span class="badge">上富良野町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>つるつる≪美肌の湯≫と保温系の二刀流。源泉そのままのぬるい湯と温めた浴槽を行き来するのが楽しい。</p><div class="meta"><a class="map official" href="https://furanui.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%83%AD%E3%83%B3%E3%83%86%E3%82%A3%E3%82%A2%20%E3%83%95%E3%83%A9%E3%83%8C%E3%82%A4%E6%B8%A9%E6%B3%89%20%E4%B8%8A%E5%AF%8C%E8%89%AF%E9%87%8E%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="no">03</span><h2>美瑛町</h2><span class="en">BIEI</span><span class="line"></span></div>
+    <div class="spots">
+      <article class="spot" data-area="美瑛町" data-onsen="natural" data-system="sulfate chloride" data-sauna="yes">
+        <img class="spot-photo" src="images/yuyu.jpg" alt="碧の美 ゆゆ" loading="lazy">
+        <h3 class="serif">碧の美 ゆゆ</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">ナトリウム・マグネシウム−硫酸塩・塩化物温泉</span></p>
+        <p class="feat">白金温泉にある「健康と美」をテーマにした温泉（旧湯元白金温泉ホテル）。</p>
+        <div class="badges"><span class="badge">美瑛町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>白金温泉の硫酸塩・塩化物泉。≪傷の湯≫と≪熱の湯≫の要素をあわせ持つ、なめらかな湯ざわり。</p><div class="meta"><a class="map official" href="http://www.shiroganeonsen.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%A2%A7%E3%81%AE%E7%BE%8E%E3%82%86%E3%82%86%20%E7%BE%8E%E7%91%9B%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="美瑛町" data-onsen="natural" data-system="sulfate chloride" data-sauna="yes">
+        <img class="spot-photo" src="images/rin.jpg" alt="森の雫 RIN" loading="lazy">
+        <h3 class="serif">森の雫 RIN</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">ナトリウム・マグネシウム・カルシウム−硫酸塩・塩化物温泉</span></p>
+        <p class="feat">白金温泉にある「森と自然を遊ぶ宿」をテーマにした温泉（旧大雪山白金観光ホテル）。</p>
+        <div class="badges"><span class="badge">美瑛町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>白金温泉の硫酸塩・塩化物泉。ミネラル分を含む湯を、露天の雪景色と一緒に味わいたい。</p><div class="meta"><a class="map official" href="https://www.shirogane-kankou.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%A3%AE%E3%81%AE%E9%9B%AB%20RIN%20%E7%BE%8E%E7%91%9B%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="美瑛町" data-onsen="non" data-system="other" data-sauna="yes">
+        <img class="spot-photo" src="images/matsunoyu.jpg" alt="松の湯" loading="lazy">
+        <h3 class="serif">松の湯</h3>
+        <p class="feat">地元に愛される公衆浴場。</p>
+        <div class="badges"><span class="badge">美瑛町</span><span class="badge">温泉以外（公衆浴場）</span><span class="badge">サウナあり</span></div><div class="meta"><a class="map official" href="https://www.kita-no-sento.com/sento/828-2/" target="_blank" rel="noopener">紹介ページ →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E3%81%AE%E6%B9%AF%20%E7%BE%8E%E7%91%9B%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="美瑛町" data-onsen="natural" data-system="sulfate chloride" data-sauna="yes">
+        <img class="spot-photo" src="images/parkhills.jpg" alt="ホテル パークヒルズ" loading="lazy">
+        <h3 class="serif">ホテル パークヒルズ</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">ナトリウム・マグネシウム・カルシウム一硫酸塩・塩化物泉</span></p>
+        <p class="feat">白金温泉にある大型リゾート温泉ホテル。</p>
+        <div class="badges"><span class="badge">美瑛町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>白金温泉の硫酸塩・塩化物泉。ホテルの大浴場で、サウナと合わせてゆっくり過ごせる。</p><div class="meta"><a class="map official" href="https://www.biei-hotelparkhills.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E9%87%91%E6%B8%A9%E6%B3%89%E3%83%9B%E3%83%86%E3%83%AB%E3%83%91%E3%83%BC%E3%82%AF%E3%83%92%E3%83%AB%E3%82%BA%20%E7%BE%8E%E7%91%9B%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="美瑛町" data-onsen="natural" data-system="sulfate chloride" data-sauna="no">
+        <span class="photo-wrap"><img class="spot-photo" src="images/morinoryotei.jpg" alt="森の旅亭 びえい" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">森の旅亭 びえい</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">ナトリウム・カルシウム・マグネシウム硫酸塩・塩化物</span></p>
+        <p class="feat">白金温泉の源泉かけ流しの宿。日帰りではサウナ利用不可。</p>
+        <div class="badges"><span class="badge">美瑛町</span><span class="badge">天然温泉</span><span class="badge">サウナなし（日帰り）</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>源泉かけ流しの白金温泉。日帰りではサウナは使えないので、湯そのものをじっくり楽しむ場所。</p><div class="meta"><a class="map official" href="https://www.biei-hotel.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%A3%AE%E3%81%AE%E6%97%85%E4%BA%AD%20%E3%81%B3%E3%81%88%E3%81%84%20%E7%BE%8E%E7%91%9B%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="美瑛町" data-onsen="natural" data-system="sulfate chloride" data-sauna="no">
+        <span class="photo-wrap"><img class="spot-photo" src="images/tsuewasure.jpg" alt="湯処 杖忘れの湯" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">湯処 杖忘れの湯</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">ナトリウム・カルシウム・マグネシウム－硫酸塩・塩化物泉</span></p>
+        <p class="feat">白金温泉にある「本物の温泉をもっと身近に」をコンセプトにした宿。</p>
+        <div class="badges"><span class="badge">美瑛町</span><span class="badge">天然温泉</span><span class="badge">サウナなし</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>加水・加温・循環なしの源泉そのままをうたう湯。鉄分で淡くにごる、鮮度の高い温泉。</p><div class="meta"><a class="map official" href="https://www.tsuewasure.com/" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E5%87%A6%20%E6%9D%96%E5%BF%98%E3%82%8C%E3%81%AE%E6%B9%AF%20%E7%BE%8E%E7%91%9B%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>中富良野町</h2><span class="en">NAKAFURANO</span><span class="line"></span></div>
+    <div class="spots">
+      <article class="spot" data-area="中富良野町" data-onsen="natural" data-system="chloride" data-sauna="yes">
+        <img class="spot-photo" src="images/mange.jpg" alt="ふらのラテール 万華の湯" loading="lazy">
+        <h3 class="serif">ふらのラテール 万華の湯</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">ナトリウム・カルシウム－塩化物泉</span></p>
+        <p class="feat">中富良野町にある天然温泉リゾートホテル。</p>
+        <div class="badges"><span class="badge">中富良野町</span><span class="badge">天然温泉</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>紫彩の湯と同じ≪熱の湯≫系統だけど、肌ざわりはマイルド。湯あたりしにくい、ほっと落ち着く系。</p><div class="meta"><a class="map official" href="https://www.f-laterre.com/spa" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%81%B5%E3%82%89%E3%81%AE%E3%83%A9%E3%83%86%E3%83%BC%E3%83%AB%20%E4%B8%87%E8%8F%AF%E3%81%AE%E6%B9%AF%20%E4%B8%AD%E5%AF%8C%E8%89%AF%E9%87%8E%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="no">05</span><h2>南富良野町</h2><span class="en">MINAMIFURANO</span><span class="line"></span></div>
+    <div class="spots">
+      <article class="spot" data-area="南富良野町" data-onsen="non" data-system="other" data-sauna="no">
+        <span class="photo-wrap"><img class="spot-photo" src="images/kanayama.jpg" alt="かなやま湖保養センター" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">かなやま湖保養センター</h3>
+        <p class="feat">かなやま湖畔の日帰り浴場。キャンプ場の近く。</p>
+        <div class="badges"><span class="badge">南富良野町</span><span class="badge">温泉以外（日帰り浴場）</span><span class="badge">サウナなし</span></div><div class="meta"><a class="map official" href="https://www.minamifurano.jp/tourism.html?id=3a480a5d33373558c6000072" target="_blank" rel="noopener">紹介ページ →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%AA%E3%82%84%E3%81%BE%E6%B9%96%E4%BF%9D%E9%A4%8A%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%8D%97%E5%AF%8C%E8%89%AF%E9%87%8E%E7%94%BA" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="no">06</span><h2>占冠村</h2><span class="en">SHIMUKAPPU</span><span class="line"></span></div>
+    <div class="spots">
+      <article class="spot" data-area="占冠村" data-onsen="natural" data-system="chloride" data-sauna="yes">
+        <img class="spot-photo spot-photo-full" src="images/morinoshiki.jpg" alt="湯の沢温泉 森の四季" loading="lazy">
+        <h3 class="serif">湯の沢温泉 森の四季</h3>
+        <p class="spring"><span class="spring-label">泉質名</span><span class="spring-name">含よう素泉 ナトリウム・カルシウム―塩化物冷鉱泉</span></p>
+        <p class="feat">源泉7.6℃をそのまま使う水風呂が名物。</p>
+        <div class="badges"><span class="badge">占冠村</span><span class="badge">天然温泉（冷鉱泉）</span><span class="badge">サウナあり</span></div><!-- 温泉ソムリエの一言：本人確認前の下書き --><p class="somm"><span class="somm-label">温泉ソムリエの一言</span>成分濃度が体液に近い等張性の≪熱の湯≫。源泉そのままの冷たい水風呂とサウナの往復が名物。</p><div class="meta"><a class="map official" href="https://yunosawa.com/onsen.php" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E3%81%AE%E6%B2%A2%E6%B8%A9%E6%B3%89%20%E6%A3%AE%E3%81%AE%E5%9B%9B%E5%AD%A3%20%E5%8D%A0%E5%86%A0%E6%9D%91" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+      <article class="spot" data-area="占冠村" data-onsen="non" data-system="other" data-sauna="yes">
+        <span class="photo-wrap"><img class="spot-photo" src="images/kirinoyu.jpg" alt="星野リゾート トマム「木林の湯」" loading="lazy"><span class="photo-credit">画像：公式サイトより</span></span>
+        <h3 class="serif">星野リゾート トマム「木林の湯」</h3>
+        <p class="feat">トマムのリゾートで入る日帰り入浴。</p>
+        <div class="badges"><span class="badge">占冠村</span><span class="badge">温泉以外</span><span class="badge">サウナあり</span></div><div class="meta"><a class="map official" href="https://www.snowtomamu.jp/winter/spa/kirin.php" target="_blank" rel="noopener">公式HP →</a><a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%98%9F%E9%87%8E%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%20%E3%83%88%E3%83%9E%E3%83%A0%20%E6%9C%A8%E6%9E%97%E3%81%AE%E6%B9%AF%20%E5%8D%A0%E5%86%A0%E6%9D%91" target="_blank" rel="noopener">地図 →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="omamori">
+    <img class="omamori-photo" src="images/totonou-mamori.jpg" alt="上富良野神社のととのう守" loading="lazy">
+    <div class="t serif">上富良野神社の「ととのう守」</div>
+    <p>サウナ巡りのお供に。<br>サウナ好きの間で話題のお守りです。</p>
+    <p><a class="map official" href="https://kamifuranojinja.jp/" target="_blank" rel="noopener">上富良野神社 公式HP →</a></p>
+  </div>
+
+  <a class="diagnosis-cta" href="diagnosis.html">
+    <div class="t serif">あなたに合うサウナ診断</div>
+    <p>質問に答えると、22施設の中から合う場所をおすすめします →</p>
+  </a>
+
+  <p class="note">人工温泉・準天然温泉は公式表記に従って区別しています。営業時間・料金は掲載していません。お出かけ前に各施設の公式情報でご確認ください。冬は天候や道路状況で営業が変わることもあります。冬道の運転にはどこへ行くにもご注意を。<br>掲載されていない施設があれば教えてください。「温泉ソムリエの一言」は個人の感想です。</p>
+
+  <footer>
+    <div class="f-en">Furano Event Guide</div>
+    <div class="f-name serif">富良野イベント情報局</div>
+    <div class="f-note">非公式・個人運営の地域メディアです。<a href="../">ホームページへ戻る</a></div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var GROUPS={
+    area:[["富良野市","富良野市"],["上富良野町","上富良野町"],["美瑛町","美瑛町"],["中富良野町","中富良野町"],["南富良野町","南富良野町"],["占冠村","占冠村"]],
+    onsen:[["natural","天然温泉"],["artificial","人工・準天然温泉"],["non","温泉以外"]],
+    system:[["chloride","塩化物泉（熱の湯）"],["sulfate","硫酸塩泉（傷の湯）"],["bicarbonate","炭酸水素塩泉（美肌の湯）"],["simple","単純温泉"],["other","その他・未確認"]],
+    sauna:[["yes","サウナあり"],["no","サウナなし"]]
+  };
+  // 各軸は選択中の値の集合。空＝すべて。軸内はOR、軸同士はAND。
+  var state={area:{},onsen:{},system:{},sauna:{}};
+  var cards=[].slice.call(document.querySelectorAll(".spot[data-area]"));
+  function anySelected(set){for(var k in set){if(set[k])return true;}return false;}
+  function matchAxis(set,values){
+    if(!anySelected(set))return true;
+    for(var i=0;i<values.length;i++){if(set[values[i]])return true;}
+    return false;
+  }
+  function apply(){
+    var n=0;
+    cards.forEach(function(c){
+      var ok=matchAxis(state.area,[c.dataset.area])
+        &&matchAxis(state.onsen,[c.dataset.onsen])
+        &&matchAxis(state.system,(c.dataset.system||"").split(" "))
+        &&matchAxis(state.sauna,[c.dataset.sauna]);
+      c.classList.toggle("hidden-card",!ok);
+      if(ok)n++;
+    });
+    document.querySelectorAll("section").forEach(function(sec){
+      var vis=sec.querySelectorAll(".spot:not(.hidden-card)").length;
+      sec.style.display=vis?"":"none";
+    });
+    document.getElementById("filter-count").textContent=n+"件が条件に合います（全"+cards.length+"件）";
+    document.getElementById("filter-empty").style.display=n?"none":"block";
+  }
+  Object.keys(GROUPS).forEach(function(key){
+    var row=document.querySelector('[data-filter="'+key+'"]');
+    GROUPS[key].forEach(function(pair){
+      var b=document.createElement("button");
+      b.type="button"; b.className="chip"; b.textContent=pair[1];
+      b.setAttribute("aria-pressed","false");
+      b.addEventListener("click",function(){
+        var on=!state[key][pair[0]];
+        state[key][pair[0]]=on;
+        b.classList.toggle("active",on);
+        b.setAttribute("aria-pressed",on?"true":"false");
+        apply();
+      });
+      row.appendChild(b);
+    });
+  });
+  document.getElementById("filter-reset").addEventListener("click",function(){
+    Object.keys(state).forEach(function(key){state[key]={};});
+    document.querySelectorAll(".chip.active").forEach(function(x){
+      x.classList.remove("active"); x.setAttribute("aria-pressed","false");
+    });
+    apply();
+  });
+  apply();
+})();
+</script>
+<script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

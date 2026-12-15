@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたに合うサウナ診断｜富良野イベント情報局</title>
+<meta name="description" content="質問に答えると、富良野・美瑛エリアの日帰り入浴22施設の中から、あなたに合う場所をおすすめします。">
+<style>
+  :root{
+    --navy:#1e3a5f; --navy-deep:#101f33; --navy-mid:#16283f;
+    --gold:#c9a227; --gold-light:#e8cf7a;
+    --paper:#eef2f7; --muted:#9db1c6; --faint:#6e8299;
+    --card:rgba(255,255,255,.045); --card-line:rgba(201,162,39,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--paper); line-height:1.9; -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(201,162,39,.14), transparent 60%),
+      radial-gradient(900px 600px at -10% 30%, rgba(124,93,180,.16), transparent 55%),
+      linear-gradient(168deg, var(--navy) 0%, var(--navy-mid) 46%, var(--navy-deep) 100%);
+    background-attachment:fixed; min-height:100vh;
+  }
+  .serif{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;}
+  .wrap{max-width:720px;margin:0 auto;padding:56px 24px 0;position:relative;}
+  .hero{text-align:center;animation:rise .9s ease both;}
+  .hero svg{width:64px;height:64px;stroke:var(--gold-light);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .kicker{font-size:11px;letter-spacing:.5em;text-indent:.5em;color:var(--gold-light);text-transform:uppercase;font-weight:600;margin-top:14px;}
+  h1{font-size:clamp(26px,6.4vw,40px);font-weight:600;color:#fff;letter-spacing:.08em;line-height:1.5;margin-top:16px;}
+  .catch{font-size:clamp(15px,4.2vw,19px);color:var(--gold-light);letter-spacing:.12em;margin-top:14px;}
+  .lead{font-size:14px;color:var(--muted);letter-spacing:.04em;margin:18px auto 0;max-width:560px;}
+  .lavender{height:3px;width:min(420px,78%);margin:30px auto 0;border-radius:2px;
+    background:linear-gradient(90deg, transparent, #8a6fc9 18%, #c9a8e0 50%, var(--gold) 84%, transparent);opacity:.9;}
+  .panel{margin-top:36px;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:28px 24px;}
+  .progress{font-size:12px;letter-spacing:.3em;color:var(--gold-light);font-weight:700;}
+  .q-text{font-size:20px;color:#fff;letter-spacing:.04em;margin-top:10px;line-height:1.7;}
+  .options{display:grid;gap:10px;margin-top:20px;}
+  .opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--card-line);
+    border-radius:12px;padding:14px 18px;color:var(--paper);font-size:15px;letter-spacing:.03em;cursor:pointer;
+    font-family:inherit;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+  .opt:hover{background:rgba(201,162,39,.14);border-color:var(--gold);transform:translateY(-1px);}
+  .btn{display:inline-block;margin-top:22px;background:none;border:1px solid var(--gold);border-radius:999px;
+    padding:10px 28px;color:var(--gold-light);font-size:14px;font-weight:600;letter-spacing:.08em;cursor:pointer;
+    font-family:inherit;text-decoration:none;transition:background .2s ease;}
+  .btn:hover{background:rgba(201,162,39,.16);}
+  .result-label{font-size:12px;letter-spacing:.3em;color:var(--gold-light);font-weight:700;text-align:center;}
+  .spot{background:var(--card);border:3px solid var(--gold);box-shadow:0 4px 18px rgba(0,0,0,.45);border-radius:14px;padding:20px 22px;overflow:hidden;margin-top:14px;text-align:left;}
+  .spot.top{border-color:var(--gold);}
+  .spot-photo{display:block;width:calc(100% + 44px);margin:-20px -22px 16px;aspect-ratio:16/10;object-fit:cover;}
+  .spot-photo-full{aspect-ratio:auto;max-height:480px;object-fit:contain;background:rgba(0,0,0,.25);}
+  .photo-wrap{position:relative;display:block;width:calc(100% + 44px);margin:-20px -22px 16px;}
+  .photo-wrap .spot-photo{width:100%;margin:0;}
+  .photo-credit{position:absolute;right:8px;bottom:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;letter-spacing:.05em;}
+  .spot .map + .map{margin-left:8px;}
+  .spot .rank{font-size:11px;letter-spacing:.3em;color:var(--gold-light);font-weight:700;}
+  .spot h3{font-size:19px;font-weight:600;color:#fff;letter-spacing:.04em;line-height:1.6;margin-top:2px;}
+  .spot .area{font-size:12px;color:var(--faint);letter-spacing:.15em;}
+  .feat{font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:.03em;}
+  .why{font-size:13px;color:var(--gold-light);margin-top:8px;letter-spacing:.03em;}
+  .map{display:inline-block;margin-top:12px;color:var(--gold-light);text-decoration:none;font-weight:600;font-size:13px;letter-spacing:.06em;
+    border:1px solid var(--card-line);border-radius:999px;padding:3px 14px;transition:background .25s ease,border-color .25s ease;}
+  .map:hover{background:rgba(201,162,39,.16);border-color:var(--gold);}
+  .actions{text-align:center;}
+  .note{font-size:12px;color:var(--muted);line-height:1.9;margin-top:36px;text-align:center;}
+  footer{margin-top:64px;border-top:1px solid rgba(255,255,255,.12);padding:32px 0 48px;text-align:center;}
+  footer .f-en{font-size:10px;letter-spacing:.42em;text-indent:.42em;color:var(--faint);text-transform:uppercase;}
+  footer .f-name{font-size:13px;letter-spacing:.2em;color:#fff;margin-top:10px;font-weight:600;}
+  footer .f-note{font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.05em;}
+  footer a{color:var(--gold-light);text-decoration:none;}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6c-2.5 3.5 2.5 5.5 0 9M24 5c-2.5 3.5 2.5 5.5 0 9M31 6c-2.5 3.5 2.5 5.5 0 9"/><path d="M6 22h36"/><path d="M9 22v4a13 13 0 0 0 13 13h4a13 13 0 0 0 13-13v-4"/><path d="M14 42l-2 3M34 42l2 3"/></svg>
+    <div class="kicker">Sauna Diagnosis</div>
+    <h1 class="serif">あなたに合う<br>サウナ診断</h1>
+    <p class="catch serif">質問に答えて、冬の行き先を決めよう。</p>
+    <p class="lead">富良野・美瑛エリアの日帰り入浴22施設の中から、あなたの答えに合う場所をおすすめします。</p>
+    <div class="lavender"></div>
+  </div>
+
+  <div class="panel" id="diag-panel">
+    <div class="progress" id="progress"></div>
+    <div class="q-text serif" id="q-text"></div>
+    <div class="options" id="options"></div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="panel" style="text-align:center;">
+      <div class="result-label">診断結果</div>
+      <div class="q-text serif" id="result-title"></div>
+      <div id="result-list"></div>
+      <div class="actions">
+        <button class="btn" id="share-btn" type="button">結果をシェア</button>
+        <button class="btn" id="retry-btn" type="button">もう一度診断する</button>
+        <br>
+        <a class="btn" href="index.html">22選の一覧を見る</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">営業時間・料金は変わることがあります。お出かけ前に各施設の公式情報でご確認ください。冬は天候や道路状況で営業が変わることもあります。十勝岳温泉方面は冬道の運転にもご注意を。</p>
+
+  <footer>
+    <div class="f-en">Furano Event Guide</div>
+    <div class="f-name serif">富良野イベント情報局</div>
+    <div class="f-note">非公式・個人運営の地域メディアです。<a href="index.html">日帰り入浴22選へ</a>／<a href="../">ホームページへ戻る</a></div>
+  </footer>
+
+</div>
+
+<script>
+// 施設データ。タグは確認済みの事実で確認済みの事実の範囲で付けている。
+// 料金の具体額・営業時間は入れない（変わるため）。
+const FACILITIES = [
+  {name:"新富良野プリンスホテル「紫彩の湯」", area:"富良野市", img:"images/shisai.jpg", credit:true,
+   feat:"ホテルの日帰り入浴。リゾート気分で冬の夜を。",
+   tags:["hotel","resort","gohoubi","area-furano","eff-fatigue","eff-nerve"],
+   map:"新富良野プリンスホテル 紫彩の湯 富良野市", url:"https://www.princehotels.co.jp/shinfurano/facility/onsen/", urlLabel:"公式HP →"},
+  {name:"SAUNA HUT OSOTO", area:"富良野市", img:"images/osoto.jpg",
+   feat:"森の中に佇むプライベートサウナ。バレルサウナ。",
+   tags:["private","gohoubi","quiet","few","area-furano"],
+   map:"SAUNA HUT OSOTO 富良野市", url:"https://osoto-saunahut.com/", urlLabel:"公式HP →"},
+  {name:"ホテル ベルヒルズ", area:"富良野市", img:"images/bellhills.jpg",
+   feat:"富良野市街のホテルの日帰り入浴。",
+   tags:["hotel","city","area-furano","eff-shoulder","eff-cold","eff-fatigue","eff-nerve"],
+   map:"ホテルベルヒルズ 富良野市", url:"https://www.bellhills.jp/", urlLabel:"公式HP →"},
+  {name:"ハイランドふらの", area:"富良野市", img:"images/highland-furano.jpg",
+   feat:"気軽に立ち寄れる、富良野の日帰り温泉。",
+   tags:["cheap","casual","area-furano"],
+   map:"ハイランドふらの 富良野市", url:"https://www.highland-furano.jp/", urlLabel:"公式HP →"},
+  {name:"吹上温泉保養センター白銀荘", area:"上富良野町", img:"images/hakuginso.jpg",
+   feat:"サウナ界隈では「北の聖地」と言われる一軒。2026年11月に営業再開。冬期は経路に注意。",
+   tags:["mountain","onsenchi","quiet","area-kami","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   map:"吹上温泉保養センター白銀荘 上富良野町", url:"http://kamifurano-hokkaido.com/", urlLabel:"公式HP →"},
+  {name:"十勝岳温泉 湯元 凌雲閣", area:"上富良野町", img:"images/ryounkaku.jpg",
+   feat:"標高1280m、北海道で最も高地にある温泉宿。露天風呂からは絶景。冬道の運転には注意。",
+   tags:["mountain","onsenchi","area-kami","eff-beauty","eff-skin"],
+   map:"十勝岳温泉 湯元 凌雲閣 上富良野町", url:"https://www.ryounkaku.jp/", urlLabel:"公式HP →"},
+  {name:"十勝岳温泉 カミホロ荘", area:"上富良野町", img:"images/kamihoro.jpg",
+   feat:"圧倒的な山小屋感を楽しめます。",
+   tags:["mountain","onsenchi","area-kami","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   map:"十勝岳温泉 カミホロ荘 上富良野町", url:"https://kamihorosou.com/", urlLabel:"公式HP →"},
+  {name:"フロンティア フラヌイ温泉", area:"上富良野町", img:"images/flanui.jpg",
+   feat:"『北の国から』で黒板五郎を演じた俳優の田中邦衛さんが、撮影の合間にプライベートで足繁く通ったお気に入りの温泉。",
+   tags:["cheap","local","casual","area-kami","eff-fatigue","eff-beauty"],
+   map:"フロンティア フラヌイ温泉 上富良野町", url:"https://furanui.com/", urlLabel:"公式HP →"},
+  {name:"碧の美 ゆゆ", area:"美瑛町", img:"images/yuyu.jpg",
+   feat:"白金温泉にある大型リゾート温泉ホテル。",
+   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   map:"碧の美ゆゆ 美瑛町", url:"http://www.shiroganeonsen.com/", urlLabel:"公式HP →"},
+  {name:"森の雫 RIN", area:"美瑛町", img:"images/rin.jpg",
+   feat:"白金温泉にある大型リゾート温泉ホテル。",
+   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   map:"森の雫 RIN 美瑛町", url:"https://www.shirogane-kankou.com/", urlLabel:"公式HP →"},
+  {name:"松の湯", area:"美瑛町", img:"images/matsunoyu.jpg",
+   feat:"地元に愛される公衆浴場。",
+   tags:["local","casual","area-biei"],
+   map:"松の湯 美瑛町", url:"https://www.kita-no-sento.com/sento/828-2/", urlLabel:"紹介ページ →"},
+  {name:"ホテル パークヒルズ", area:"美瑛町", img:"images/parkhills.jpg",
+   feat:"白金温泉にある大型リゾート温泉ホテル。",
+   tags:["hotel","onsenchi","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   map:"白金温泉ホテルパークヒルズ 美瑛町", url:"https://www.biei-hotelparkhills.com/", urlLabel:"公式HP →"},
+  {name:"ふらのラテール 万華の湯", area:"中富良野町", img:"images/mange.jpg",
+   feat:"ホテル内の日帰り温泉。",
+   tags:["hotel","casual","area-naka"],
+   map:"ふらのラテール 万華の湯 中富良野町", url:"https://www.f-laterre.com/spa", urlLabel:"公式HP →"},
+  {name:"湯の沢温泉 森の四季", area:"占冠村", img:"images/morinoshiki.jpg",
+   feat:"源泉7.6℃をそのまま使う水風呂が名物。",
+   tags:["mizuburo","unique","cheap","area-shimu"],
+   map:"湯の沢温泉 森の四季 占冠村", url:"https://yunosawa.com/onsen.php", urlLabel:"公式HP →"},
+  {name:"星野リゾート トマム「木林の湯」", area:"占冠村", img:"images/kirinoyu.jpg", credit:true,
+   feat:"トマムのリゾートで入る日帰り入浴。",
+   tags:["resort","hotel","gohoubi","area-shimu"],
+   map:"星野リゾート トマム 木林の湯 占冠村", url:"https://www.snowtomamu.jp/winter/spa/kirin.php", urlLabel:"公式HP →"},
+  {name:"富良野リゾートホテル エーデルヴェルメ", area:"富良野市", img:"images/edelwarme-bath.jpg", credit:true,
+   feat:"北の峰エリアのホテルの大浴場。光明石温泉（人工温泉）。",
+   tags:["hotel","resort","casual","area-furano"],
+   map:"富良野リゾートホテル エーデルヴェルメ 富良野市", url:"https://www.edelwarme.jp/", urlLabel:"公式HP →"},
+  {name:"富良野ナチュラクスホテル", area:"富良野市", img:"images/naturax.jpg", credit:true,
+   feat:"富良野市街のホテルの浴場。人工温泉 光明石温泉。",
+   tags:["hotel","city","area-furano"],
+   map:"富良野ナチュラクスホテル 富良野市", url:"https://www.natulux.com/", urlLabel:"公式HP →"},
+  {name:"ホテル ナトゥールヴァルト富良野", area:"富良野市", img:"images/naturwald.jpg", credit:true,
+   feat:"北の峰エリアのホテル。光明石温泉（準天然温泉）。",
+   tags:["hotel","resort","casual","area-furano","eff-shoulder","eff-cold","eff-fatigue","eff-nerve"],
+   map:"ホテル ナトゥールヴァルト富良野 富良野市", url:"https://naturwald-furano.com/", urlLabel:"公式HP →"},
+  {name:"CHALET BURLAP FURANUI", area:"富良野市", img:"images/burlap-bath.jpg", credit:true,
+   feat:"北の峰エリアの宿。トロン温泉（人工温泉）とサウナ。",
+   tags:["hotel","resort","unique","area-furano"],
+   map:"CHALET BURLAP FURANUI 富良野市", url:"https://burlapfuranui.com/", urlLabel:"公式HP →"},
+  {name:"森の旅亭 びえい", area:"美瑛町", img:"images/morinoryotei.jpg", credit:true,
+   feat:"白金温泉の源泉かけ流しの宿。日帰りではサウナ利用不可。",
+   tags:["hotel","onsenchi","quiet","area-biei","eff-nerve","eff-skin"],
+   map:"森の旅亭 びえい 美瑛町", url:"https://www.biei-hotel.com/", urlLabel:"公式HP →"},
+  {name:"湯処 杖忘れの湯", area:"美瑛町", img:"images/tsuewasure.jpg", credit:true,
+   feat:"白金温泉の日帰り入浴。源泉そのままの湯、サウナなし。",
+   tags:["onsenchi","unique","casual","area-biei","eff-cold","eff-fatigue","eff-nerve","eff-skin"],
+   map:"湯処 杖忘れの湯 美瑛町", url:"https://www.tsuewasure.com/", urlLabel:"公式HP →"},
+  {name:"かなやま湖保養センター", area:"南富良野町", img:"images/kanayama.jpg", credit:true,
+   feat:"かなやま湖畔の日帰り浴場。キャンプ場の近く。",
+   tags:["local","casual","cheap","area-minami"],
+   map:"かなやま湖保養センター 南富良野町", url:"https://www.minamifurano.jp/tourism.html?id=3a480a5d33373558c6000072", urlLabel:"紹介ページ →"},
+
+];
+
+const TAG_LABEL = {
+  hotel:"ホテル系", resort:"リゾート", gohoubi:"ごほうび感", private:"貸切",
+  quiet:"静かにととのう", few:"少人数向き", city:"街なか", cheap:"安く済ませたい",
+  casual:"気軽に", mountain:"山の温泉地", onsenchi:"温泉地", local:"地元感",
+  mizuburo:"名物の水風呂", unique:"個性派",
+  "area-furano":"富良野エリア", "area-kami":"上富良野エリア",
+  "eff-shoulder":"適応症に肩こりの記載","eff-cold":"適応症に冷え性の記載",
+  "eff-fatigue":"適応症に疲労回復の記載","eff-beauty":"美肌の記載",
+  "eff-nerve":"適応症に神経痛・関節痛の記載","eff-skin":"適応症に慢性皮膚病等の記載",
+  "area-biei":"美瑛エリア", "area-naka":"中富良野エリア", "area-minami":"南富良野エリア", "area-shimu":"占冠エリア"
+};
+
+const QUESTIONS = [
+  {text:"誰と行きますか？", options:[
+    {label:"一人でじっくり", w:{quiet:2, private:1}},
+    {label:"二人・少人数で特別に", w:{private:3, gohoubi:2, few:2}},
+    {label:"家族・みんなで", w:{hotel:2, casual:1, resort:1}},
+    {label:"地元の日常に混ざりたい", w:{local:3, casual:2}},
+  ]},
+  {text:"どんな場所がいいですか？", options:[
+    {label:"山あいの温泉地", w:{mountain:3, onsenchi:2}},
+    {label:"街なか・市街地", w:{city:3, local:1, casual:1}},
+    {label:"ホテル・リゾート", w:{hotel:3, resort:3}},
+    {label:"こだわらない", w:{unique:1}},
+  ]},
+  {text:"一番重視するのは？", options:[
+    {label:"安く済ませたい", w:{cheap:3, casual:1}},
+    {label:"貸切・プライベート感", w:{private:4}},
+    {label:"名物や個性のある湯", w:{unique:3, mizuburo:3, mountain:1}},
+    {label:"ホテルの安心感", w:{hotel:2, resort:1}},
+  ]},
+  {text:"どのエリアがいいですか？", options:[
+    {label:"富良野市", w:{"area-furano":4}},
+    {label:"上富良野町・十勝岳方面", w:{"area-kami":4}},
+    {label:"美瑛町", w:{"area-biei":4}},
+    {label:"中富良野町・南富良野町・占冠村", w:{"area-naka":4, "area-minami":4, "area-shimu":4}},
+    {label:"こだわらない", w:{}},
+  ]},
+  {text:"どんな雰囲気で過ごしたいですか？", options:[
+    {label:"静かにととのう", w:{quiet:3, mountain:1}},
+    {label:"地元感のある場所", w:{local:3}},
+    {label:"ごほうび・特別感", w:{gohoubi:3, resort:1, private:1}},
+    {label:"気軽にサクッと", w:{casual:3, cheap:1}},
+  ]},
+  {text:"泉質にこだわりますか？", options:[
+    {label:"はい、効能で選びたい", w:{}, next:"spring"},
+    {label:"いいえ、こだわらない", w:{}},
+  ]},
+];
+
+const SPRING_QUESTION = {text:"気になるのは？（各施設の公式の適応症・効能の記載をもとにしています）", options:[
+    {label:"肩こり", w:{"eff-shoulder":4}},
+    {label:"冷え性", w:{"eff-cold":4}},
+    {label:"疲労回復", w:{"eff-fatigue":4}},
+    {label:"美肌", w:{"eff-beauty":4}},
+    {label:"神経痛・関節痛", w:{"eff-nerve":4}},
+    {label:"肌の悩み", w:{"eff-skin":4}},
+  ]};
+
+let step = 0;
+let flow = QUESTIONS.slice();
+let scores = {};
+let springChosen = false;
+let matched = {};
+
+function renderQuestion(){
+  const q = flow[step];
+  document.getElementById("progress").textContent = "質問 " + (step+1);
+  document.getElementById("q-text").textContent = q.text;
+  const box = document.getElementById("options");
+  box.innerHTML = "";
+  q.options.forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt";
+    b.textContent = opt.label;
+    b.addEventListener("click", () => answer(opt));
+    box.appendChild(b);
+  });
+}
+
+function answer(opt){
+  const weights = opt.w || {};
+  if (opt.next === "spring") { flow.splice(step+1, 0, SPRING_QUESTION); springChosen = true; }
+  FACILITIES.forEach((f, i) => {
+    f.tags.forEach(t => {
+      if (weights[t]) {
+        scores[i] = (scores[i] || 0) + weights[t];
+        (matched[i] = matched[i] || new Set()).add(t);
+      }
+    });
+  });
+  step++;
+  if (step < flow.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById("diag-panel").classList.add("hidden");
+  const pool = springChosen
+    ? FACILITIES.map((f, i) => ({f, i})).filter(x => x.f.tags.some(t => t.startsWith("eff-")))
+    : FACILITIES.map((f, i) => ({f, i}));
+  const ranked = pool
+    .map(x => ({f: x.f, i: x.i, score: scores[x.i] || 0, tie: Math.random()}))
+    .sort((a, b) => b.score - a.score || a.tie - b.tie)
+    .slice(0, 3);
+  const top = ranked[0];
+  document.getElementById("result-title").textContent =
+    "あなたにおすすめは「" + top.f.name + "」";
+  const list = document.getElementById("result-list");
+  list.innerHTML = "";
+  ranked.forEach((r, idx) => {
+    const card = document.createElement("article");
+    card.className = "spot" + (idx === 0 ? " top" : "");
+    const labels = [...(matched[r.i] || [])]
+      .map(t => TAG_LABEL[t]).filter(Boolean).slice(0, 3);
+    card.innerHTML =
+      (r.f.img ? '<span class="photo-wrap"><img class="spot-photo' + (r.f.img === "images/morinoshiki.jpg" ? " spot-photo-full" : "") + '" src="' + r.f.img + '" alt="' + r.f.name + '" loading="lazy">' + (r.f.credit ? '<span class="photo-credit">画像：公式サイトより</span>' : "") + '</span>' : "") +
+      '<div class="rank">' + (idx === 0 ? "おすすめ" : "次点 " + idx) + '</div>' +
+      '<h3 class="serif">' + r.f.name + '</h3>' +
+      '<div class="area">' + r.f.area + '</div>' +
+      '<p class="feat">' + r.f.feat + '</p>' +
+      (labels.length ? '<p class="why">合うポイント：' + labels.join("／") + '</p>' : "") +
+      (r.f.url ? '<a class="map" target="_blank" rel="noopener" href="' + r.f.url + '">' + (r.f.urlLabel || "公式HP →") + '</a>' : "") +
+      '<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(r.f.map) + '">地図 →</a>';
+    list.appendChild(card);
+  });
+  document.getElementById("result").classList.remove("hidden");
+  window.scrollTo({top: 0, behavior: "smooth"});
+
+  const shareText = "サウナ診断の結果、冬に行きたいのは「" + top.f.name + "」でした。" +
+    "富良野美瑛 日帰り入浴22選から診断できます。";
+  const shareUrl = "https://furano-eventguide.github.io/onsen/diagnosis.html";
+  document.getElementById("share-btn").onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({title:"あなたに合うサウナ診断", text:shareText, url:shareUrl}); } catch(e) {}
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareText + " " + shareUrl);
+      document.getElementById("share-btn").textContent = "コピーしました";
+    }
+  };
+}
+
+document.getElementById("retry-btn").addEventListener("click", () => {
+  step = 0; scores = {}; matched = {}; springChosen = false; flow = QUESTIONS.slice();
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("diag-panel").classList.remove("hidden");
+  document.getElementById("share-btn").textContent = "結果をシェア";
+  renderQuestion();
+});
+
+renderQuestion();
+</script>
+<script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
