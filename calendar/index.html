@@ -127,8 +127,16 @@ footer{margin-top:56px;border-top:1px solid rgba(255,255,255,.12);padding-top:22
     if(query && (e.title+" "+(e.location||"")+" "+e.municipality).indexOf(query)<0) return false;
     return true;
   }
+  var srcCount={};
+  function pickSrc(e){
+    if(!e.sources||!e.sources.length) return "";
+    for(var i=e.sources.length-1;i>=0;i--){
+      if((srcCount[e.sources[i].u]||0)<=1) return e.sources[i].u;
+    }
+    return e.sources[e.sources.length-1].u;
+  }
   function itemHtml(e,dateLabel){
-    var src=(e.sources&&e.sources.length)?e.sources[e.sources.length-1].u:"";
+    var src=pickSrc(e);
     var inner='<div class="t">'+esc(e.title)+'</div><div class="meta"><span class="muni">'+esc(e.municipality)+'</span>'
       +(e.location?'　'+esc(e.location):'')
       +(dateLabel?'　'+esc(dateLabel):'')
@@ -232,7 +240,11 @@ footer{margin-top:56px;border-top:1px solid rgba(255,255,255,.12);padding-top:22
   }
 
   fetch("data.json").then(function(r){return r.json();}).then(function(d){
-    DATA=d; render();
+    DATA=d;
+    (d.events||[]).concat(d.longrun_events||[],d.past_events||[]).forEach(function(e){
+      (e.sources||[]).forEach(function(s){ srcCount[s.u]=(srcCount[s.u]||0)+1; });
+    });
+    render();
   }).catch(function(){
     document.getElementById("results").innerHTML='<div class="empty">データを読み込めませんでした。時間をおいて開き直してください。</div>';
   });
