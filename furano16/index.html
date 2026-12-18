@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>FURANO 16 ～16分割クイズ～</title>
+<meta name="description" content="16枚のヒントから、富良野を見つけ出せ！富良野圏域の風景・グルメ・生き物・難読地名を16分割パネルで当てるクイズ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FURANO 16 ～16分割クイズ～">
+<meta property="og:description" content="16枚のヒントから、富良野を見つけ出せ！">
+<meta property="og:url" content="https://furano-eventguide.github.io/furano16/">
+<meta property="og:image" content="https://furano-eventguide.github.io/furano16/images/q001.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  button { min-height: 2.75rem; font: inherit; cursor: pointer; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#eef0ff; --ink:#1e1b4b; --sub:#5b5f8a;
+    --card:#ffffff; --line:#e2e4f5;
+    --violet:#7c3aed; --blue:#2563eb; --cyan:#06b6d4;
+    --grad:linear-gradient(135deg,#7c3aed 0%,#4f46e5 45%,#2563eb 75%,#06b6d4 115%);
+    --grad-soft:linear-gradient(135deg,#a78bfa,#818cf8 55%,#38bdf8);
+    --amber:#f59e0b; --red:#ef4444; --green:#10b981;
+    --track:#e6e8fa;
+    --shadow:0 12px 32px rgba(79,70,229,.16);
+    --shadow-sm:0 4px 16px rgba(79,70,229,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12102b; --ink:#eef0ff; --sub:#a5a8d8;
+      --card:#1e1c42; --line:#322f63;
+      --track:#2c2a58;
+      --shadow:0 12px 32px rgba(0,0,0,.45);
+      --shadow-sm:0 4px 16px rgba(0,0,0,.35);
+    }
+  }
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -160px, rgba(124,58,237,.28), transparent 65%),
+      radial-gradient(800px 460px at -10% 8%, rgba(6,182,212,.22), transparent 65%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 44px}
+  /* ---------- header ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .logo{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo-grid{display:grid;grid-template-columns:repeat(2,13px);grid-template-rows:repeat(2,13px);gap:2.5px;flex:none;
+    background:#1e1b4b;padding:6px;border-radius:10px;transform:rotate(-4deg);
+    box-shadow:3px 3px 0 rgba(6,182,212,.55),var(--shadow-sm)}
+  .logo-grid i{background:#fff;border-radius:3px}
+  .logo-grid i:nth-child(2){background:#fbbf24}
+  .logo-grid i:nth-child(3){background:#22d3ee}
+  .logo-grid i:nth-child(4){background:#f472b6}
+  .logo-text{font-family:"Anton",sans-serif;font-weight:400;font-size:1.4rem;letter-spacing:.04em;white-space:nowrap;line-height:1;transform:skewX(-7deg);
+    filter:drop-shadow(2px 2px 0 rgba(6,182,212,.45))}
+  .logo-text .furano{background:linear-gradient(180deg,var(--ink) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo-text .n16{background:linear-gradient(180deg,#fbbf24,#ea580c);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:.14em}
+  .logo-text small{display:block;width:fit-content;font-family:"M PLUS Rounded 1c",sans-serif;font-size:.58rem;font-weight:800;color:#fde68a;
+    background:#1e1b4b;border-radius:4px;padding:2px 8px 2px 10px;letter-spacing:.32em;margin-top:4px}
+  .sound-btn{
+    border:none;background:var(--card);color:var(--violet);
+    border-radius:999px;padding:7px 16px;font-size:.8rem;font-weight:800;min-height:38px;
+    box-shadow:var(--shadow-sm);flex:none;
+  }
+  .topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .home-link{
+    display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+    background:var(--grad);color:#fff;border-radius:999px;padding:7px 16px;
+    font-size:.8rem;font-weight:800;min-height:38px;white-space:nowrap;
+    box-shadow:0 6px 16px rgba(79,70,229,.30);transition:transform .12s,filter .12s;
+  }
+  .home-link:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .home-link:active{transform:scale(.97)}
+  .home-link:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .footer-home{display:inline-block;margin-top:12px;color:var(--violet);font-weight:800;font-size:.85rem;text-underline-offset:3px}
+  @media (prefers-color-scheme: dark){.footer-home{color:#c4b5fd}}
+  @media (max-width:560px){
+    .topbar{flex-wrap:wrap}
+    .home-link{padding:7px 12px;font-size:.76rem}
+    .home-link .home-link-long{display:none}
+    .sound-btn{padding:7px 12px;font-size:.76rem}
+    .logo-text{font-size:1.18rem}
+  }
+  /* ---------- screens ---------- */
+  .screen{display:none}
+  .screen.on{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* ---------- hero / stage ---------- */
+  .stage{
+    background:
+      radial-gradient(rgba(255,255,255,.15) 1.4px,transparent 1.5px),
+      repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 28px),
+      var(--grad);
+    background-size:22px 22px,auto,auto;
+    border-radius:30px;color:#fff;
+    box-shadow:0 20px 44px rgba(79,70,229,.35);
+    padding:36px 24px 32px;text-align:center;position:relative;overflow:hidden;
+  }
+  .stage::before,.stage::after{
+    content:"";position:absolute;border-radius:50%;pointer-events:none;
+    background:rgba(255,255,255,.14);
+  }
+  .stage::before{width:340px;height:340px;top:-190px;right:-90px}
+  .stage::after{width:240px;height:240px;bottom:-150px;left:-70px;background:rgba(255,255,255,.10)}
+  .badge{
+    display:inline-block;background:rgba(255,255,255,.22);color:#fff;font-weight:800;
+    padding:6px 18px;border-radius:999px;font-size:.82rem;letter-spacing:.14em;
+    position:relative;z-index:1;backdrop-filter:blur(4px);
+  }
+  /* ---------- logo lockup (broadcast graphic) ---------- */
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .logo-lockup{position:relative;z-index:1;margin:14px auto 0;width:min(660px,100%)}
+  .logo-h1{margin:0;line-height:0}
+  .logo-svg{width:100%;height:auto;display:block;overflow:visible;
+    filter:drop-shadow(0 18px 26px rgba(30,27,75,.38))}
+  .logo-svg .word{font-family:"Anton",sans-serif;font-size:124px;letter-spacing:1px}
+  .logo-svg .num{font-family:"Anton",sans-serif;font-size:168px;letter-spacing:0}
+  .logo-svg .micro{font-family:"Anton",sans-serif;font-size:20px;letter-spacing:7px}
+  .logo-svg .ribbon-text{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:32px;letter-spacing:5px}
+  .logo-sheen{animation:logo-sheen 4.6s ease-in-out infinite}
+  @keyframes logo-sheen{
+    0%,55%{transform:translateX(-260px) skewX(-18deg)}
+    85%,100%{transform:translateX(760px) skewX(-18deg)}
+  }
+  .logo-spark{transform-origin:center;transform-box:fill-box;animation:logo-spark 2.6s ease-in-out infinite alternate}
+  .logo-spark.s2{animation-delay:1.1s}
+  @keyframes logo-spark{from{transform:scale(.72) rotate(0deg);opacity:.65}to{transform:scale(1.12) rotate(22deg);opacity:1}}
+  .catch{margin:20px 0 0;color:#eef2ff;font-size:.98rem;font-weight:700;position:relative;z-index:1}
+  .mini-board{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+    width:min(300px,72vw);margin:26px auto 4px;position:relative;z-index:1;
+  }
+  .mini-board i{
+    aspect-ratio:4/3;background:rgba(255,255,255,.92);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:var(--violet);font-size:1rem;font-style:normal;
+    box-shadow:0 3px 10px rgba(30,27,75,.18);
+  }
+  .mini-board i.open{background:linear-gradient(160deg,#fbbf24,#f59e0b);color:transparent}
+  .mini-board i.open2{background:linear-gradient(160deg,#67e8f9,#22d3ee);color:transparent}
+  /* ---------- genre cards ---------- */
+  .genre-head{position:relative;z-index:1;margin:28px 0 14px;font-weight:900;font-size:1rem;letter-spacing:.08em;color:#fff}
+  .genre-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:0 auto;position:relative;z-index:1;text-align:left}
+  .genre-card{
+    border:none;background:var(--card);color:var(--ink);
+    border-radius:22px;padding:18px;text-align:left;display:block;width:100%;
+    box-shadow:0 10px 26px rgba(30,27,75,.22);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .genre-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(30,27,75,.28)}
+  .genre-card:active{transform:scale(.98)}
+  .genre-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .genre-panels{display:grid;grid-template-columns:repeat(2,14px);grid-template-rows:repeat(2,14px);gap:2.5px;flex:none}
+  .genre-panels i{background:var(--gc,#7c3aed);border-radius:4px}
+  .genre-panels i:nth-child(2){background:transparent;box-shadow:inset 0 0 0 2px var(--gc,#7c3aed)}
+  .genre-num{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:var(--gc,#7c3aed);font-size:.88rem;letter-spacing:.06em}
+  .genre-count{margin-left:auto;font-size:.72rem;font-weight:800;color:#fff;background:var(--gc,#7c3aed);border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .genre-name{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.18rem;line-height:1.3}
+  .genre-desc{display:block;margin-top:5px;font-size:.83rem;line-height:1.6;color:var(--sub)}
+  .genre-status{display:flex;align-items:center;gap:7px;margin-top:11px;font-size:.78rem;font-weight:900;color:var(--gc,#7c3aed)}
+  .genre-status::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--gc,#7c3aed);flex:none}
+  .genre-status.done::before{background:var(--gc,#7c3aed)}
+  /* ---------- rules ---------- */
+  .rules{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    max-width:780px;margin:22px auto 0;position:relative;z-index:1;text-align:left;
+  }
+  .rule{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:14px 15px;backdrop-filter:blur(4px)}
+  .rule b{display:block;color:#fde68a;font-size:.92rem;margin-bottom:4px}
+  .rule span{font-size:.82rem;line-height:1.55;color:#eef2ff}
+  .big-btn{
+    position:relative;z-index:1;margin-top:26px;border:none;border-radius:999px;
+    background:#fff;color:var(--violet);font-family:"M PLUS Rounded 1c",sans-serif;
+    font-weight:800;font-size:1.12rem;padding:14px 52px;min-height:56px;
+    box-shadow:0 10px 24px rgba(30,27,75,.30);transition:transform .12s,box-shadow .12s;
+  }
+  .big-btn:hover{transform:translateY(-2px)}
+  .big-btn:active{transform:scale(.97)}
+  .start-note{position:relative;z-index:1;margin:16px 0 0;font-size:.8rem;color:#dbe4ff}
+  /* ---------- badges ---------- */
+  .badge-section{background:var(--card);border-radius:26px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+  .badge-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .badge-section h2{margin:0;font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.18rem}
+  .badge-count{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;background:var(--grad);color:#fff;border-radius:999px;padding:5px 16px;font-size:.9rem;white-space:nowrap}
+  .badge-stats{margin:7px 0 0;font-size:.86rem;color:var(--sub);font-weight:700}
+  .collection-bar{height:11px;border-radius:999px;background:var(--track);margin-top:13px;overflow:hidden}
+  .collection-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--grad);transition:width .5s ease}
+  .next-badge-card{display:flex;align-items:center;gap:14px;background:var(--grad);color:#fff;border-radius:20px;padding:15px 17px;margin-top:15px;text-align:left;box-shadow:0 10px 24px rgba(79,70,229,.30)}
+  .next-badge-card .badge-medal{width:52px;height:52px;flex:none;margin:0;font-size:1.3rem;background:rgba(255,255,255,.95);color:var(--violet)}
+  .next-badge-card small{display:block;color:#fde68a;font-weight:900;font-size:.7rem;letter-spacing:.18em}
+  .next-badge-card b{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.08rem;margin-top:1px}
+  .next-badge-card span{display:block;color:#e0e7ff;font-size:.85rem;margin-top:1px;line-height:1.5}
+  .next-badge-pct{margin-left:auto;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.3rem;color:#fde68a;white-space:nowrap}
+  .badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:15px}
+  .badge-item{background:var(--bg);border-radius:18px;padding:15px 10px 13px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  @media (prefers-color-scheme: dark){.badge-item{background:#171540}}
+  .badge-item .badge-medal{background:var(--track);color:var(--sub)}
+  .badge-item.got{background:linear-gradient(160deg,rgba(124,58,237,.12),rgba(6,182,212,.12))}
+  .badge-item.got .badge-medal{background:var(--grad);color:#fff;box-shadow:0 6px 14px rgba(79,70,229,.35)}
+  .badge-bar{width:100%;height:7px;border-radius:999px;background:var(--track);margin-top:10px;overflow:hidden}
+  .badge-bar i{display:block;height:100%;border-radius:999px;background:var(--grad);transition:width .5s ease}
+  .badge-item .badge-remain{margin-top:8px;font-size:.74rem;font-weight:900;line-height:1.45;color:var(--violet);background:rgba(124,58,237,.12);border-radius:999px;padding:3px 11px}
+  @media (prefers-color-scheme: dark){.badge-item .badge-remain{color:#c4b5fd}}
+  .badge-item.got .badge-remain{color:#fff;background:var(--green)}
+  .badge-medal{
+    width:46px;height:46px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:var(--grad);color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.15rem;
+  }
+  .badge-item b{display:block;font-size:.83rem;line-height:1.35}
+  .badge-item span{display:block;margin-top:3px;font-size:.7rem;line-height:1.45;color:var(--sub)}
+  .badge-note{margin:13px 0 0;font-size:.75rem;color:var(--sub)}
+  /* ---------- game ---------- */
+  .scorebar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:12px}
+  .score-cell{
+    background:var(--card);border-radius:18px;box-shadow:var(--shadow-sm);
+    padding:9px 16px;display:flex;flex-direction:column;justify-content:center;min-width:100px;
+  }
+  .score-cell small{font-size:.68rem;font-weight:800;color:var(--sub);letter-spacing:.12em}
+  .score-cell strong{font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.28rem;line-height:1.2}
+  .score-cell.now{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(79,70,229,.32)}
+  .score-cell.now small{color:#dbe4ff}
+  .score-cell.now strong{color:#fde68a}
+  .strikes{display:flex;gap:5px;align-items:center;padding-top:3px}
+  .strikes i{
+    width:26px;height:26px;border-radius:50%;background:var(--track);
+    display:flex;align-items:center;justify-content:center;font-style:normal;
+    font-weight:900;font-size:.95rem;color:transparent;
+  }
+  .strikes i.hit{background:var(--red);color:#fff}
+  .q-pips{display:flex;gap:5px;margin-top:6px}
+  .q-pips i{width:22px;height:6px;border-radius:999px;background:var(--track)}
+  .q-pips i.now{background:var(--violet)}
+  .q-pips i.done{background:var(--green)}
+  .target-bar{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;box-shadow:var(--shadow-sm);padding:10px 16px;margin-bottom:14px;font-size:.82rem;font-weight:800}
+  .target-track{position:relative;flex:1;height:9px;border-radius:999px;background:var(--track);min-width:60px}
+  .target-track i{display:block;height:100%;width:0;border-radius:999px;background:var(--grad);transition:width .45s ease}
+  .target-track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:78.57%;width:2.5px;border-radius:2px;background:var(--amber)}
+  .target-bar .target-label{color:var(--sub);white-space:nowrap}
+  .game-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+  .board-frame{background:var(--card);border-radius:26px;padding:12px;box-shadow:var(--shadow)}
+  .board{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#1e1b4b}
+  .board img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:5px;padding:5px}
+  .panel{
+    border:none;border-radius:12px;background:var(--grad);
+    font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+    font-size:clamp(1.1rem,4.5vw,1.9rem);color:#fff;
+    display:flex;align-items:center;justify-content:center;min-height:0;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 4px 12px rgba(30,27,75,.25);
+    transition:transform .38s ease,opacity .38s ease,filter .15s;
+    transform-origin:center;
+  }
+  .panel:hover:not(:disabled){filter:brightness(1.15)}
+  .panel:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+  .panel.opened{transform:scale(.6);opacity:0;pointer-events:none}
+  .board-caption{
+    display:flex;justify-content:space-between;gap:10px;color:var(--sub);
+    font-size:.8rem;padding:11px 6px 3px;font-weight:700;
+  }
+  .board-caption .theme{color:var(--violet)}
+  .signboard{
+    position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:linear-gradient(180deg,#fdfdf8,#eef3ea);color:#1e3a2f;
+    box-shadow:inset 0 16px 0 #10b981,inset 0 -16px 0 #10b981;padding:28px 16px;
+  }
+  .signboard.on{display:flex}
+  .sign-kanji{font-weight:900;letter-spacing:.1em;line-height:1.15;text-align:center}
+  .sign-sub{font-size:.85rem;font-weight:700;color:#41606f;letter-spacing:.3em}
+  .host{
+    background:var(--card);border-radius:20px;box-shadow:var(--shadow-sm);
+    padding:15px 17px;margin-bottom:12px;min-height:78px;
+  }
+  .host small{display:block;font-size:.68rem;font-weight:800;color:var(--violet);letter-spacing:.2em;margin-bottom:3px}
+  .host p{margin:0;font-weight:700;font-size:1.02rem;line-height:1.55}
+  .host p .em{color:var(--red)}
+  .vsign{
+    width:100%;border:2px dashed var(--violet);background:rgba(124,58,237,.07);color:var(--violet);
+    border-radius:999px;font-weight:900;font-size:.95rem;padding:11px;margin-bottom:12px;
+    transition:background .15s,color .15s;
+  }
+  @media (prefers-color-scheme: dark){.vsign{color:#c4b5fd;border-color:#8b5cf6}}
+  .vsign.armed{background:var(--grad);color:#fff;border-style:solid;border-color:transparent;box-shadow:0 8px 20px rgba(79,70,229,.35)}
+  .vsign:disabled{opacity:.38;cursor:default}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choice{
+    border:2px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:12px 10px;font-weight:800;font-size:.94rem;line-height:1.35;
+    box-shadow:var(--shadow-sm);
+    transition:border-color .12s,background .12s,transform .08s;min-height:54px;
+  }
+  .choice:hover:not(:disabled){border-color:var(--violet)}
+  .choice:active:not(:disabled){transform:scale(.97)}
+  .choice:disabled{opacity:.45;cursor:default}
+  .choice.wrong{background:var(--red);border-color:var(--red);color:#fff;opacity:1;text-decoration:line-through}
+  .choice.right{background:var(--green);border-color:var(--green);color:#fff;opacity:1;box-shadow:0 8px 20px rgba(16,185,129,.4)}
+  .answer-box{
+    display:none;background:var(--card);border:2px solid var(--green);border-radius:20px;
+    padding:17px;margin-top:12px;box-shadow:var(--shadow-sm);
+  }
+  .answer-box.show{display:block;animation:fade .35s ease}
+  .answer-box.lost{border-color:var(--red)}
+  .answer-box .verdict{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.3rem}
+  .answer-box .verdict .pts{color:var(--amber)}
+  .answer-box.lost .verdict{color:var(--red)}
+  .answer-box p{margin:7px 0 0;font-size:.9rem;line-height:1.65;color:var(--sub)}
+  .answer-box p b{color:var(--ink)}
+  .next-btn{
+    margin-top:15px;width:100%;border:none;border-radius:999px;background:var(--grad);
+    color:#fff;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;
+    font-size:1.05rem;padding:14px;box-shadow:0 10px 24px rgba(79,70,229,.35);
+    transition:transform .12s;
+  }
+  .next-btn:active{transform:scale(.98)}
+  /* ---------- result ---------- */
+  .result-stage{text-align:center}
+  .final-score{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(3.2rem,12vw,4.8rem);line-height:1.1;color:#fde68a;position:relative;z-index:1;margin-top:14px}
+  .final-score small{font-size:1.1rem;color:#dbe4ff}
+  .rank{font-size:1.28rem;font-weight:900;margin-top:4px;position:relative;z-index:1}
+  .rank-note{color:#e0e7ff;font-size:.9rem;margin:7px auto 0;max-width:520px;line-height:1.65;position:relative;z-index:1}
+  .breakdown{max-width:640px;margin:22px auto 0;text-align:left;position:relative;z-index:1;display:grid;gap:9px}
+  .bd-row{
+    display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:11px 15px;font-size:.9rem;backdrop-filter:blur(4px);
+  }
+  .bd-row .q{font-weight:900;color:#fde68a;flex:none}
+  .bd-row .bd-main{flex:1;min-width:0}
+  .bd-row .name{display:block;font-weight:700}
+  .bd-row .meta{display:block;color:#c7d2fe;font-size:.78rem;margin-top:1px}
+  .bd-row .pts{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.05rem;flex:none;min-width:64px;text-align:right}
+  .bd-row .pts.zero{color:#fca5a5}
+  .new-badges{position:relative;z-index:1;max-width:640px;margin:20px auto 0}
+  .new-badges h3{margin:0 0 10px;color:#fde68a;font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.05rem}
+  .new-badge-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .new-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1.5px solid rgba(253,230,138,.8);color:#fff;border-radius:999px;padding:7px 16px 7px 8px;font-weight:800;font-size:.9rem}
+  .new-badge .badge-medal{width:30px;height:30px;margin:0;font-size:.9rem;background:#fde68a;color:#92400e}
+  .next-target{position:relative;z-index:1;max-width:640px;margin:18px auto 0;background:rgba(255,255,255,.14);border:1.5px dashed rgba(253,230,138,.75);border-radius:18px;padding:15px 17px}
+  .next-target-label{margin:0;color:#fde68a;font-weight:900;font-size:.72rem;letter-spacing:.2em}
+  .next-target p.body{margin:6px 0 0;font-weight:800;line-height:1.65;font-size:.95rem}
+  .next-target button{margin-top:10px;border:none;background:none;color:#fde68a;font-weight:900;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;min-height:36px}
+  .result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px;position:relative;z-index:1}
+  .ghost-btn{
+    border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;
+    font-weight:800;padding:12px 28px;min-height:52px;font-size:1rem;
+  }
+  .result-btns .big-btn{margin-top:0}
+  .share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+  .share-btn{
+    display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:.95rem;
+    padding:12px 24px;min-height:52px;text-decoration:none;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer;
+  }
+  .share-btn.x{background:#000;border-color:#000}
+  .share-btn.line{background:#06c755;border-color:#06c755}
+  .copied{position:relative;z-index:1;color:#fde68a;font-weight:700;font-size:.85rem;min-height:1.4em;margin:12px 0 0}
+  footer{margin-top:24px;text-align:center;font-size:.75rem;color:var(--sub);line-height:1.7}
+  .credits{max-width:760px;margin:14px auto 0;text-align:left}
+  .credits summary{cursor:pointer;text-align:center;font-weight:700;color:var(--sub);padding:6px}
+  .credits p{margin:8px 0}
+  .credits ul{margin:0;padding-left:1.2em;columns:2;column-gap:28px}
+  .credits li{break-inside:avoid;margin-bottom:2px}
+  .credits a{color:var(--sub)}
+  .report-toggle{margin-top:10px;border:none;background:none;color:var(--sub);font-size:.75rem;text-decoration:underline;text-underline-offset:3px;padding:6px 8px;min-height:32px;cursor:pointer}
+  .report-panel{max-width:560px;margin:8px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .report-panel[hidden]{display:none}
+  .report-panel label{font-weight:800;color:var(--ink);font-size:.85rem}
+  .report-panel textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:.85rem;line-height:1.6;color:var(--ink);background:var(--bg);resize:vertical}
+  .report-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .report-actions button,.report-actions a{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:.85rem;padding:9px 18px;min-height:40px;text-decoration:none;border:1.5px solid var(--violet);background:transparent;color:var(--violet);cursor:pointer}
+  .report-status{min-height:1.4em;margin:8px 0 0;font-size:.8rem;font-weight:700;color:var(--sub)}
+  .genre-card:focus-visible,.big-btn:focus-visible,.ghost-btn:focus-visible,.share-btn:focus-visible,.choice:focus-visible,.vsign:focus-visible,.sound-btn:focus-visible,.next-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  @media (max-width:760px){
+    .game-grid{grid-template-columns:1fr}
+    .rules{grid-template-columns:1fr}
+    .stage{padding:28px 16px 26px;border-radius:26px}
+    .mini-board{width:min(220px,62vw);margin-top:20px}
+    .genre-head{margin-top:22px}
+    .scorebar{display:grid;grid-template-columns:1fr 1fr}
+    .score-cell{min-width:0;padding:8px 13px}
+    .score-cell strong{font-size:1.12rem}
+    .strikes i{width:22px;height:22px;font-size:.8rem}
+    .wrap{padding:14px 12px 38px}
+  }
+  @media (max-width:640px){
+    .genre-grid{grid-template-columns:1fr}
+    .badge-grid{grid-template-columns:repeat(2,1fr)}
+    .badge-section{padding:18px 15px}
+    .next-badge-pct{font-size:1.05rem}
+    .target-bar{flex-wrap:wrap;gap:7px 10px}
+    .target-track{order:3;flex-basis:100%}
+    .credits ul{columns:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo">
+      <span class="logo-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="logo-text"><span class="furano">FURANO</span><span class="n16">16</span><small>16分割クイズ</small></span>
+    </div>
+    <div class="topbar-actions">
+      <a class="home-link" href="https://furano-eventguide.github.io/"><span aria-hidden="true">←</span> ホームページ<span class="home-link-long">に戻る</span></a>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">サウンド ON</button>
+    </div>
+  </div>
+
+  <!-- スタート -->
+<section class="screen on" id="startScreen">
+<div class="stage">
+<span class="badge">全109問 ・ 4ジャンル</span>
+<div class="logo-lockup">
+<h1 class="logo-h1" aria-label="FURANO 16 ～16分割クイズ～">
+<svg class="logo-svg" viewBox="0 0 720 348" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="lgChrome" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#e0f2fe"/>
+    <stop offset=".47" stop-color="#ffffff"/><stop offset=".52" stop-color="#7dd3fc"/>
+    <stop offset=".78" stop-color="#38bdf8"/><stop offset="1" stop-color="#e0f2fe"/>
+  </linearGradient>
+  <linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fef9c3"/><stop offset=".3" stop-color="#fde047"/>
+    <stop offset=".48" stop-color="#fff7cc"/><stop offset=".55" stop-color="#f59e0b"/>
+    <stop offset=".82" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/>
+  </linearGradient>
+  <linearGradient id="lgRibbon" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4338ca"/><stop offset=".5" stop-color="#1e1b4b"/><stop offset="1" stop-color="#171238"/>
+  </linearGradient>
+  <linearGradient id="lgSheen" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <g id="lgWord"><text class="word" x="26" y="178" font-family="Anton, 'Arial Black', sans-serif" font-size="124" letter-spacing="1" textLength="398" lengthAdjust="spacingAndGlyphs"><tspan rotate="-2">F</tspan><tspan rotate="1.5" dy="-3">U</tspan><tspan rotate="-1" dy="3">R</tspan><tspan rotate="2" dy="-3">A</tspan><tspan rotate="-1.5" dy="3">N</tspan><tspan rotate="1" dy="-2">O</tspan></text></g>
+  <g id="lgNum"><text class="num" x="462" y="190" font-family="Anton, 'Arial Black', sans-serif" font-size="168" textLength="188" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 556 130) skewX(-6)">16</text></g>
+  <clipPath id="lgClip"><use href="#lgWord"/><use href="#lgNum"/></clipPath>
+  <path id="lgStar" d="M0,-17 L4,-4 L17,0 L4,4 L0,17 L-4,4 L-17,0 L-4,-4 Z"/>
+</defs>
+
+<!-- studio rays behind the mark -->
+<g opacity=".16" fill="#ffffff">
+  <polygon points="360,150 720,-40 720,40"/><polygon points="360,150 720,190 720,270"/>
+  <polygon points="360,150 0,300 0,220"/><polygon points="360,150 60,-40 150,-40"/>
+</g>
+<circle cx="572" cy="112" r="118" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="4 11" opacity=".65"/>
+
+<!-- microcopy, like a programme title card -->
+<rect x="30" y="30" width="34" height="9" rx="4.5" fill="#fbbf24" transform="skewX(-18)"/>
+<text class="micro" x="84" y="42" fill="#ffffff">FURANO PANEL QUIZ</text>
+
+<!-- 4x4 panel board behind the 16 -->
+<g transform="rotate(8 572 112)">
+  <rect x="478" y="18" width="188" height="188" rx="20" fill="#1e1b4b" opacity=".38"/>
+  <rect x="478" y="18" width="188" height="188" rx="20" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>
+  <g fill="#ffffff" opacity=".26">
+    <rect x="490" y="30" width="38" height="38" rx="8"/><rect x="534" y="30" width="38" height="38" rx="8"/><rect x="622" y="30" width="38" height="38" rx="8"/>
+    <rect x="490" y="74" width="38" height="38" rx="8"/><rect x="578" y="74" width="38" height="38" rx="8"/><rect x="622" y="74" width="38" height="38" rx="8"/>
+    <rect x="534" y="118" width="38" height="38" rx="8"/><rect x="622" y="118" width="38" height="38" rx="8"/>
+    <rect x="490" y="162" width="38" height="38" rx="8"/><rect x="578" y="162" width="38" height="38" rx="8"/>
+  </g>
+  <rect x="578" y="30" width="38" height="38" rx="8" fill="#fbbf24"/>
+  <rect x="534" y="74" width="38" height="38" rx="8" fill="#22d3ee"/>
+  <rect x="490" y="118" width="38" height="38" rx="8" fill="#f472b6"/>
+  <rect x="578" y="118" width="38" height="38" rx="8" fill="#ffffff"/>
+  <rect x="534" y="162" width="38" height="38" rx="8" fill="#fbbf24"/>
+  <rect x="622" y="162" width="38" height="38" rx="8" fill="#22d3ee"/>
+</g>
+
+<!-- extruded lettering: navy depth, cyan misregistration, chrome face -->
+<use href="#lgWord" transform="translate(11 12)" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="15" stroke-linejoin="round" paint-order="stroke"/>
+<use href="#lgWord" transform="translate(6 6)" fill="#06b6d4" stroke="#06b6d4" stroke-width="15" stroke-linejoin="round" paint-order="stroke"/>
+<use href="#lgWord" fill="url(#lgChrome)" stroke="#1e1b4b" stroke-width="15" stroke-linejoin="round" paint-order="stroke"/>
+
+<!-- 16: red depth, navy outline, gold face -->
+<use href="#lgNum" transform="translate(12 13)" fill="#be123c" stroke="#be123c" stroke-width="17" stroke-linejoin="round" paint-order="stroke"/>
+<use href="#lgNum" transform="translate(6 6)" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="17" stroke-linejoin="round" paint-order="stroke"/>
+<use href="#lgNum" fill="url(#lgGold)" stroke="#1e1b4b" stroke-width="17" stroke-linejoin="round" paint-order="stroke"/>
+
+<!-- travelling sheen across the lettering -->
+<g clip-path="url(#lgClip)"><rect class="logo-sheen" x="0" y="20" width="150" height="210" fill="url(#lgSheen)"/></g>
+
+<!-- speed-bar underline -->
+<g stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round">
+  <polygon points="34,206 392,206 376,230 18,230" fill="#fbbf24"/>
+  <polygon points="392,206 520,206 504,230 376,230" fill="#f472b6"/>
+  <polygon points="520,206 652,206 612,230 504,230" fill="#22d3ee"/>
+</g>
+
+<!-- subtitle ribbon -->
+<g>
+  <polygon points="128,262 176,262 176,314 128,314 150,288" fill="#92400e" stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="592,262 544,262 544,314 592,314 570,288" fill="#92400e" stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="162" y="250" width="396" height="62" rx="10" fill="url(#lgRibbon)" stroke="#fde68a" stroke-width="3.5"/>
+  <rect x="170" y="257" width="380" height="48" rx="7" fill="none" stroke="#ffffff" stroke-width="1.4" opacity=".35"/>
+  <use href="#lgStar" transform="translate(196 281) scale(.62)" fill="#fde68a"/>
+  <use href="#lgStar" transform="translate(524 281) scale(.62)" fill="#fde68a"/>
+  <text class="ribbon-text" x="364" y="293" text-anchor="middle" fill="#fde68a">～16分割クイズ～</text>
+</g>
+
+<use href="#lgStar" class="logo-spark" transform="translate(676 52)" fill="#fde68a"/>
+<use href="#lgStar" class="logo-spark s2" transform="translate(44 96) scale(.7)" fill="#ffffff"/>
+<circle cx="688" cy="150" r="7" fill="#f472b6"/><circle cx="668" cy="182" r="4.5" fill="#ffffff"/>
+<circle cx="30" cy="252" r="6" fill="#22d3ee"/><circle cx="58" cy="276" r="4" fill="#fbbf24"/>
+</svg></h1>
+</div>
+<p class="catch">16枚のヒントから、富良野を見つけ出せ！</p>
+<div class="mini-board" id="miniBoard" aria-hidden="true"></div>
+<p class="genre-head">ジャンルを選んでスタート</p>
+<div class="genre-grid">
+<button class="genre-card" type="button" data-genre="landscape" style="--gc:#16a34a">
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">① 風景</span><span class="genre-count">全50問</span></span>
+<span class="genre-name">富良野圏域の風景クイズ</span>
+<span class="genre-desc">富良野、美瑛、上富良野、中富良野、南富良野、占冠の風景や観光地を当てる。</span>
+<span class="genre-status" data-status="landscape">まだ未プレイ</span>
+</button>
+<button class="genre-card" type="button" data-genre="gourmet" style="--gc:#d97706">
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">② グルメ</span><span class="genre-count">全20問</span></span>
+<span class="genre-name">富良野グルメクイズ</span>
+<span class="genre-desc">食べ物の一部分から、料理・特産品・お店を当てる。</span>
+<span class="genre-status" data-status="gourmet">まだ未プレイ</span>
+</button>
+<button class="genre-card" type="button" data-genre="wildlife" style="--gc:#0284c7">
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">③ 生き物</span><span class="genre-count">全19問</span></span>
+<span class="genre-name">北海道の生き物クイズ</span>
+<span class="genre-desc">動物の写真を16分割。野生動物や鳥などを当てる。</span>
+<span class="genre-status" data-status="wildlife">まだ未プレイ</span>
+</button>
+<button class="genre-card" type="button" data-genre="placename" style="--gc:#db2777">
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">④ 難読地名</span><span class="genre-count">全20問</span></span>
+<span class="genre-name">富良野圏域の難読地名クイズ</span>
+<span class="genre-desc">地名や看板などのヒントから、場所や読み方を当てる。</span>
+<span class="genre-status" data-status="placename">まだ未プレイ</span>
+</button>
+</div>
+<div class="rules">
+<div class="rule"><b>パネルを開ける</b><span>好きなパネルをタップして開けます。開ける枚数が少ないほど高得点。1枚で当てれば16点満点！</span></div>
+<div class="rule"><b>お手つきは3回まで</b><span>間違えると×が付き、パネルが1枚自動で開きます。3回間違えるとその問題は0点です。</span></div>
+<div class="rule"><b>Vサインで2倍</b><span>全4問のうち1問だけ、得点が2倍になる「Vサイン」が使えます。使うタイミングが勝負どころ。</span></div>
+</div>
+<p class="start-note">どのジャンルも全4問・80点満点。出題済みの問題は後回しになるので、何度でも遊べます。</p>
+</div>
+<div class="badge-section" id="badgeSection">
+<div class="badge-head"><h2>称号・バッジ</h2><span class="badge-count" id="badgeCount">0 / 12</span></div>
+<p class="badge-stats" id="badgeStats">まだプレイしていません。ジャンルを選んで挑戦しよう。</p>
+<div class="collection-bar" role="progressbar" aria-label="バッジ獲得率" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="collectionBar"><i id="collectionFill"></i></div>
+<div class="next-badge-card" id="nextBadgeCard"></div>
+<div class="badge-grid" id="badgeGrid"></div>
+<p class="badge-note">バッジと記録は、この画面を開いている間だけ残ります。</p>
+</div>
+</section>
+
+
+ <!-- ゲーム -->
+  <section class="screen" id="gameScreen">
+    <div class="scorebar">
+      <div class="score-cell"><small>問題</small><strong id="qNum">第1問 / 4</strong><span class="q-pips" id="qPips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+      <div class="score-cell now"><small>今答えると</small><strong id="nowPts">16点</strong></div>
+      <div class="score-cell"><small>合計</small><strong id="totalPts">0点</strong></div>
+      <div class="score-cell"><small>お手つき</small>
+        <span class="strikes" id="strikes" aria-label="お手つき回数"><i>×</i><i>×</i><i>×</i></span>
+      </div>
+    </div>
+    <div class="target-bar"><span class="target-label">目標ライン</span><span class="target-track" aria-hidden="true"><i id="targetFill"></i></span><span id="targetText">達人ライン55点まであと55点</span></div>
+    <div class="game-grid">
+      <div class="board-frame">
+        <div class="board">
+          <img id="photo" src="images/q001.jpg" alt="16分割パネルに隠れた写真">
+ <div class="signboard" id="signboard" aria-hidden="true"><div class="sign-kanji" id="signKanji"></div><div class="sign-sub" id="signSub"></div></div>
+          <div class="panels" id="panels"></div>
+        </div>
+        <div class="board-caption">
+          <span>テーマ：<span class="theme" id="theme"></span></span>
+          <span id="openedInfo">開いたパネル 0 / 16</span>
+        </div>
+      </div>
+      <div>
+        <div class="host">
+          <small>司会</small>
+          <p id="hostMsg">パネルを開けてください。</p>
+        </div>
+        <button class="vsign" id="vBtn" type="button">✌ Vサインを使う（この問題の得点2倍・1回だけ）</button>
+        <div class="choices" id="choices"></div>
+        <div class="answer-box" id="answerBox">
+          <div class="verdict" id="verdict"></div>
+          <p id="explain"></p>
+          <button class="next-btn" id="nextBtn" type="button">次の問題へ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="screen" id="resultScreen">
+    <div class="stage result-stage">
+      <span class="badge">結果発表</span>
+      <div class="final-score"><span id="finalScore">0</span><small> / 80点</small></div>
+      <div class="rank" id="rank"></div>
+      <p class="rank-note" id="rankNote"></p>
+      <div class="breakdown" id="breakdown"></div>
+       <div class="new-badges" id="newBadges" hidden>
+<h3>バッジ獲得！</h3>
+<div class="new-badge-row" id="newBadgeRow"></div>
+</div>
+<div class="next-target" id="nextTarget" hidden>
+<p class="next-target-label">次の目標</p>
+<p class="body" id="nextTargetText"></p>
+<button type="button" id="badgeListBtn">バッジ一覧で進み具合を見る</button>
+</div>
+<div class="result-btns">
+<button class="big-btn" id="againBtn" type="button">もう一度遊ぶ</button>
+<button class="ghost-btn" id="genreBtn" type="button">ジャンル選択へ</button>
+</div>
+<div class="share-row">
+<a class="share-btn x" id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
+<a class="share-btn line" id="shareLine" href="#" target="_blank" rel="noopener">LINEでシェア</a>
+<button class="share-btn" id="shareBtn" type="button">共有</button>
+<button class="share-btn" id="copyBtn" type="button">結果をコピー</button>
+</div>
+      <p class="copied" id="copiedMsg" role="status"></p>
+    </div>
+  </section>
+
+  <footer>
+    FURANO 16／16枚のヒントから、富良野を見つけ出せ！ 昔のクイズ番組の「16分割」を、富良野圏域の写真と地名で遊べるようにした非公式のミニゲームです。<br>
+    営業時間などは公式情報をご確認ください。
+    <details class="credits">
+      <summary>写真のクレジット（Wikimedia Commonsのフリー素材）</summary>
+      <p>写真はすべてWikimedia Commonsで公開されているフリー素材を使用し、表示に合わせてトリミングしています。作者名のリンク先が元の写真ページです。</p>
+      <ul>
+      <li>ファーム富田：<a href="https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E5%AF%8C%E7%94%B0%EF%BC%88Farm_Tomita%EF%BC%89_-_panoramio_(4).jpg" target="_blank" rel="noopener">t-konno</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>青い池：<a href="https://commons.wikimedia.org/wiki/File:Aoi-ike(Blue_Pond),_Biei_on_July_18th,_2018.jpg" target="_blank" rel="noopener">Choi2451</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>四季彩の丘：<a href="https://commons.wikimedia.org/wiki/File:%E5%B1%95%E6%9C%9B%E8%8A%B1%E7%95%91_%E5%9B%9B%E5%AD%A3%E5%BD%A9%E3%81%AE%E4%B8%98.jpg" target="_blank" rel="noopener">T-konno</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>ニングルテラス：<a href="https://commons.wikimedia.org/wiki/File:130503_Ningle_Terrace_Furano_Hokkaido_Japan05s10.jpg" target="_blank" rel="noopener">663highland</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>ケンとメリーの木：<a href="https://commons.wikimedia.org/wiki/File:Ken_%26_Marry_tree,_Sep._2011.jpg" target="_blank" rel="noopener">掬茶</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>富良野チーズ工房：<a href="https://commons.wikimedia.org/wiki/File:%E3%81%B5%E3%82%89%E3%81%AE%E3%83%81%E3%83%BC%E3%82%BA%E5%B7%A5%E6%88%BF_-_panoramio.jpg" target="_blank" rel="noopener">painreef3108</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>セブンスターの木：<a href="https://commons.wikimedia.org/wiki/File:Seven_star%27s_tree_-_panoramio.jpg" target="_blank" rel="noopener">Babiesan</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>北西の丘展望公園：<a href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E8%A5%BF%E3%81%AE%E4%B8%98%E5%B1%95%E6%9C%9B%E5%8F%B0%EF%BC%88The_hills_of_northwest_Outlook_park%EF%BC%89_-_panoramio.jpg" target="_blank" rel="noopener">t-konno</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>白ひげの滝：<a href="https://commons.wikimedia.org/wiki/File:Shirahige_Falls,_Biei_on_July_18th,_2018.jpg" target="_blank" rel="noopener">Choi2451</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>ぜるぶの丘：<a href="https://commons.wikimedia.org/wiki/File:%E3%81%9C%E3%82%8B%E3%81%B6%E3%81%AE%E4%B8%98_-_panoramio.jpg" target="_blank" rel="noopener">S30改</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>新栄の丘展望公園：<a href="https://commons.wikimedia.org/wiki/File:%E6%96%B0%E6%A0%84%E3%81%AE%E4%B8%98%E5%B1%95%E6%9C%9B%E5%85%AC%E5%9C%92%EF%BC%88The_Hill_of_Shinei_Outlook_park%EF%BC%89_-_panoramio.jpg" target="_blank" rel="noopener">t-konno</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>拓真館：<a href="https://commons.wikimedia.org/wiki/File:Takushin-kan_%E7%BE%8E%E7%91%9B%EF%BC%8D%E6%8B%93%E7%9C%9F%E9%A4%A8_P6300045.jpg" target="_blank" rel="noopener">松岡明芳</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>美瑛駅：<a href="https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E7%91%9B%E9%A7%85_-_panoramio.jpg" target="_blank" rel="noopener">くろふね</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>美馬牛小学校：<a href="https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E9%A6%AC%E7%89%9B%E5%B0%8F%E5%AD%A6%E6%A0%A1.jpg" target="_blank" rel="noopener">Party Lin</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>クリスマスツリーの木：<a href="https://commons.wikimedia.org/wiki/File:The_Christmas-tree_called_in_Biei,_Hokkaidou_-_panoramio.jpg" target="_blank" rel="noopener">oyakata</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>パッチワークの路：<a href="https://commons.wikimedia.org/wiki/File:140724_Biei_Hokkaido_Japan01s8.jpg" target="_blank" rel="noopener">663highland</a>（<a href="https://creativecommons.org/licenses/by/2.5/deed.ja" target="_blank" rel="noopener">CC BY 2.5</a>）</li>
+      <li>マイルドセブンの丘：<a href="https://commons.wikimedia.org/wiki/File:%E3%82%BB%E3%83%96%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%BC%E3%81%AE%E4%B8%98_1.jpg" target="_blank" rel="noopener">Satoshi KINOKUNI</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>望岳台：<a href="https://commons.wikimedia.org/wiki/File:Tokachidake-bogakudai_%E5%8D%81%E5%8B%9D%E5%B2%B3%E6%9C%9B%E5%B2%B3IMG_1192.jpg" target="_blank" rel="noopener">我路・幌内画像倉庫</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>白金温泉：<a href="https://commons.wikimedia.org/wiki/File:Shirogane_Onsengai_2011.JPG" target="_blank" rel="noopener">Soica2001</a>（Public domain）</li>
+      <li>日の出公園：<a href="https://commons.wikimedia.org/wiki/File:Hinode_park_lavender_4.jpg" target="_blank" rel="noopener">Totti</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>かんのファーム：<a href="https://commons.wikimedia.org/wiki/File:%E3%81%8B%E3%82%93%E3%81%AE%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0_20120905_-_panoramio.jpg" target="_blank" rel="noopener">690 Noda</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>十勝岳：<a href="https://commons.wikimedia.org/wiki/File:Mt.Tokachi_-_%E5%8D%81%E5%8B%9D%E5%B2%B3_-_panoramio.jpg" target="_blank" rel="noopener">taku-k</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>吹上露天の湯：<a href="https://commons.wikimedia.org/wiki/File:Fukiage_no_yu.JPG" target="_blank" rel="noopener">Soica2001</a>（Public domain）</li>
+      <li>十勝岳温泉 凌雲閣：<a href="https://commons.wikimedia.org/wiki/File:Ryo_un_kaku.jpg" target="_blank" rel="noopener">投稿者</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>中富良野町営ラベンダー園：<a href="https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%AF%8C%E8%89%AF%E9%87%8E%E7%94%BA%E5%96%B6%E3%83%A9%E3%83%99%E3%83%B3%E3%83%80%E3%83%BC%E5%9C%92_2007_(1028188017).jpg" target="_blank" rel="noopener">Yoshiki</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>サンタのヒゲ：<a href="https://commons.wikimedia.org/wiki/File:%E3%83%9D%E3%83%97%E3%83%A9%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0_%E3%82%B5%E3%83%B3%E3%82%BF%E3%81%AE%E3%83%92%E3%82%B2_(6014925279).jpg" target="_blank" rel="noopener">Tzuhsun Hsu</a>（<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 2.0</a>）</li>
+      <li>ふらのワイン工場：<a href="https://commons.wikimedia.org/wiki/File:Furano_Winery.jpg" target="_blank" rel="noopener">Drivephotographer</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja" target="_blank" rel="noopener">CC0</a>）</li>
+      <li>フラノマルシェ：<a href="https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%83%A9%E3%83%8E%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%E5%A4%96%E8%A6%B3.jpg" target="_blank" rel="noopener">西本伸顕</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>富良野駅：<a href="https://commons.wikimedia.org/wiki/File:JRH_Furano_Station_20100908.jpg" target="_blank" rel="noopener">掬茶</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>黒板五郎の石の家：<a href="https://commons.wikimedia.org/wiki/File:%E4%BA%94%E9%83%8E%E3%81%95%E3%82%93%E3%81%AE%E7%9F%B3%E3%81%AE%E5%AE%B6_-_panoramio.jpg" target="_blank" rel="noopener">pakku</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>拾って来た家：<a href="https://commons.wikimedia.org/wiki/File:Recycling_home_(3761497616).jpg" target="_blank" rel="noopener">Christoph Rupprecht</a>（<a href="https://creativecommons.org/licenses/by-sa/2.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 2.0</a>）</li>
+      <li>富良野演劇工場：<a href="https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E8%89%AF%E9%87%8E%E6%BC%94%E5%8A%87%E5%B7%A5%E6%88%BF.JPG" target="_blank" rel="noopener">wakimasa</a>（Public domain）</li>
+      <li>富良野スキー場：<a href="https://commons.wikimedia.org/wiki/File:Furano_Snow_Resort_view2.JPG" target="_blank" rel="noopener">wakimasa</a>（Public domain）</li>
+      <li>森の時計：<a href="https://commons.wikimedia.org/wiki/File:Mori-no-tokei_Furano_Hokkaido_Japan01n.jpg" target="_blank" rel="noopener">663highland</a>（<a href="https://creativecommons.org/licenses/by/2.5/deed.ja" target="_blank" rel="noopener">CC BY 2.5</a>）</li>
+      <li>風のガーデン：<a href="https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%AF%8C%E8%89%AF%E9%87%8E%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B9%E3%83%9B%E3%83%86%E3%83%AB_%E9%A2%A8%E3%81%AE%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%EF%BC%88New_Furano_Prince_Hotel_Garden_of_the_Wind%EF%BC%89_-_panoramio_(1).jpg" target="_blank" rel="noopener">t-konno</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>富良野ジャム園：<a href="https://commons.wikimedia.org/wiki/File:SAKURAKO_-_Furano_Jam_Garden._(37916216836).jpg" target="_blank" rel="noopener">MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>ラベンダー畑駅：<a href="https://commons.wikimedia.org/wiki/File:LavenderFarmStation.jpg" target="_blank" rel="noopener">Araisyohei</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>水の教会：<a href="https://commons.wikimedia.org/wiki/File:Church_on_the_Water.jpg" target="_blank" rel="noopener">ume-y</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>富良野・美瑛ノロッコ号：<a href="https://commons.wikimedia.org/wiki/File:Furano_Biei_Norokko_20230711_01.jpg" target="_blank" rel="noopener">LR0725</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>富良野オムカレー：<a href="https://commons.wikimedia.org/wiki/File:Furano_Omu-Curry_2.jpg" target="_blank" rel="noopener">whity</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>富良野神社：<a href="https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E8%89%AF%E9%87%8E%E7%A5%9E%E7%A4%BE%E3%83%BB%E5%86%AC_-_panoramio.jpg" target="_blank" rel="noopener">pakku</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>かなやま湖：<a href="https://commons.wikimedia.org/wiki/File:Lake_Kanayama_(Minami-furano,_Hokkaido).jpg" target="_blank" rel="noopener">欅 (Keyaki)</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>金山ダム：<a href="https://commons.wikimedia.org/wiki/File:Kanayama_Dam_2015.jpg" target="_blank" rel="noopener">河川一等兵</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>幾寅駅：<a href="https://commons.wikimedia.org/wiki/File:JR_Nemuro-Main-Line_Ikutora_Station_building.jpg" target="_blank" rel="noopener">Mister0124</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+      <li>道の駅南ふらの：<a href="https://commons.wikimedia.org/wiki/File:MinamifuranoMichinoekiHokkaidoJapan.jpg" target="_blank" rel="noopener">ja:User:としぴい</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+      <li>国設南ふらのスキー場：<a href="https://commons.wikimedia.org/wiki/File:Minami_Furano_Ski_area.jpg" target="_blank" rel="noopener">wakimasa</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja" target="_blank" rel="noopener">CC0</a>）</li>
+      <li>星野リゾート トマム ザ・タワー：<a href="https://commons.wikimedia.org/wiki/File:Hoshino_Resort_TOMAMU_(48616310136).jpg" target="_blank" rel="noopener">MIKI Yoshihito</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>雲海テラス：<a href="https://commons.wikimedia.org/wiki/File:UNKAI_TERRACE.jpg" target="_blank" rel="noopener">Kentaro Ohno</a>（<a href="https://creativecommons.org/licenses/by/2.0/deed.ja" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+      <li>狩勝峠：<a href="https://commons.wikimedia.org/wiki/File:KarikachiPassPanoramaView.JPG" target="_blank" rel="noopener">Ippukucho</a>（<a href="https://creativecommons.org/licenses/by/3.0/deed.ja" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+      <li>道の駅自然体感しむかっぷ：<a href="https://commons.wikimedia.org/wiki/File:Michinoeki_Shizentaikan_Shimukappu_Appearance.jpg" target="_blank" rel="noopener">Mister0124</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+       <li>メロン：<a href="https://commons.wikimedia.org/wiki/File:Cantaloupe_cut_and_whole.jpg" target="_blank" rel="noopener">Atomicbre at English Wikipedia</a>（<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+ <li>ふらのワイン：<a href="https://commons.wikimedia.org/wiki/File:Glass_of_red_wine.jpg" target="_blank" rel="noopener">Photos Public Domain</a>（Public domain）</li>
+ <li>チーズ：<a href="https://commons.wikimedia.org/wiki/File:Camembert_de_Normandie_(AOP)_11.jpg" target="_blank" rel="noopener">Coyau</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+ <li>スープカレー：<a href="https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BC_Soup_Curry.jpg" target="_blank" rel="noopener">Otkoyg</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>ジンギスカン：<a href="https://commons.wikimedia.org/wiki/File:%E3%82%B8%E3%83%B3%E3%82%AE%E3%82%B9%E3%82%AB%E3%83%B3%EF%BC%88%E3%82%86%E3%81%8D%E3%81%A0%E3%82%8B%E3%81%BE%EF%BC%89.jpg" target="_blank" rel="noopener">くろふね</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>味噌ラーメン：<a href="https://commons.wikimedia.org/wiki/File:%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%E5%91%B3%E5%99%8C%EF%BC%88%E5%A4%A7%E5%B3%B6%EF%BC%89.jpg" target="_blank" rel="noopener">くろふね</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>海鮮丼：<a href="https://commons.wikimedia.org/wiki/File:Kaisendon.jpg" target="_blank" rel="noopener">海鮮ドン</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>ウニ丼：<a href="https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E8%86%BD%E4%B8%BC,_%E6%B5%B7%E8%86%BD%E7%B2%A5,_%E6%B5%B7%E8%86%BD%E8%9B%8B%E6%8D%B2,_%E7%84%97%E7%83%A4%E6%B5%B7%E8%86%BD,_%E6%9D%91%E4%B8%8A%E6%B5%B7%E8%86%BD,_%E6%9C%AD%E5%B9%8C,_%E5%8C%97%E6%B5%B7%E9%81%93,_%E6%97%A5%E6%9C%AC,_Uni_Murakami,_Sapporo,_Hokkaido,_Japan,_%E5%87%BD%E9%A4%A8%E3%81%86%E3%81%AB,_%E3%82%80%E3%82%89%E3%81%8B%E3%81%BF,_%E3%81%95%E3%81%A3%E3%81%BD%E3%82%8D%E3%81%97,_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93_(32871710887).jpg" target="_blank" rel="noopener">bryan...</a>（<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>）</li>
+ <li>イクラ：<a href="https://commons.wikimedia.org/wiki/File:Ikura.jpg" target="_blank" rel="noopener">Hykw-a4</a>（<a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+ <li>じゃがバター：<a href="https://commons.wikimedia.org/wiki/File:Potato%26butter,mitinoeki-kurimoto,katori-city,japan.JPG" target="_blank" rel="noopener">katorisi</a>（<a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a>）</li>
+ <li>焼きとうきび：<a href="https://commons.wikimedia.org/wiki/File:Corn-02.JPG" target="_blank" rel="noopener">Original uploaded by Ashlyak.</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+ <li>毛ガニ：<a href="https://commons.wikimedia.org/wiki/File:Erimacrus_isenbeckii_Hakodate.jpg" target="_blank" rel="noopener">Totti</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>焼きホタテ：<a href="https://commons.wikimedia.org/wiki/File:151031_Hoshino_Resort_Aomoriya_Misawa_Aomori_pref_Japan19s.jpg" target="_blank" rel="noopener">663highland</a>（<a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener">CC BY 2.5</a>）</li>
+ <li>豚丼：<a href="https://commons.wikimedia.org/wiki/File:Butadon.jpg" target="_blank" rel="noopener">gaku.</a>（<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+ <li>アスパラガス：<a href="https://commons.wikimedia.org/wiki/File:Asparagus_image.jpg" target="_blank" rel="noopener">Muffet</a>（<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>）</li>
+ <li>プリン：<a href="https://commons.wikimedia.org/wiki/File:%E7%9A%BF%E3%81%AB%E4%B9%97%E3%81%9B%E3%81%9F%E3%83%97%E3%83%83%E3%83%81%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3.jpg" target="_blank" rel="noopener">海獺</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>チーズケーキ：<a href="https://commons.wikimedia.org/wiki/File:K%C3%A4sekuchen.JPG" target="_blank" rel="noopener">MyName (Claus Ableiter)</a>（<a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+ <li>ソフトクリーム：<a href="https://commons.wikimedia.org/wiki/File:Soft_Ice_cream.jpg" target="_blank" rel="noopener">Acidburn24m at English Wikipedia</a>（Public domain）</li>
+ <li>エゾシカ：<a href="https://commons.wikimedia.org/wiki/File:Ezoshika01.jpg" target="_blank" rel="noopener">Captain76</a>（Public domain）</li>
+ <li>ヒグマ：<a href="https://commons.wikimedia.org/wiki/File:%E5%A4%9A%E6%91%A9%E5%8B%95%E7%89%A9%E5%85%AC%E5%9C%92%E3%83%BB%E3%82%A8%E3%82%BE%E3%83%92%E3%82%B0%E3%83%9E%E3%83%BB1.jpg" target="_blank" rel="noopener">Nzrst1jx</a>（<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>）</li>
+ <li>キツネ：<a href="https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_laying_in_snow.jpg" target="_blank" rel="noopener">Shiretoko-Shari Tourist Association</a>（Attribution）</li>
+ <li>エゾリス：<a href="https://commons.wikimedia.org/wiki/File:Wiki-ezorisu3_(cropped).jpg" target="_blank" rel="noopener">The original uploader was Craft GIN at  Wikimedia Commons.</a>（Copyrighted free use）</li>
+ <li>エゾナキウサギ：<a href="https://commons.wikimedia.org/wiki/File:Ochotona_hyperborea_yesoensis_in_Mount_Nipesotsu.jpg" target="_blank" rel="noopener">Alpsdake</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+ <li>シマエナガ：<a href="https://commons.wikimedia.org/wiki/File:%E3%82%B7%E3%83%9E%E3%82%A8%E3%83%8A%E3%82%AC.jpg" target="_blank" rel="noopener">Craft GIN</a>（<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a>）</li>
+ <li>タンチョウ：<a href="https://commons.wikimedia.org/wiki/File:Grus_japonensis_-Hokkaido,_Japan_-several-8_(1).jpg" target="_blank" rel="noopener">Alastair Rae from London, United Kingdom</a>（<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>）</li>
+ <li>オオワシ：<a href="https://commons.wikimedia.org/wiki/File:Adult_Steller%27s_sea_eagle_fishing.jpg" target="_blank" rel="noopener">Julie Edgley</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>オジロワシ：<a href="https://commons.wikimedia.org/wiki/File:Haliaeetus_albicilla_(Svolv%C3%A6r,_2012).jpg" target="_blank" rel="noopener">Yathin S Krishnappa</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+ <li>フクロウ：<a href="https://commons.wikimedia.org/wiki/File:2012-11-01_Ural_Owl,_Novosibirsk_Oblast,_Russia.jpg" target="_blank" rel="noopener">Tatiana Bulyonkova from Novosibirsk, Russia</a>（<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a>）</li>
+ <li>エゾモモンガ：<a href="https://commons.wikimedia.org/wiki/File:Wiki-ezomomonga1.jpg" target="_blank" rel="noopener">Tokumi</a>（Copyrighted free use）</li>
+ <li>ユキウサギ：<a href="https://commons.wikimedia.org/wiki/File:Lepus_timidus_-_Diego_Gonz%C3%A1lez_Dopico_-_491825536.jpeg" target="_blank" rel="noopener">Diego González Dopico</a>（<a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>）</li>
+ <li>ゴマフアザラシ：<a href="https://commons.wikimedia.org/wiki/File:Spotted_seal_mother_and_pup_in_the_Bering_Sea.jpg" target="_blank" rel="noopener">NOAA Fisheries</a>（Public domain）</li>
+ <li>ラッコ：<a href="https://commons.wikimedia.org/wiki/File:Seaotterrocks.jpg" target="_blank" rel="noopener">Assistant Regional Director-External Affairs, U.S. Fish and Wildlife Service</a>（Public domain）</li>
+ <li>シャチ：<a href="https://commons.wikimedia.org/wiki/File:Orcinus_orca_-_Loro_Parque_01.jpg" target="_blank" rel="noopener">H. Zell</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>）</li>
+ <li>サケ：<a href="https://commons.wikimedia.org/wiki/File:Jumping_Salmon.jpg" target="_blank" rel="noopener">Jerome Charaoui (Charaj)</a>（<a href="http://artlibre.org/licence/lal/en" target="_blank" rel="noopener">FAL</a>）</li>
+ <li>アライグマ：<a href="https://commons.wikimedia.org/wiki/File:Waschb%C3%A4r_Procyon_lotor-7318.jpg" target="_blank" rel="noopener">Isiwal</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>エゾタヌキ：<a href="https://commons.wikimedia.org/wiki/File:Raccoon_dog_in_Obihiro_zoo.jpg" target="_blank" rel="noopener">Inaba19920129</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ <li>イトウ：<a href="https://commons.wikimedia.org/wiki/File:Parahucho_perryi_Otaru.jpg" target="_blank" rel="noopener">Totti</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>）</li>
+ </ul>
+ </details>
+    <div><a class="footer-home" href="https://furano-eventguide.github.io/">← ホームページに戻る</a></div>
+    <button class="report-toggle" id="reportToggle" type="button" aria-expanded="false" aria-controls="reportPanel">問題の間違いを報告</button>
+    <div class="report-panel" id="reportPanel" hidden>
+      <label for="reportText">間違い報告</label>
+      <textarea id="reportText" rows="7"></textarea>
+      <div class="report-actions">
+        <button type="button" id="reportCopyBtn">報告文をコピー</button>
+        <a id="reportMailLink" href="#">メールで送る</a>
+      </div>
+      <p class="report-status" id="reportStatus" role="status"></p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [
+    {
+      name:"ファーム富田", img:"images/q001.jpg", theme:"花の名所",
+      choices:["ファーム富田","四季彩の丘","日の出公園","青い池","ニングルテラス","ケンとメリーの木"],
+      explain:"<b>ファーム富田</b>（中富良野町）。丘一面のラベンダー畑で、見頃は例年7月頃。奥に見える山並みも、この場所ならではの景色です。"
+    },
+    {
+      name:"青い池", img:"images/q002.jpg", theme:"水辺の名所",
+      choices:["青い池","白ひげの滝","かなやま湖","ファーム富田","四季彩の丘","富良野チーズ工房"],
+      explain:"<b>青い池</b>（美瑛町白金）。青く輝く水面に、立ち枯れたカラマツが映る景色で知られています。季節や天気で青さが変わります。"
+    },
+    {
+      name:"四季彩の丘", img:"images/q003.jpg", theme:"花の名所",
+      choices:["四季彩の丘","ファーム富田","ぜるぶの丘","フラワーランドかみふらの","青い池","ニングルテラス"],
+      explain:"<b>四季彩の丘</b>（美瑛町）。なだらかな丘に色とりどりの花が縞模様に咲く、展望花畑です。春から秋まで花の色が移り変わります。"
+    },
+    {
+      name:"ニングルテラス", img:"images/q004.jpg", theme:"森の中の名所",
+      choices:["ニングルテラス","森の時計","麓郷の森","富良野チーズ工房","青い池","ケンとメリーの木"],
+      explain:"<b>ニングルテラス</b>（富良野市）。森の中に小さなログハウスのショップが並び、雪の夜は明かりが灯って幻想的な雰囲気になります。"
+    },
+    {
+      name:"ケンとメリーの木", img:"images/q005.jpg", theme:"丘の上の名所",
+      choices:["ケンとメリーの木","セブンスターの木","マイルドセブンの丘","クリスマスツリーの木","ファーム富田","四季彩の丘"],
+      explain:"<b>ケンとメリーの木</b>（美瑛町）。日産スカイラインのCMで知られるようになった、丘の上に立つ一本のポプラの木です。"
+    },
+    {
+      name:"富良野チーズ工房", img:"images/q006.jpg", theme:"建物の名所",
+      choices:["富良野チーズ工房","ふらのワイン工場","フラノマルシェ","富良野演劇工場","ニングルテラス","青い池"],
+      explain:"<b>富良野チーズ工房</b>（富良野市）。大きな三角屋根と格子状のガラス窓が目印。地元の牛乳を使ったチーズの製造見学や体験ができます。"
+    },
+    {
+      name:"セブンスターの木", img:"images/q007.jpg", theme:"丘の上の名所",
+      explain:"<b>セブンスターの木</b>（美瑛町）。パッチワークの路沿いに立つ大きなカシワの木で、たばこのパッケージに使われたことで知られるようになりました。"
+    },
+    {
+      name:"北西の丘展望公園", img:"images/q008.jpg", theme:"丘の上の名所",
+      explain:"<b>北西の丘展望公園</b>（美瑛町）。丘の上から美瑛の田園風景と十勝岳連峰を見渡せる展望公園で、ピラミッド型の展望台でも知られています。"
+    },
+    {
+      name:"白ひげの滝", img:"images/q009.jpg", theme:"水辺の名所",
+      explain:"<b>白ひげの滝</b>（美瑛町白金）。崖の岩の間から地下水が流れ落ちる滝で、青い池へ続く川にかかる橋の上から眺められます。"
+    },
+    {
+      name:"ぜるぶの丘", img:"images/q010.jpg", theme:"花の名所",
+      explain:"<b>ぜるぶの丘</b>（美瑛町）。「かぜ・かおる・あそぶ」の最後の文字を取って「ぜるぶ」。花畑と丘の景色が楽しめる展望スポットです。"
+    },
+    {
+      name:"新栄の丘展望公園", img:"images/q011.jpg", theme:"丘の上の名所",
+      explain:"<b>新栄の丘展望公園</b>（美瑛町）。パノラマロード沿いの丘の上から、美瑛の丘と十勝岳連峰の眺めが楽しめる展望公園です。"
+    },
+    {
+      name:"拓真館", img:"images/q012.jpg", theme:"建物の名所",
+      explain:"<b>拓真館</b>（美瑛町）。写真家・前田真三の作品を展示するギャラリーで、美瑛の丘の風景写真で知られています。"
+    },
+    {
+      name:"美瑛駅", img:"images/q013.jpg", theme:"駅と乗り物",
+      explain:"<b>美瑛駅</b>。石造りの駅舎が特徴のJR富良野線の駅で、美瑛の丘巡りの玄関口になっています。"
+    },
+    {
+      name:"美馬牛小学校", img:"images/q014.jpg", theme:"建物の名所",
+      explain:"<b>美馬牛小学校</b>（美瑛町）。三角屋根が並ぶ校舎で知られ、丘の風景の中にたたずむ姿が写真スポットになっています。"
+    },
+    {
+      name:"クリスマスツリーの木", img:"images/q015.jpg", theme:"丘の上の名所",
+      explain:"<b>クリスマスツリーの木</b>（美瑛町）。雪原に立つ一本のトウヒの木で、冬の美瑛を代表する風景のひとつです。"
+    },
+    {
+      name:"パッチワークの路", img:"images/q016.jpg", theme:"丘の上の名所",
+      explain:"<b>パッチワークの路</b>（美瑛町）。色とりどりの畑が縫い合わさった布のように見える丘陵地帯で、セブンスターの木など名所が点在します。"
+    },
+    {
+      name:"マイルドセブンの丘", img:"images/q017.jpg", theme:"丘の上の名所",
+      explain:"<b>マイルドセブンの丘</b>（美瑛町）。たばこのCM撮影地として知られるようになった丘で、案内板の先に美瑛らしい丘の風景が広がります。"
+    },
+    {
+      name:"望岳台", img:"images/q018.jpg", theme:"山の名所",
+      explain:"<b>望岳台</b>（美瑛町）。十勝岳の中腹にある展望台で、火山の荒々しい山肌と麓の景色を一度に眺められます。"
+    },
+    {
+      name:"白金温泉", img:"images/q019.jpg", theme:"温泉の名所",
+      explain:"<b>白金温泉</b>（美瑛町白金）。青い池や白ひげの滝に近い温泉地で、美瑛川沿いに宿が並んでいます。"
+    },
+    {
+      name:"日の出公園", img:"images/q020.jpg", theme:"花の名所",
+      explain:"<b>日の出公園</b>（上富良野町）。ラベンダー畑で知られる公園で、丘の上からは十勝岳連峰と町並みが見渡せます。"
+    },
+    {
+      name:"かんのファーム", img:"images/q021.jpg", theme:"花の名所",
+      explain:"<b>かんのファーム</b>（上富良野町）。国道237号沿いの花畑で、サルビアやラベンダーなど季節の花が色鮮やかに咲きます。"
+    },
+    {
+      name:"十勝岳", img:"images/q022.jpg", theme:"山の名所",
+      explain:"<b>十勝岳</b>。富良野・美瑛エリアの東にそびえる活火山で、噴煙を上げる山頂付近には荒々しい火山地形が広がります。"
+    },
+    {
+      name:"吹上露天の湯", img:"images/q023.jpg", theme:"温泉の名所",
+      explain:"<b>吹上露天の湯</b>（上富良野町）。森の中に湧く素朴な露天風呂で、湯船のすぐそばを川が流れています。"
+    },
+    {
+      name:"十勝岳温泉 凌雲閣", img:"images/q024.jpg", theme:"温泉の名所",
+      explain:"<b>十勝岳温泉 凌雲閣</b>（上富良野町）。標高約1,280mに建つ温泉宿で、茶色く濁った湯と十勝岳の眺めで知られています。"
+    },
+    {
+      name:"中富良野町営ラベンダー園", img:"images/q025.jpg", theme:"花の名所",
+      explain:"<b>中富良野町営ラベンダー園</b>（中富良野町）。北星山の斜面一面にラベンダーが咲く園地で、リフトで山頂の展望台へ上がれます。"
+    },
+    {
+      name:"サンタのヒゲ", img:"images/q026.jpg", theme:"食べ物の名所",
+      explain:"<b>サンタのヒゲ</b>（中富良野町・ポプラファーム）。半分に切ったメロンの上にソフトクリームをのせた名物スイーツで、白いソフトがサンタのひげのようです。"
+    },
+    {
+      name:"ふらのワイン工場", img:"images/q027.jpg", theme:"建物の名所",
+      explain:"<b>ふらのワイン工場</b>（富良野市）。富良野産ぶどうでワインを造る市営の工場で、大きなワイン樽が並ぶ姿が目印です。"
+    },
+    {
+      name:"フラノマルシェ", img:"images/q028.jpg", theme:"建物の名所",
+      explain:"<b>フラノマルシェ</b>（富良野市）。地元の農産物やお土産が集まる複合施設で、富良野駅から歩いて行ける距離にあります。"
+    },
+    {
+      name:"富良野駅", img:"images/q029.jpg", theme:"駅と乗り物",
+      explain:"<b>富良野駅</b>。JR富良野線と根室本線が乗り入れる駅で、へそのまち富良野の玄関口です。"
+    },
+    {
+      name:"黒板五郎の石の家", img:"images/q030.jpg", theme:"森の中の名所",
+      explain:"<b>黒板五郎の石の家</b>（富良野市麓郷）。ドラマ『北の国から』で五郎が建てた石造りの家で、麓郷の森の中に今も残されています。"
+    },
+    {
+      name:"拾って来た家", img:"images/q031.jpg", theme:"森の中の名所",
+      explain:"<b>拾って来た家</b>（富良野市麓郷）。ドラマ『北の国から』で五郎が廃材を拾って建てた家で、個性的な建物が並んでいます。"
+    },
+    {
+      name:"富良野演劇工場", img:"images/q032.jpg", theme:"建物の名所",
+      explain:"<b>富良野演劇工場</b>（富良野市）。劇作家・倉本聰の演劇活動の拠点として知られる劇場です。"
+    },
+    {
+      name:"富良野スキー場", img:"images/q033.jpg", theme:"雪の名所",
+      explain:"<b>富良野スキー場</b>（富良野市）。富良野岳の麓に広がるスキー場で、ワールドカップが開かれたコースでも知られています。"
+    },
+    {
+      name:"森の時計", img:"images/q034.jpg", theme:"森の中の名所",
+      explain:"<b>森の時計</b>（富良野市）。ドラマ『優しい時間』の舞台になったカフェで、新富良野プリンスホテルの森の中にあります。"
+    },
+    {
+      name:"風のガーデン", img:"images/q035.jpg", theme:"建物の名所",
+      explain:"<b>風のガーデン</b>（富良野市）。ドラマ『風のガーデン』の舞台になった庭園で、季節の花々と白い家が印象的です。"
+    },
+    {
+      name:"富良野ジャム園", img:"images/q036.jpg", theme:"食べ物の名所",
+      explain:"<b>富良野ジャム園</b>（富良野市麓郷）。地元の果物を使ったジャムの工房とショップで、同じ敷地にアンパンマンショップもあります。"
+    },
+    {
+      name:"ラベンダー畑駅", img:"images/q037.jpg", theme:"駅と乗り物",
+      explain:"<b>ラベンダー畑駅</b>（中富良野町）。夏の観光シーズンだけ列車が止まる臨時駅で、ファーム富田のすぐ近くにあります。"
+    },
+    {
+      name:"水の教会", img:"images/q038.jpg", theme:"建物の名所",
+      explain:"<b>水の教会</b>（占冠村・トマム）。建築家・安藤忠雄が設計した教会で、水面に浮かぶ十字架が印象的です。"
+    },
+    {
+      name:"富良野・美瑛ノロッコ号", img:"images/q039.jpg", theme:"駅と乗り物",
+      explain:"<b>富良野・美瑛ノロッコ号</b>。夏の観光シーズンに富良野〜美瑛間を走ってきた観光列車で、窓のないトロッコ車両が特徴です。"
+    },
+    {
+      name:"富良野オムカレー", img:"images/q040.jpg", theme:"食べ物の名所",
+      explain:"<b>富良野オムカレー</b>（富良野市）。ふわふわのオムレツにカレーをかけた富良野のご当地グルメで、地元の食材を使うのが決まりです。"
+    },
+    {
+      name:"富良野神社", img:"images/q041.jpg", theme:"建物の名所",
+      explain:"<b>富良野神社</b>（富良野市）。富良野の総鎮守として親しまれる神社で、初詣や祭礼の際には多くの人が訪れます。"
+    },
+    {
+      name:"かなやま湖", img:"images/q042.jpg", theme:"水辺の名所",
+      explain:"<b>かなやま湖</b>（南富良野町）。空知川をせき止めてできたダム湖で、湖畔にはキャンプ場やラベンダー園があります。"
+    },
+    {
+      name:"金山ダム", img:"images/q043.jpg", theme:"水辺の名所",
+      explain:"<b>金山ダム</b>（南富良野町）。空知川をせき止めてかなやま湖を作るダムで、放流の迫力を間近で見られます。"
+    },
+    {
+      name:"幾寅駅", img:"images/q044.jpg", theme:"駅と乗り物",
+      explain:"<b>幾寅駅</b>（南富良野町）。映画『鉄道員（ぽっぽや）』のロケ地になった駅で、映画のセットや資料が残されています。"
+    },
+    {
+      name:"道の駅南ふらの", img:"images/q045.jpg", theme:"建物の名所",
+      explain:"<b>道の駅南ふらの</b>（南富良野町）。大きなドーム屋根が目印の道の駅で、地元の特産品や食事が楽しめます。"
+    },
+    {
+      name:"国設南ふらのスキー場", img:"images/q046.jpg", theme:"雪の名所",
+      explain:"<b>国設南ふらのスキー場</b>（南富良野町）。かなやま湖を見下ろすゲレンデを持つスキー場で、地元の子どもたちの練習場としても親しまれています。"
+    },
+    {
+      name:"星野リゾート トマム ザ・タワー", img:"images/q047.jpg", theme:"建物の名所",
+      explain:"<b>星野リゾート トマム ザ・タワー</b>（占冠村）。森の中にそびえる2棟の高層タワーが目印のリゾートホテルです。"
+    },
+    {
+      name:"雲海テラス", img:"images/q048.jpg", theme:"山の名所",
+      explain:"<b>雲海テラス</b>（占冠村・トマム）。ゴンドラで上がる山頂のテラスから雲海を見渡せるスポットで、早朝だけの景色です。"
+    },
+    {
+      name:"狩勝峠", img:"images/q049.jpg", theme:"山の名所",
+      explain:"<b>狩勝峠</b>（南富良野町）。十勝と富良野を結ぶ国道38号の峠で、展望台からは十勝平野が見渡せます。"
+    },
+    {
+      name:"道の駅自然体感しむかっぷ", img:"images/q050.jpg", theme:"建物の名所",
+      explain:"<b>道の駅自然体感しむかっぷ</b>（占冠村）。国道237号沿いの道の駅で、占冠村の特産品や食事が楽しめます。"
+    }
+  ];
+    var GOURMET = [
+    {name:"富良野オムカレー", img:"images/q040.jpg", theme:"富良野の名物",
+     choices:["富良野オムカレー","スープカレー","オムライス","カレーライス","ハヤシライス","ドライカレー"],
+     explain:"<b>富良野オムカレー</b>。ふわふわのオムレツにカレーをかけた富良野のご当地グルメで、地元の食材を使うのが決まりです。"},
+    {name:"サンタのヒゲ", img:"images/q026.jpg", theme:"富良野の名物",
+     choices:["サンタのヒゲ","メロンパフェ","ソフトクリーム","かき氷","メロンソーダ","フルーツポンチ"],
+     explain:"<b>サンタのヒゲ</b>（中富良野町・ポプラファーム）。半分に切ったメロンの上にソフトクリームをのせた名物スイーツで、白いソフトがサンタのひげのようです。"},
+    {name:"メロン", img:"images/q051.jpg", theme:"畑の特産品",
+     choices:["メロン","スイカ","かぼちゃ","夕張メロン","マクワウリ","パパイヤ"],
+     explain:"<b>メロン</b>。富良野は赤肉メロンの産地としても知られ、夏には直売所や道の駅に並びます。"},
+    {name:"ふらのワイン", img:"images/q052.jpg", theme:"富良野の名物",
+     choices:["ふらのワイン","ぶどうジュース","日本酒","シャンパン","梅酒","サングリア"],
+     explain:"<b>ふらのワイン</b>。富良野市営のワイン工場で、富良野産のぶどうから造られています。"},
+    {name:"チーズ", img:"images/q053.jpg", theme:"富良野の名物",
+     choices:["チーズ","バター","ヨーグルト","豆腐","餅","生クリーム"],
+     explain:"<b>チーズ</b>。富良野チーズ工房では地元の牛乳を使い、カマンベールタイプのチーズなどを作っています。"},
+    {name:"スープカレー", img:"images/q054.jpg", theme:"北海道の名物",
+     choices:["スープカレー","カレーライス","シチュー","ポトフ","ミネストローネ","豚汁"],
+     explain:"<b>スープカレー</b>。札幌発祥の、さらっとしたスープに大きな具材が入るカレーです。富良野の店でも味わえます。"},
+    {name:"ジンギスカン", img:"images/q055.jpg", theme:"北海道の名物",
+     choices:["ジンギスカン","焼き肉","すき焼き","しゃぶしゃぶ","もんじゃ焼き","ホルモン焼き"],
+     explain:"<b>ジンギスカン</b>。羊肉を専用の鍋で焼く北海道の名物料理で、もやしなどの野菜と一緒に食べます。"},
+    {name:"味噌ラーメン", img:"images/q056.jpg", theme:"北海道の名物",
+     choices:["味噌ラーメン","醤油ラーメン","塩ラーメン","とんこつラーメン","担々麺","うどん"],
+     explain:"<b>味噌ラーメン</b>。札幌ラーメンの代表格で、濃厚な味噌スープとちぢれ麺が特徴です。"},
+    {name:"海鮮丼", img:"images/q057.jpg", theme:"海の幸",
+     choices:["海鮮丼","ちらし寿司","鉄火丼","天丼","親子丼","ビビンバ"],
+     explain:"<b>海鮮丼</b>。新鮮な魚介をたっぷりのせた丼で、北海道の港町や市場の名物です。"},
+    {name:"ウニ丼", img:"images/q058.jpg", theme:"海の幸",
+     choices:["ウニ丼","イクラ丼","海鮮丼","しらす丼","ねぎとろ丼","カニ丼"],
+     explain:"<b>ウニ丼</b>。濃厚なウニをご飯にのせた贅沢な丼で、北海道の夏の味覚として人気です。"},
+    {name:"イクラ", img:"images/q059.jpg", theme:"海の幸",
+     choices:["イクラ","とびこ","数の子","明太子","たらこ","キャビア"],
+     explain:"<b>イクラ</b>。サケの卵を醤油漬けにしたもので、キラキラした粒が特徴です。"},
+    {name:"じゃがバター", img:"images/q060.jpg", theme:"畑の特産品",
+     choices:["じゃがバター","焼き芋","里芋の煮物","ポテトサラダ","コロッケ","肉じゃが"],
+     explain:"<b>じゃがバター</b>。蒸したじゃがいもにバターをのせる、北海道の定番の食べ方です。塩辛を添える食べ方も知られています。"},
+    {name:"焼きとうきび", img:"images/q061.jpg", theme:"畑の特産品",
+     choices:["焼きとうきび","焼き芋","焼き栗","焼きナス","焼きおにぎり","焼きバナナ"],
+     explain:"<b>焼きとうきび</b>。北海道ではとうもろこしを「とうきび」と呼び、香ばしく焼いた屋台の味が夏の風物詩です。"},
+    {name:"毛ガニ", img:"images/q062.jpg", theme:"海の幸",
+     choices:["毛ガニ","タラバガニ","ズワイガニ","ワタリガニ","花咲ガニ","伊勢エビ"],
+     explain:"<b>毛ガニ</b>。殻に細かい毛が生えた北海道を代表するカニで、濃厚なカニ味噌が人気です。"},
+    {name:"焼きホタテ", img:"images/q063.jpg", theme:"海の幸",
+     choices:["焼きホタテ","焼き牡蠣","焼きハマグリ","焼きアサリ","焼きサザエ","焼きアワビ"],
+     explain:"<b>焼きホタテ</b>。殻ごと焼いて醤油やバターで食べる、北海道の海の幸の定番です。"},
+    {name:"豚丼", img:"images/q064.jpg", theme:"北海道の名物",
+     choices:["豚丼","牛丼","親子丼","カツ丼","天丼","焼き鳥丼"],
+     explain:"<b>豚丼</b>。帯広発祥で、甘辛いタレで焼いた豚肉をご飯にのせた十勝の名物です。"},
+    {name:"アスパラガス", img:"images/q065.jpg", theme:"畑の特産品",
+     choices:["アスパラガス","ブロッコリー","ほうれん草","小松菜","いんげん","オクラ"],
+     explain:"<b>アスパラガス</b>。富良野周辺はアスパラガスの産地で、春から初夏にかけてが旬です。"},
+    {name:"プリン", img:"images/q066.jpg", theme:"スイーツ",
+     choices:["プリン","ゼリー","杏仁豆腐","パンナコッタ","茶碗蒸し","ババロア"],
+     explain:"<b>プリン</b>。富良野には地元の牛乳を使ったプリンの名店もあり、お土産としても人気です。"},
+    {name:"チーズケーキ", img:"images/q067.jpg", theme:"スイーツ",
+     choices:["チーズケーキ","ショートケーキ","モンブラン","ティラミス","タルト","シフォンケーキ"],
+     explain:"<b>チーズケーキ</b>。富良野の菓子店のチーズケーキは、ふるさと納税の返礼品としても知られています。"},
+    {name:"ソフトクリーム", img:"images/q068.jpg", theme:"スイーツ",
+     choices:["ソフトクリーム","アイスクリーム","かき氷","ジェラート","シャーベット","フローズンヨーグルト"],
+     explain:"<b>ソフトクリーム</b>。北海道の牛乳を使った濃厚なソフトクリームは、観光地の定番スイーツです。"}
+  ];
+  var WILDLIFE = [
+    {name:"エゾシカ", img:"images/q069.jpg", theme:"陸の哺乳類",
+     choices:["エゾシカ","トナカイ","カモシカ","ヤギ","ヒツジ","ウマ"],
+     explain:"<b>エゾシカ</b>。北海道にすむニホンジカの亜種で、夏毛は白い斑点模様になります。富良野の山や畑の近くでも見かけます。"},
+    {name:"ヒグマ", img:"images/q070.jpg", theme:"陸の哺乳類",
+     choices:["ヒグマ","ツキノワグマ","ホッキョクグマ","パンダ","イノシシ","タヌキ"],
+     explain:"<b>ヒグマ</b>。北海道の山にすむ日本最大の陸の哺乳類です。山に入るときは、音を出すなど出会わない工夫が大切です。"},
+    {name:"キツネ", img:"images/q071.jpg", theme:"陸の哺乳類",
+     choices:["キツネ","タヌキ","イヌ","オオカミ","アライグマ","イタチ"],
+     explain:"<b>キツネ</b>。北海道のキツネはキタキツネと呼ばれる亜種で、冬の雪原でも活動します。"},
+    {name:"エゾリス", img:"images/q072.jpg", theme:"陸の哺乳類",
+     choices:["エゾリス","シマリス","モモンガ","ハムスター","ネズミ","ウサギ"],
+     explain:"<b>エゾリス</b>。北海道の森にすむリスで、冬は耳の先の毛が長くなります。木の実を土に埋めて蓄えます。"},
+    {name:"エゾナキウサギ", img:"images/q073.jpg", theme:"陸の哺乳類",
+     choices:["エゾナキウサギ","ウサギ","モルモット","ハムスター","モモンガ","リス"],
+     explain:"<b>エゾナキウサギ</b>。山の岩場にすむ小さな生き物で、「氷河期の生き残り」と呼ばれます。十勝岳連峰の岩場にも生息しています。"},
+    {name:"シマエナガ", img:"images/q074.jpg", theme:"鳥",
+     choices:["シマエナガ","スズメ","メジロ","シジュウカラ","ヒヨドリ","ウグイス"],
+     explain:"<b>シマエナガ</b>。真っ白で丸い体と長い尾が特徴の小鳥で、冬の北海道を代表する人気者です。"},
+    {name:"タンチョウ", img:"images/q075.jpg", theme:"鳥",
+     choices:["タンチョウ","コウノトリ","サギ","ハクチョウ","フラミンゴ","ペリカン"],
+     explain:"<b>タンチョウ</b>。頭のてっぺんの赤い模様が特徴のツルで、北海道の湿原にすむ国の特別天然記念物です。"},
+    {name:"オオワシ", img:"images/q076.jpg", theme:"鳥",
+     choices:["オオワシ","オジロワシ","トビ","タカ","フクロウ","カラス"],
+     explain:"<b>オオワシ</b>。黄色く大きなクチバシと白い肩が特徴で、冬に北海道へやって来る大型のワシです。"},
+    {name:"オジロワシ", img:"images/q077.jpg", theme:"鳥",
+     choices:["オジロワシ","オオワシ","トビ","タカ","ハヤブサ","ミサゴ"],
+     explain:"<b>オジロワシ</b>。尾羽が白いのが名前の由来で、北海道の湖や海辺で見られる大型のワシです。"},
+    {name:"フクロウ", img:"images/q078.jpg", theme:"鳥",
+     choices:["フクロウ","ミミズク","タカ","カラス","ハト","キツツキ"],
+     explain:"<b>フクロウ</b>。北海道ではエゾフクロウが森にすみ、夜に活動してネズミなどを捕ります。"},
+    {name:"エゾモモンガ", img:"images/q079.jpg", theme:"陸の哺乳類",
+     choices:["エゾモモンガ","リス","コウモリ","ハムスター","ネズミ","ムササビ"],
+     explain:"<b>エゾモモンガ</b>。前足と後ろ足の間の膜を広げて木から木へ滑空する、夜行性の小さな哺乳類です。"},
+    {name:"ユキウサギ", img:"images/q080.jpg", theme:"陸の哺乳類",
+     choices:["ユキウサギ","シロクマ","ヒツジ","ヤギ","リス","キツネ"],
+     explain:"<b>ユキウサギ</b>。北海道ではエゾユキウサギがすみ、冬は毛が真っ白になって雪に溶け込みます。"},
+    {name:"ゴマフアザラシ", img:"images/q081.jpg", theme:"水辺の生き物",
+     choices:["ゴマフアザラシ","トド","アシカ","ラッコ","イルカ","ペンギン"],
+     explain:"<b>ゴマフアザラシ</b>。ゴマのような斑点模様が特徴で、冬には流氷と一緒に北海道の海へやって来ます。"},
+    {name:"ラッコ", img:"images/q082.jpg", theme:"水辺の生き物",
+     choices:["ラッコ","カワウソ","アザラシ","ビーバー","ミンク","イタチ"],
+     explain:"<b>ラッコ</b>。海に浮かんで貝などを食べる哺乳類で、北海道の東の海で見られることがあります。"},
+    {name:"シャチ", img:"images/q083.jpg", theme:"水辺の生き物",
+     choices:["シャチ","イルカ","クジラ","サメ","アザラシ","マグロ"],
+     explain:"<b>シャチ</b>。白と黒の模様が特徴の大型のイルカの仲間で、知床沖など北海道の海にも現れます。"},
+    {name:"サケ", img:"images/q084.jpg", theme:"水辺の生き物",
+     choices:["サケ","マス","コイ","アユ","ウナギ","サンマ"],
+     explain:"<b>サケ</b>。海で育ち、秋になると生まれた川へ戻ってくる魚です。滝を跳び越える姿が見られる川もあります。"},
+    {name:"アライグマ", img:"images/q085.jpg", theme:"陸の哺乳類",
+     choices:["アライグマ","タヌキ","キツネ","レッサーパンダ","ハクビシン","イタチ"],
+     explain:"<b>アライグマ</b>。北アメリカ原産の特定外来生物で、富良野でも農作物への被害が問題になっています。"},
+    {name:"エゾタヌキ", img:"images/q086.jpg", theme:"陸の哺乳類",
+     choices:["エゾタヌキ","アライグマ","キツネ","アナグマ","イタチ","ネコ"],
+     explain:"<b>エゾタヌキ</b>。北海道のタヌキは毛が長くてふっくらし、冬は雪の中で過ごすこともあります。"},
+    {name:"イトウ", img:"images/q087.jpg", theme:"水辺の生き物",
+     choices:["イトウ","サケ","マス","コイ","ナマズ","ドジョウ"],
+     explain:"<b>イトウ</b>。北海道の川や湖にすむ大型の淡水魚で、数が減って絶滅が心配されています。"}
+  ];
+  var PLACENAME = [
+    {sign:"占冠", answer:"しむかっぷ", name:"占冠（しむかっぷ）", theme:"占冠村の地名",
+     choices:["しむかっぷ","せんかん","うらかん","しめかっぷ","せんかっぷ","うらかっぷ"],
+     explain:"<b>占冠（しむかっぷ）</b>。トマムを擁する占冠村の中心地で、道の駅「自然体感しむかっぷ」があります。"},
+    {sign:"美馬牛", answer:"びばうし", name:"美馬牛（びばうし）", theme:"美瑛町の地名",
+     choices:["びばうし","みまうし","びまうし","みばうし","びばぎゅう","うまうし"],
+     explain:"<b>美馬牛（びばうし）</b>。美瑛町の集落で、三角屋根の美馬牛小学校や美馬牛駅があります。"},
+    {sign:"幾寅", answer:"いくとら", name:"幾寅（いくとら）", theme:"南富良野町の地名",
+     choices:["いくとら","きとら","いくえん","きいん","いくとり","いくとう"],
+     explain:"<b>幾寅（いくとら）</b>。南富良野町の中心地で、映画『鉄道員（ぽっぽや）』のロケ地になった幾寅駅があります。"},
+    {sign:"布部", answer:"ぬのべ", name:"布部（ぬのべ）", theme:"富良野市の地名",
+     choices:["ぬのべ","ふぶ","ぬのぶ","ふへ","ぬべ","ほのべ"],
+     explain:"<b>布部（ぬのべ）</b>。富良野市の地名で、布部駅はドラマ『北の国から』で黒板一家が降り立った駅として知られています。"},
+    {sign:"麓郷", answer:"ろくごう", name:"麓郷（ろくごう）", theme:"富良野市の地名",
+     choices:["ろくごう","ふもとごう","ろくさと","ふもとさと","ろっきょう","ふもとご"],
+     explain:"<b>麓郷（ろくごう）</b>。ドラマ『北の国から』の舞台で、黒板五郎の石の家や拾って来た家があります。"},
+    {sign:"山部", answer:"やまべ", name:"山部（やまべ）", theme:"富良野市の地名",
+     choices:["やまべ","さんぶ","やまぶ","さんべ","やまへ","さんぺ"],
+     explain:"<b>山部（やまべ）</b>。富良野市の地名で、山部駅や山部自然公園「太陽の里」があります。"},
+    {sign:"西達布", answer:"にしたっぷ", name:"西達布（にしたっぷ）", theme:"富良野市の地名",
+     choices:["にしたっぷ","にしだっぷ","さいたっぷ","にしだった","さいだっぷ","にしだてふ"],
+     explain:"<b>西達布（にしたっぷ）</b>。富良野市東山地区の集落名で、アイヌ語に由来する地名が多い地域らしい響きです。"},
+    {sign:"布礼別", answer:"ふれべつ", name:"布礼別（ふれべつ）", theme:"富良野市の地名",
+     choices:["ふれべつ","ふれいべつ","ぬのれべつ","ふれわけ","ほれべつ","ふれべち"],
+     explain:"<b>布礼別（ふれべつ）</b>。富良野市郊外の集落名です。「別（べつ）」はアイヌ語由来の地名によく使われます。"},
+    {sign:"御料", answer:"ごりょう", name:"御料（ごりょう）", theme:"富良野市の地名",
+     choices:["ごりょう","おんりょう","ごりょ","みりょう","ごうりょう","おんりょ"],
+     explain:"<b>御料（ごりょう）</b>。富良野市内の地名で、上御料・中御料・下御料があります。"},
+    {sign:"草分", answer:"くさわけ", name:"草分（くさわけ）", theme:"上富良野町の地名",
+     choices:["くさわけ","そうぶん","くさぶん","くさわげ","くさばけ","ぐさわけ"],
+     explain:"<b>草分（くさわけ）</b>。上富良野町の地名です。"},
+    {sign:"老節布", answer:"ろうせっぷ", name:"老節布（ろうせっぷ）", theme:"富良野市の地名",
+     choices:["ろうせっぷ","おいせっぷ","ろうせつふ","ろうぶし","おいぶし","ろうせっぽ"],
+     explain:"<b>老節布（ろうせっぷ）</b>。富良野市南東部、東山地区の地名で、樹海学校があります。"},
+    {sign:"島ノ下", answer:"しまのした", name:"島ノ下（しまのした）", theme:"富良野市の地名",
+     choices:["しまのした","とうのした","しまのしも","しまげ","とうのしも","しまのもと"],
+     explain:"<b>島ノ下（しまのした）</b>。富良野市郊外の集落名です。"},
+    {sign:"江幌", answer:"えほろ", name:"江幌（えほろ）", theme:"上富良野町の地名",
+     choices:["えほろ","こうこう","えぼろ","えぽろ","えほら","おほろ"],
+     explain:"<b>江幌（えほろ）</b>。上富良野町の地名です。"},
+    {sign:"宇文", answer:"うぶん", name:"宇文（うぶん）", theme:"中富良野町の地名",
+     choices:["うぶん","うぷん","うふん","ゆぶん","うぶむ","おぶん"],
+     explain:"<b>宇文（うぶん）</b>。中富良野町の地名です。"},
+    {sign:"奈江", answer:"なえ", name:"奈江（なえ）", theme:"中富良野町の地名",
+     choices:["なえ","なへ","だえ","たえ","なこう","ない"],
+     explain:"<b>奈江（なえ）</b>。中富良野町の地名です。"},
+    {sign:"東鹿越", answer:"ひがししかごえ", name:"東鹿越（ひがししかごえ）", theme:"南富良野町の地名",
+     choices:["ひがししかごえ","ひがししかこえ","とうしかごえ","ひがしろくごえ","ひがししかごし","とうろくごえ"],
+     explain:"<b>東鹿越（ひがししかごえ）</b>。南富良野町の地名で、東鹿越駅があります。"},
+    {sign:"双珠別", answer:"そうしゅべつ", name:"双珠別（そうしゅべつ）", theme:"占冠村の地名",
+     choices:["そうしゅべつ","ふたたまべつ","そうじゅべつ","そうしゅわけ","ふたしゅべつ","そうしゅべち"],
+     explain:"<b>双珠別（そうしゅべつ）</b>。占冠村の地名です。"},
+    {sign:"苫鵡", answer:"とまむ", name:"苫鵡（とまむ）", theme:"占冠村の地名",
+     choices:["とまむ","とまぶ","せんむ","とまん","どまむ","とばむ"],
+     explain:"<b>苫鵡（とまむ）</b>。雲海テラスで知られるトマムは、漢字で「苫鵡」とも書きます。"},
+    {sign:"置杵牛", answer:"おききねうし", name:"置杵牛（おききねうし）", theme:"美瑛町の地名",
+     choices:["おききねうし","おきしねうし","ちきねうし","おききねぎゅう","おききねうじ","ちきねぎゅう"],
+     explain:"<b>置杵牛（おききねうし）</b>。美瑛町の地名です。"},
+    {sign:"俵真布", answer:"たわらまっぷ", name:"俵真布（たわらまっぷ）", theme:"美瑛町の地名",
+     choices:["たわらまっぷ","たわらまふ","ひょうまっぷ","たわらしんふ","たわらまっぶ","だわらまっぷ"],
+     explain:"<b>俵真布（たわらまっぷ）</b>。美瑛町の地名です。「まっぷ」はアイヌ語由来の地名によく見られます。"}
+  ];
+
+var GENRES = {
+landscape:{label:"富良野圏域の風景", short:"風景", prompt:"さあ、どこでしょう！", questions:QUESTIONS},
+gourmet:{label:"富良野グルメ", short:"グルメ", prompt:"さあ、何でしょう！", questions:GOURMET},
+wildlife:{label:"北海道の生き物", short:"生き物", prompt:"さあ、何の生き物でしょう！", questions:WILDLIFE},
+placename:{label:"富良野圏域の難読地名", short:"難読地名", prompt:"さあ、読み方はどれでしょう！", questions:PLACENAME}
+};
+var BADGES = [
+{id:"first", mark:"初", name:"初挑戦クリア", cond:"1回プレイを終える"},
+{id:"allcorrect", mark:"全", name:"全問正解", cond:"4問すべてに正解する"},
+{id:"nomiss", mark:"無", name:"ノーミス", cond:"お手つきなしでクリアする"},
+{id:"onepanel", mark:"一", name:"一枚看破", cond:"パネル1枚で正解する"},
+{id:"vsuccess", mark:"V", name:"Vサイン成功", cond:"Vサインを使って正解する"},
+{id:"score55", mark:"達", name:"達人級", cond:"1回で55点以上を取る"},
+{id:"score70", mark:"伝", name:"伝説級", cond:"1回で70点以上を取る"},
+{id:"genreall", mark:"四", name:"4ジャンル制覇", cond:"全ジャンルをプレイする"},
+{id:"genremaster", mark:"極", name:"ジャンルマスター", cond:"どれか1ジャンルで60点以上を取る"},
+{id:"play3", mark:"3", name:"3回プレイ", cond:"通算3回プレイする"},
+{id:"play5", mark:"5", name:"5回プレイ", cond:"通算5回プレイする"},
+{id:"total200", mark:"200", name:"合計200点", cond:"累計得点が200点に届く"}
+];
+var stats = {plays:0, totalScore:0, genres:{}, badges:{}, bestScore:0, bestCorrect:0, bestClean:0, minOpened:null, genreBest:{}, genrePlays:{}};
+  var SAVE_KEY = "furano16SaveV1";
+  function saveStats(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(stats)); }catch(e){} }
+  (function loadStats(){
+    try{
+      var raw = localStorage.getItem(SAVE_KEY);
+      if(!raw) return;
+      var saved = JSON.parse(raw);
+      if(!saved || typeof saved !== "object") return;
+      ["plays","totalScore","bestScore","bestCorrect","bestClean"].forEach(function(k){
+        if(typeof saved[k] === "number" && isFinite(saved[k])) stats[k]=saved[k];
+      });
+      if(saved.minOpened === null || typeof saved.minOpened === "number") stats.minOpened=saved.minOpened;
+      ["genres","badges","genreBest","genrePlays"].forEach(function(k){
+        if(saved[k] && typeof saved[k] === "object") stats[k]=saved[k];
+      });
+    }catch(e){}
+  })();
+var currentGenre = "landscape";
+/* 間違い報告の送信先（仮置き。差し替えはこの1行だけ） */
+var REPORT_EMAIL = "furanoevent@gmail.com";
+ var TOTAL_Q = 4;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var screens = { start:$("startScreen"), game:$("gameScreen"), result:$("resultScreen") };
+  function show(name, keepScroll){
+    Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("on", k===name); });
+    if(!keepScroll) window.scrollTo({top:0, behavior:"smooth"});
+  }
+  function shuffle(a){
+    a = a.slice();
+    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+    return a;
+  }
+  /* 選択肢が用意されていない問題は、同じテーマの名所から不正解の選択肢を作る */
+  function makeChoices(q){
+    var list = GENRES[currentGenre].questions;
+ var same = list.filter(function(x){ return x!==q && x.theme===q.theme; });
+    var rest = list.filter(function(x){ return x!==q && x.theme!==q.theme; });
+    var picks = shuffle(same).slice(0,5);
+    if(picks.length<5) picks = picks.concat(shuffle(rest).slice(0,5-picks.length));
+    return [q.name].concat(picks.map(function(x){ return x.name; }));
+  }
+
+  /* ---- sound ---- */
+  var soundOn = true, audioCtx = null;
+  function tone(freq, dur, type, delay, vol){
+    if(!soundOn) return;
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended") audioCtx.resume();
+      var t = audioCtx.currentTime + (delay||0);
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type||"sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol||0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t+dur);
+    }catch(e){}
+  }
+  function sndPanel(){ tone(660,.09,"triangle",0,.08); }
+  function sndRight(){ tone(880,.16,"sine",0,.14); tone(1318,.3,"sine",.14,.14); }
+  function sndWrong(){ tone(160,.35,"sawtooth",0,.07); }
+  function sndFanfare(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.28,"triangle",i*.13,.12); }); }
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? "サウンド ON" : "サウンド OFF";
+    this.setAttribute("aria-pressed", String(soundOn));
+    if(soundOn) sndPanel();
+  });
+
+  /* ---- mini board on start ---- */
+  (function(){
+    var mb = $("miniBoard"), opens = {5:"open",6:"open",9:"open",10:"open2",13:"open",14:"open"};
+    for(var i=0;i<16;i++){
+      var el = document.createElement("i");
+      el.textContent = i+1;
+      if(opens[i]) el.className = opens[i];
+      mb.appendChild(el);
+    }
+  })();
+
+  /* ---- game state ---- */
+  var deck=[], qi=0, total=0, opened=0, strikes=0, vUsed=false, vArmed=false, locked=false, results=[];
+  var panelEls=[];
+
+  function current(){ return deck[qi]; }
+  function nowPoints(){
+    if(opened===0) return 16;
+    return (16-opened)+1;
+  }
+  function host(html){ $("hostMsg").innerHTML = html; }
+  function updateBar(){
+    $("qNum").textContent = "第"+(qi+1)+"問 / "+TOTAL_Q;
+    var p = nowPoints() * (vArmed?2:1);
+    $("nowPts").textContent = p+"点"+(vArmed?"（2倍）":"");
+    $("totalPts").textContent = total+"点";
+    $("openedInfo").textContent = "開いたパネル "+opened+" / 16";
+    var s = $("strikes").children;
+    for(var i=0;i<3;i++) s[i].classList.toggle("hit", i<strikes);
+    var pips = $("qPips").children;
+    for(var j=0;j<TOTAL_Q;j++){
+      pips[j].className = j<results.length ? "done" : (j===qi ? "now" : "");
+    }
+    $("targetFill").style.width = Math.min(total/70*100,100)+"%";
+    $("targetText").textContent = total>=70
+      ? "伝説級ライン（70点）突破中！"
+      : total>=55
+        ? "達人ライン突破！ 伝説級まであと"+(70-total)+"点"
+        : "達人ライン55点まであと"+(55-total)+"点";
+  }
+
+  var pools = {landscape:[], gourmet:[], wildlife:[], placename:[]};
+function startGame(genreId){
+if(genreId) currentGenre = genreId;
+var pool = pools[currentGenre], all = GENRES[currentGenre].questions;
+if(pool.length<TOTAL_Q){
+var rest = all.filter(function(q){ return pool.indexOf(q)===-1;});
+pool = pools[currentGenre] = pool.concat(shuffle(rest));
+}
+deck = pool.splice(0,TOTAL_Q);
+    deck.forEach(function(q){ if(q.img){ var im=new Image(); im.src=q.img;}});
+    qi=0; total=0; vUsed=false; results=[];
+    show("game");
+    setupQuestion();
+  }
+
+  function setupQuestion(){
+    var q = current();
+    opened=0; strikes=0; vArmed=false; locked=false;
+    var sb = $("signboard"), ph = $("photo");
+if(q.sign){
+ph.removeAttribute("src"); ph.style.display="none";
+sb.classList.add("on");
+var sk = $("signKanji");
+sk.textContent = q.sign;
+sk.style.fontSize = q.sign.length<=2? "clamp(4rem,18vw,8rem)": (q.sign.length===3? "clamp(3.2rem,14vw,6rem)": "clamp(2.3rem,11vw,4.4rem)");
+$("signSub").textContent = q.theme;
+}else{
+sb.classList.remove("on");
+ph.style.display=""; ph.src = q.img;
+ph.alt = "16分割パネルに隠れた"+GENRES[currentGenre].short+"の写真";
+}
+$("theme").textContent = q.theme;
+    $("answerBox").className = "answer-box";
+    /* panels */
+    var wrap = $("panels"); wrap.innerHTML=""; panelEls=[];
+    for(var i=0;i<16;i++){
+      (function(idx){
+        var b=document.createElement("button");
+        b.type="button"; b.className="panel"; b.textContent=idx+1;
+        b.setAttribute("aria-label","パネル"+(idx+1)+"を開ける");
+        b.addEventListener("click", function(){ openPanel(idx, false); });
+        wrap.appendChild(b); panelEls.push(b);
+      })(i);
+    }
+    /* choices */
+    var cw = $("choices"); cw.innerHTML="";
+    shuffle(q.choices || makeChoices(q)).forEach(function(name){
+      var b=document.createElement("button");
+      b.type="button"; b.className="choice"; b.textContent=name; b.disabled=true;
+      b.addEventListener("click", function(){ answer(b, name); });
+      cw.appendChild(b);
+    });
+    /* V sign */
+    var vb=$("vBtn");
+    vb.className="vsign"; vb.disabled=vUsed;
+    vb.textContent = vUsed ? "✌ Vサインは使用済みです" : "✌ Vサインを使う（この問題の得点2倍・1回だけ）";
+    host("第"+(qi+1)+"問。テーマは「"+q.theme+"」。" + (currentGenre==="placename"? "看板の地名の読み方を当ててください。": "") + "<span class='em'>パネルを開けて</span>ください。");
+    updateBar();
+  }
+
+  function enableChoices(on){
+    var cs=$("choices").children;
+    for(var i=0;i<cs.length;i++){
+      if(cs[i].classList.contains("wrong")) continue;
+      cs[i].disabled = !on;
+    }
+  }
+
+  function openPanel(idx, auto){
+    if(locked) return;
+    var el=panelEls[idx];
+    if(!el || el.classList.contains("opened")) return;
+    el.classList.add("opened"); el.disabled=true;
+    opened++;
+    sndPanel();
+    if(opened===1 && !auto){
+      enableChoices(true);
+      host(GENRES[currentGenre].prompt+" 分かったら答えてください。開けるほど得点は下がります。");
+    }
+    updateBar();
+  }
+
+  function openRandomPanel(){
+    var rest=[];
+    panelEls.forEach(function(el,i){ if(!el.classList.contains("opened")) rest.push(i); });
+    if(rest.length) openPanel(rest[Math.floor(Math.random()*rest.length)], true);
+  }
+
+  function revealAll(){
+    panelEls.forEach(function(el){ el.classList.add("opened"); el.disabled=true; });
+  }
+
+  function finishQuestion(got, pts){
+    locked=true;
+    revealAll();
+    enableChoices(false);
+    var q=current();
+    var cs=$("choices").children;
+    for(var i=0;i<cs.length;i++){
+      if(cs[i].textContent===(q.answer||q.name)) cs[i].classList.add("right");
+    }
+    total += pts;
+    results.push({name:q.name, opened:opened, got:got, pts:pts, v:vArmed, strikes:strikes});
+    var box=$("answerBox");
+    box.className="answer-box show"+(got?"":" lost");
+    $("verdict").innerHTML = got
+      ? "ピンポーン！ 正解 <span class='pts'>+"+pts+"点</span>"
+      : "残念… 正解は「"+q.name+"」でした";
+    $("explain").innerHTML = q.explain;
+    $("nextBtn").textContent = (qi+1>=TOTAL_Q) ? "結果発表へ" : "次の問題へ";
+    $("vBtn").disabled=true;
+    updateBar();
+    setTimeout(function(){ box.scrollIntoView({behavior:"smooth", block:"nearest"}); }, 450);
+  }
+
+  function answer(btn, name){
+    if(locked || opened===0) return;
+    var q=current();
+    if(name===(q.answer||q.name)){
+      var pts = nowPoints() * (vArmed?2:1);
+      if(vArmed) vUsed=true;
+      sndRight();
+      host("正解！ パネル"+opened+"枚で見抜きました"+(vArmed?"。Vサインで得点2倍です！":"！"));
+      finishQuestion(true, pts);
+    }else{
+      strikes++;
+      btn.classList.add("wrong"); btn.disabled=true;
+      sndWrong();
+      updateBar();
+      if(strikes>=3){
+        if(vArmed) vUsed=true;
+        host("<span class='em'>お手つき3回！</span> 解答権を失いました。全員、立つ！");
+        finishQuestion(false, 0);
+      }else{
+        host("<span class='em'>ブッブー、お手つき"+strikes+"回目。</span> パネルが1枚開きます。");
+        locked=true;
+        setTimeout(function(){ locked=false; openRandomPanel(); updateBar(); }, 650);
+      }
+    }
+  }
+
+  $("vBtn").addEventListener("click", function(){
+    if(vUsed || locked) return;
+    vArmed=!vArmed;
+    this.classList.toggle("armed", vArmed);
+    this.textContent = vArmed
+      ? "✌ Vサイン発動中！ この問題は得点2倍（もう一度押すと取り消し）"
+      : "✌ Vサインを使う（この問題の得点2倍・1回だけ）";
+    tone(vArmed?1046:660,.15,"triangle",0,.1);
+    if(vArmed) host("Vサインが出ました！ この問題、正解すれば<span class='em'>得点2倍</span>です。");
+    updateBar();
+  });
+
+  $("nextBtn").addEventListener("click", function(){
+    qi++;
+    if(qi>=TOTAL_Q) showResult();
+    else { setupQuestion(); window.scrollTo({top:0, behavior:"smooth"}); }
+  });
+
+  
+function badgeCount(){ return Object.keys(stats.badges).length;}
+function unplayedGenres(){
+return Object.keys(GENRES).filter(function(g){ return !stats.genres[g];});
+}
+function badgeProgress(b){
+var best=stats.bestScore;
+switch(b.id){
+case "first": return {ratio:Math.min(stats.plays,1), remain:"あと1回プレイで獲得"};
+case "allcorrect": return {ratio:stats.bestCorrect/4, remain:stats.bestCorrect>0
+? "あと"+(4-stats.bestCorrect)+"問正解（ベスト"+stats.bestCorrect+"/4問）" : "4問すべて正解で獲得"};
+case "nomiss": return {ratio:stats.bestClean/4, remain:stats.bestClean>0
+? "あと"+(4-stats.bestClean)+"問ノーミス（ベスト"+stats.bestClean+"/4問）" : "お手つきなしで4問クリア"};
+case "onepanel": return {ratio:stats.minOpened?1/stats.minOpened:0, remain:stats.minOpened
+? "あと"+(stats.minOpened-1)+"枚少なく（ベスト"+stats.minOpened+"枚）" : "パネル1枚で正解"};
+case "vsuccess": return {ratio:0, remain:"Vサインで1問正解"};
+case "score55": return {ratio:Math.min(best/55,1), remain:best>0
+? "あと"+(55-best)+"点（ベスト"+best+"点）" : "1回で55点以上で獲得"};
+case "score70": return {ratio:Math.min(best/70,1), remain:best>0
+? "あと"+(70-best)+"点（ベスト"+best+"点）" : "1回で70点以上で獲得"};
+case "genreall": var un=unplayedGenres(); return {ratio:(4-un.length)/4, remain:
+"あと"+un.length+"ジャンル："+un.map(function(g){return GENRES[g].short;}).join("・")};
+case "genremaster": return {ratio:Math.min(best/60,1), remain:best>0
+? "あと"+(60-best)+"点（ベスト"+best+"点）" : "どれか1ジャンルで60点以上"};
+case "play3": return {ratio:Math.min(stats.plays/3,1), remain:"あと"+(3-stats.plays)+"回プレイ（"+stats.plays+"/3回）"};
+case "play5": return {ratio:Math.min(stats.plays/5,1), remain:"あと"+(5-stats.plays)+"回プレイ（"+stats.plays+"/5回）"};
+case "total200": return {ratio:Math.min(stats.totalScore/200,1), remain:
+"あと"+(200-stats.totalScore)+"点（累計"+stats.totalScore+"点）"};
+}
+return {ratio:0, remain:b.cond};
+}
+function nextBadge(){
+var best=null;
+BADGES.forEach(function(b){
+if(stats.badges[b.id]) return;
+var pr=badgeProgress(b);
+if(!best || pr.ratio>best.prog.ratio) best={badge:b, prog:pr};
+});
+return best;
+}
+function renderGenreStatus(){
+document.querySelectorAll("[data-status]").forEach(function(el){
+var g=el.getAttribute("data-status");
+if(stats.genrePlays[g]){
+el.textContent="プレイ済み "+stats.genrePlays[g]+"回・ベスト"+(stats.genreBest[g]||0)+"点";
+el.classList.add("done");
+}else{
+el.textContent="まだ未プレイ";
+el.classList.remove("done");
+}
+});
+}
+function renderBadges(){
+var grid = $("badgeGrid"); grid.innerHTML="";
+BADGES.forEach(function(b){
+var got=!!stats.badges[b.id], pr=badgeProgress(b);
+var pct=got?100:Math.round(pr.ratio*100);
+var d=document.createElement("div");
+d.className="badge-item"+(got?" got":"");
+d.innerHTML="<div class='badge-medal'>"+b.mark+"</div><b>"+b.name+"</b><span>"+b.cond+"</span>"
++"<div class='badge-bar' aria-hidden='true'><i style='width:"+pct+"%'></i></div>"
++"<span class='badge-remain'>"+(got?"獲得済み":pr.remain)+"</span>";
+grid.appendChild(d);
+});
+var n=badgeCount();
+$("badgeCount").textContent=n+" / "+BADGES.length;
+$("collectionFill").style.width=(n/BADGES.length*100)+"%";
+$("collectionBar").setAttribute("aria-valuenow", n);
+$("badgeStats").textContent = stats.plays===0
+? "まだプレイしていません。ジャンルを選んで挑戦しよう。"
+: "プレイ "+stats.plays+"回 ／ 合計 "+stats.totalScore+"点 ／ ベスト "+stats.bestScore+"点 ／ 獲得バッジ "+n+" / "+BADGES.length;
+var card=$("nextBadgeCard"), nx=nextBadge();
+if(!nx){
+card.innerHTML="<div class='badge-medal'>完</div><div><small>コンプリート</small><b>全バッジ獲得！</b><span>称号をすべて集めました。あとは自己ベスト更新へ。</span></div>";
+}else{
+card.innerHTML="<div class='badge-medal'>"+nx.badge.mark+"</div><div><small>いちばん近い次のバッジ</small><b>"
++nx.badge.name+"</b><span>"+nx.prog.remain+"</span></div>"
++"<div class='next-badge-pct'>"+Math.round(nx.prog.ratio*100)+"%</div>";
+}
+renderGenreStatus();
+}
+function renderNextTarget(){
+var box=$("nextTarget"), lines=[];
+var thresholds=[[25,"富良野好き"],[40,"かなりの通"],[55,"達人級"],[70,"伝説級"]];
+for(var i=0;i<thresholds.length;i++){
+if(total<thresholds[i][0]){ lines.push("次のランク「"+thresholds[i][1]+"」まであと"+(thresholds[i][0]-total)+"点"); break; }
+}
+var nx=nextBadge();
+if(nx) lines.push("次のバッジ「"+nx.badge.name+"」は"+nx.prog.remain);
+else lines.push("バッジは全制覇済みです");
+$("nextTargetText").textContent=lines.join("。")+"。";
+box.hidden=false;
+}
+function evaluateBadges(){
+stats.plays++; stats.totalScore+=total; stats.genres[currentGenre]=true;
+stats.bestScore=Math.max(stats.bestScore,total);
+stats.genrePlays[currentGenre]=(stats.genrePlays[currentGenre]||0)+1;
+stats.genreBest[currentGenre]=Math.max(stats.genreBest[currentGenre]||0,total);
+stats.bestCorrect=Math.max(stats.bestCorrect, results.filter(function(r){return r.got;}).length);
+stats.bestClean=Math.max(stats.bestClean, results.filter(function(r){return r.got && r.strikes===0;}).length);
+results.forEach(function(r){
+if(r.got && (stats.minOpened===null || r.opened<stats.minOpened)) stats.minOpened=r.opened;
+});
+var allGot = results.every(function(r){ return r.got;});
+var noMiss = results.every(function(r){ return r.strikes===0;});
+var checks = {
+first:true, allcorrect:allGot, nomiss:noMiss,
+onepanel:results.some(function(r){ return r.got && r.opened===1;}),
+vsuccess:results.some(function(r){ return r.got && r.v;}),
+score55:total>=55, score70:total>=70,
+genreall:Object.keys(stats.genres).length>=4,
+genremaster:total>=60,
+play3:stats.plays>=3, play5:stats.plays>=5,
+total200:stats.totalScore>=200
+};
+var fresh=[];
+BADGES.forEach(function(b){
+if(checks[b.id] &&!stats.badges[b.id]){ stats.badges[b.id]=true; fresh.push(b);}
+});
+saveStats(); var box=$("newBadges"), row=$("newBadgeRow"); row.innerHTML="";
+fresh.forEach(function(b){
+var el=document.createElement("span"); el.className="new-badge";
+el.innerHTML="<span class='badge-medal'>"+b.mark+"</span>"+b.name;
+row.appendChild(el);
+});
+box.hidden = fresh.length===0;
+renderBadges();
+renderNextTarget();
+}
+function shareText(){
+var lines = results.map(function(r,i){
+var grid="";
+for(var p=0;p<16;p++) grid += (p<r.opened? "🟨": "⬜");
+return "第"+(i+1)+"問 "+grid+" "+r.pts+"点";
+});
+return "FURANO 16 ～16分割クイズ～\n【"+GENRES[currentGenre].label+"】"+total+" / 80点（"+$("rank").textContent+"）\n"+lines.join("\n")+"\n#FURANO16 #富良野";
+}
+
+ function showResult(){
+    show("result");
+    sndFanfare();
+    $("finalScore").textContent = total;
+    var rank, note;
+    if(total>=70){ rank="伝説級！"; note="ほぼパーフェクト。このジャンルを知り尽くしていますね。"; }
+    else if(total>=55){ rank="達人級！"; note="55点の達人ラインを超えました。少ないパネルで見抜く勘が冴えています。"; }
+    else if(total>=40){ rank="かなりの通"; note="顔ぶれはしっかり頭に入っています。あとは開けるパネルの選び方で、さらに上を狙えます。"; }
+    else if(total>=25){ rank="富良野好き"; note="断片から全体を思い浮かべられるようになってきました。もう一度挑戦してみてください。"; }
+    else { rank="これから富良野通"; note="まずは全問の答えをじっくり見て覚えるのが近道です。次はきっと得点が伸びます。"; }
+    $("rank").textContent = rank;
+    $("rankNote").textContent = note;
+    var bd=$("breakdown"); bd.innerHTML="";
+    results.forEach(function(r,i){
+      var row=document.createElement("div"); row.className="bd-row";
+      row.innerHTML = "<span class='q'>第"+(i+1)+"問</span>"+
+        "<span class='bd-main'><span class='name'>"+r.name+(r.v?" ✌":"")+"</span>"+
+        "<span class='meta'>"+(r.got?("パネル"+r.opened+"枚で正解"):"不正解")+"</span></span>"+
+        "<span class='pts"+(r.pts===0?" zero":"")+"'>"+r.pts+"点</span>";
+      bd.appendChild(row);
+    });
+    $("copiedMsg").textContent="";
+ evaluateBadges();
+ var text = shareText();
+ $("shareX").href = "https://twitter.com/intent/tweet?text="+encodeURIComponent(text);
+ $("shareLine").href = "https://social-plugins.line.me/lineit/share?text="+encodeURIComponent(text);
+  }
+
+  function copyResult(){
+ var text = shareText();
+    function done(){ $("copiedMsg").textContent="結果をコピーしました。貼り付けてシェアできます。"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ $("copiedMsg").textContent="コピーできませんでした。"; }
+      document.body.removeChild(ta);
+}
+}
+$("copyBtn").addEventListener("click", copyResult);
+
+/* ---- 間違い報告（フッター） ---- */
+function reportMailHref(){
+  return "mailto:"+REPORT_EMAIL
+    +"?subject="+encodeURIComponent("FURANO 16 間違い報告")
+    +"&body="+encodeURIComponent($("reportText").value);
+}
+function buildReportText(){
+  var genre, question;
+  if(screens.result.classList.contains("on") && results.length){
+    genre = GENRES[currentGenre].label;
+    question = results.map(function(r,i){ return "第"+(i+1)+"問 "+r.name; }).join("／")
+      +"（該当する問題を残してください）";
+  }else if(screens.game.classList.contains("on") && deck[qi] && locked){
+    genre = GENRES[currentGenre].label;
+    question = deck[qi].name;
+  }else if(screens.game.classList.contains("on")){
+    genre = GENRES[currentGenre].label;
+    question = "（問題名を書いてください）";
+  }else{
+    genre = "（ジャンルを書いてください）";
+    question = "（問題名を書いてください）";
+  }
+  return "【FURANO 16 間違い報告】\nジャンル："+genre+"\n問題："+question+"\n間違いの内容：\n（ここに書いてください）\n";
+}
+$("reportToggle").addEventListener("click", function(){
+  var panel = $("reportPanel");
+  var open = panel.hidden;
+  if(open){
+    $("reportText").value = buildReportText();
+    $("reportMailLink").href = reportMailHref();
+    $("reportStatus").textContent = "";
+  }
+  panel.hidden = !open;
+  this.setAttribute("aria-expanded", String(open));
+  if(open) panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+$("reportText").addEventListener("input", function(){
+  $("reportMailLink").href = reportMailHref();
+});
+$("reportCopyBtn").addEventListener("click", function(){
+  var text = $("reportText").value;
+  function done(){ $("reportStatus").textContent = "報告文をコピーしました。"; }
+  function fallback(){
+    var ta = $("reportText");
+    ta.focus(); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ $("reportStatus").textContent = "コピーできませんでした。文章を選んでコピーしてください。"; }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  }else fallback();
+});
+$("shareBtn").addEventListener("click", function(){
+var text = shareText();
+if(navigator.share){
+navigator.share({title:"FURANO 16 ～16分割クイズ～", text:text}).catch(function(){});
+}else{
+copyResult();
+}
+});
+
+  document.querySelectorAll(".genre-card").forEach(function(card){ card.addEventListener("click", function(){ sndPanel(); startGame(card.getAttribute("data-genre"));});});
+  $("againBtn").addEventListener("click", function(){ startGame(currentGenre);});
+ $("genreBtn").addEventListener("click", function(){ renderBadges(); show("start");});
+ $("badgeListBtn").addEventListener("click", function(){
+   renderBadges(); show("start", true);
+   setTimeout(function(){ $("badgeSection").scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+ });
+ renderBadges();
+})();
+</script>
+<script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
