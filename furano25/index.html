@@ -252,6 +252,15 @@
   .result-head h2{margin:8px 0 4px;font-size:clamp(32px,9vw,46px);font-weight:800}
   .result-head .r-score{font-size:17px;font-weight:800;color:var(--ink-soft);margin:0}
   .result-head .r-score .blue-t{color:var(--blue)} .result-head .r-score .red-t{color:var(--red)}
+
+  .card-tap-hint{margin:10px auto 0;font-size:.78rem;font-weight:700;color:var(--ink-soft)}
+  .ig-card-note{margin:12px auto 0;max-width:420px;background:rgba(245,158,11,.14);border:1.5px solid rgba(245,158,11,.65);color:#fde68a;border-radius:16px;padding:11px 14px;font-size:.82rem;font-weight:700;line-height:1.65;text-align:left}
+  .card-img{cursor:zoom-in}
+  .card-zoom{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(10,12,34,.97);padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+  .card-zoom.show{display:flex}
+  .card-zoom img{max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .card-zoom-note{margin:0;max-width:560px;color:#fde68a;font-size:.86rem;font-weight:800;line-height:1.6;text-align:center}
+  .card-zoom-close{border:none;background:linear-gradient(160deg,#f59e0b,#d97706);color:#1e1b4b;border-radius:999px;font-weight:900;padding:13px 42px;min-height:52px;font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(245,158,11,.4)}
   .card-img{display:block;width:min(100%,420px);margin:20px auto 0;border-radius:18px;box-shadow:var(--shadow)}
   .result-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:20px auto 0}
   .r-btn{border:0;border-radius:999px;padding:15px 10px;font-size:15px;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,var(--blue),#4a7de8)}
@@ -424,7 +433,9 @@
       <p class="r-score" id="resultScore"></p>
     </div>
     <canvas id="cardCanvas" width="1080" height="1350" class="hidden" aria-hidden="true"></canvas>
-    <img id="cardImg" class="card-img" alt="対戦結果の盤面カード" />
+    <img id="cardImg" class="card-img" alt="対戦結果の盤面カード（タップで大きく表示）" />
+    <p class="card-tap-hint">カードをタップすると大きく表示されます</p>
+    <p class="ig-card-note" data-ig-note hidden>Instagramで開いている場合、画像のシェアや保存ができないことがあります。その場合は、このカードを大きく表示してスクリーンショットするのがおすすめです。</p>
     <div class="result-btns">
       <button class="r-btn" id="shareBtn" type="button">カード画像をシェア</button>
       <button class="r-btn sub" id="copyBtn" type="button">文章をコピー</button>
@@ -1507,7 +1518,41 @@ $("reportCopyBtn").addEventListener("click", function(){
     navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
   }else{ fallbackCopy(text); done(); }
 });
+
+/* カード拡大表示（Instagram内ではシェア・保存ができない場合があるため、大きく表示してスクショしやすくする） */
+(function(){
+  var isInstagram = /Instagram/i.test(navigator.userAgent || "");
+  if(isInstagram){
+    document.querySelectorAll("[data-ig-note]").forEach(function(el){ el.hidden = false; });
+  }
+  var zoom = document.getElementById("cardZoom");
+  var zoomImg = document.getElementById("cardZoomImg");
+  var cardImg = document.getElementById("cardImg");
+  function openZoom(){
+    if(!cardImg || !cardImg.src) return;
+    zoomImg.src = cardImg.src;
+    zoom.hidden = false;
+    zoom.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  function closeZoom(){
+    zoom.classList.remove("show");
+    zoom.hidden = true;
+    zoomImg.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+  if(cardImg) cardImg.addEventListener("click", openZoom);
+  zoom.addEventListener("click", closeZoom);
+  document.getElementById("cardZoomClose").addEventListener("click", function(e){ e.stopPropagation(); closeZoom(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !zoom.hidden) closeZoom(); });
+})();
 </script>
 <script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="card-zoom" id="cardZoom" role="dialog" aria-modal="true" aria-label="カードを大きく表示" hidden>
+<img id="cardZoomImg" alt="大きく表示した結果カード" />
+<p class="card-zoom-note" data-ig-note hidden>Instagramでは画像のシェアや保存ができないことがあります。この画面をスクリーンショットするのがおすすめです。</p>
+<button class="card-zoom-close" id="cardZoomClose" type="button">閉じる</button>
+</div>
 </body>
 </html>
