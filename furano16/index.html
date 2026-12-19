@@ -1618,8 +1618,9 @@ card.innerHTML="<div class='badge-medal'>完</div><div><small>コンプリート
 }else{
 card.innerHTML="<div class='badge-medal'>"+nx.badge.mark+"</div><div><small>いちばん近い次のバッジ</small><b>"
 +nx.badge.name+"</b><span>"+nx.prog.remain+"</span></div>"
-+"<div class='next-badge-pct'>"+Math.round(nx.prog.ratio*100)+"%</div>";drawBadgeCard();
++"<div class='next-badge-pct'>"+Math.round(nx.prog.ratio*100)+"%</div>";
 }
+drawBadgeCard();
 renderGenreStatus();
 }
 function renderNextTarget(){
