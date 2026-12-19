@@ -1579,7 +1579,7 @@ return "16枚のヒントから、富良野を見つけ出せ！\n"
 +"FURANO 16【"+GENRES[currentGenre].label+"】"+total+" / 80点 "+$("rank").textContent+"\n"
 +lines.join("\n")+"\n"
 +challengeLine()+"\n"
-+GAME_URL+"\n#FURANO16 #富良野 #美瑛";
++GAME_URL+"\n富良野イベント情報局ホームページ\nhttps://furano-eventguide.github.io/\n#FURANO16 #富良野 #美瑛";
 }
 function drawShareCard(){
 var c=$("shareCard"); if(!c||!c.getContext) return;
@@ -1618,9 +1618,12 @@ x.beginPath(); x.roundRect(cx,cy,cell,cell,8); x.fill();
 x.fillStyle="#ffffff"; x.font="900 58px sans-serif";
 x.fillText(challengeLine(), W/2, 1172);
 x.font="800 36px sans-serif"; x.fillStyle="#e0e7ff";
-x.fillText("furano-eventguide.github.io/furano16", W/2, 1246);
+x.fillText("クイズ　furano-eventguide.github.io/furano16", W/2, 1238);
 x.font="900 40px sans-serif"; x.fillStyle="#fde68a";
-x.fillText("#FURANO16", W/2, 1310);
+x.font="800 32px sans-serif"; x.fillStyle="#e0e7ff";
+x.fillText("ホームページ　furano-eventguide.github.io", W/2, 1288);
+x.font="900 36px sans-serif"; x.fillStyle="#fde68a";
+x.fillText("#FURANO16", W/2, 1332);
 }
 
  function showResult(){
