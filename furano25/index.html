@@ -847,7 +847,7 @@ function flipsFor(idx, who){
   var r = Math.floor(idx/5), c = idx%5, out = [];
   DIRS.forEach(function(d){
     var line = [], rr = r+d[0], cc = c+d[1];
-    while(rr>=0 && rr<5 && cc>=0 && cc<5 && (board[rr*5+cc]===opp || board[rr*5+cc]==="x")){
+    while(rr>=0 && rr<5 && cc>=0 && cc<5 && board[rr*5+cc]===opp){
       line.push(rr*5+cc); rr+=d[0]; cc+=d[1];
     }
     if(line.length && rr>=0 && rr<5 && cc>=0 && cc<5 && board[rr*5+cc]===who){
