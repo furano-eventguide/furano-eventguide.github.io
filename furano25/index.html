@@ -323,7 +323,7 @@
         <li>あなた（青）とAI（赤）が、交互に4択クイズに答えます。</li>
         <li>最初に正解した人は、真ん中の13番を取ります。次からは、すでに取られているパネルの上下左右・斜めに隣り合った空きパネルしか取れません。</li>
         <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。裏返せるマスがあるときは、そのマスしか選べません。</li>
-        <li>パネルが残り5枚になったらアタックチャンス。早押し問題に正解した人は、パネルを1枚取ったあと相手のパネルを1枚消せます。消されたパネルは直接取ることはできませんが、挟むことができれば裏返して取り返せます。</li>
+        <li>パネルが残り5枚になったらアタックチャンス。早押し問題に正解した人は、パネルを1枚取ったあと相手のパネルを1枚消せます。消されたパネルは、置くことで相手を挟んで裏返せる場合だけ選べます。消せるのは指定した1枚だけです。</li>
         <li>25枚すべて埋まった時点で、枚数の多い方の勝ちです。</li>
       </ol>
       <p class="tip">金の点が付いた四隅は、裏返されにくい有利なパネル。取る場所を選ぶとき、裏返せる枚数が「+2」のように表示されます。</p>
@@ -410,7 +410,7 @@
   <div class="attack-overlay" id="attackOverlay" role="dialog" aria-label="アタックチャンス">
     <div class="attack-box">
       <h2>アタックチャンス</h2>
-      <p>パネルは残り5枚。ここからは早押し問題です。<br>AIが答える前に四択を押してください。<br>正解した人は、パネルを1枚取ったあと、相手のパネルを1枚消せます。消されたパネルは直接取ることはできませんが、挟むことができれば裏返して取り返せます。</p>
+      <p>パネルは残り5枚。ここからは早押し問題です。<br>AIが答える前に四択を押してください。<br>正解した人は、パネルを1枚取ったあと、相手のパネルを1枚消せます。消されたパネルは、置くことで相手を挟んで裏返せる場合だけ選べます。消せるのは指定した1枚だけです。</p>
       <p id="attackDelayText"></p>
       <button id="attackStartBtn" type="button">早押しスタート</button>
     </div>
@@ -800,8 +800,13 @@ function legalMoves(who){
     return out;
   }
   if(who){
+    /* 消されたパネル（×）は、置くことで相手を挟んで裏返せる場合だけ選べる */
+    for(var n=0;n<25;n++){
+      if(board[n]==="x" && flipsFor(n, who).length > 0) out.push(n);
+    }
     var flipping = out.filter(function(idx){ return flipsFor(idx, who).length > 0; });
     if(flipping.length) return flipping;
+    return out.filter(function(idx){ return !board[idx]; });
   }
   return out;
 }
@@ -812,7 +817,7 @@ function renderBoard(selectable){
     el.classList.toggle("a", v==="a");
     el.classList.toggle("erased", v==="x");
     el.classList.toggle("last", i===lastMove);
-    var can = !!selectable && (phase==="erase" ? v==="a" : (!v && legalMoves("p").indexOf(i)>=0));
+    var can = !!selectable && (phase==="erase" ? v==="a" : ((!v || v==="x") && legalMoves("p").indexOf(i)>=0));
     el.classList.toggle("selectable", can);
     el.disabled = !can;
     if(el.childNodes[0]) el.childNodes[0].nodeValue = v==="x" ? "×" : String(i+1);
@@ -837,7 +842,7 @@ function setStatus(html){ $("status").innerHTML = html; }
 
 var DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
 function flipsFor(idx, who){
-  if(board[idx]) return [];
+  if(board[idx] && board[idx]!=="x") return [];
   var opp = who==="p" ? "a" : "p";
   var r = Math.floor(idx/5), c = idx%5, out = [];
   DIRS.forEach(function(d){
@@ -1084,7 +1089,7 @@ function onCellClick(e){
     return;
   }
   if(phase!=="select" || turn!=="p") return;
-  if(board[idx] || legalMoves("p").indexOf(idx)<0) return;
+  if((board[idx] && board[idx]!=="x") || legalMoves("p").indexOf(idx)<0) return;
   phase = "placed";
   var flips = place(idx, "p");
   var msg = '<span class="blue-t">' + (idx+1) + '番</span>を取りました。';
