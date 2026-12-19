@@ -871,6 +871,8 @@ function place(idx, who){
 function startGame(){
   ensureAudio();
   clearTimers();
+  clearAttackTimers();
+  $("attackOverlay").classList.remove("show");
   board = new Array(25).fill(null);
   currentGameQuestions = [];
   pool = buildPool();
@@ -935,21 +937,21 @@ function nextQuestion(){
     later(aiAnswer, 1300);
   }
 }
-function reveal(picked){
+function reveal(picked, hideAnswer){
   var btns = $("choices").children;
   for(var i=0;i<4;i++){
     btns[i].disabled = true;
-    if(i===current.answer) btns[i].classList.add("correct");
+    if(i===current.answer && !hideAnswer) btns[i].classList.add("correct");
     else if(i===picked) btns[i].classList.add("wrong");
     else btns[i].classList.add("faded");
   }
 }
-function showFeedback(ok, head){
+function showFeedback(ok, head, hideNote){
   var fb = $("feedback");
   fb.className = "feedback show " + (ok ? "ok" : "ng");
   fb.innerHTML = "";
   fb.appendChild(document.createTextNode(head));
-  if(current.note){
+  if(current.note && !hideNote){
     var n = document.createElement("span");
     n.className = "note"; n.textContent = current.note;
     fb.appendChild(n);
@@ -982,7 +984,7 @@ function aiAttackAnswer(){
   var correct = Math.random() < LEVELS[gameLevel].accuracy;
   var picked = correct ? current.answer :
     [0,1,2,3].filter(function(i){ return i!==current.answer; })[Math.floor(Math.random()*3)];
-  reveal(picked);
+  reveal(picked, !correct);
   if(correct){
     attackWinner = "a";
     showFeedback(true, "AIが先に正解。パネルを取って、あなたのパネルを1枚消します。");
@@ -990,7 +992,7 @@ function aiAttackAnswer(){
     later(aiPlace, 1100);
   }else{
     sfxWrong();
-    showFeedback(false, "AIは不正解。あなたが答えられます。");
+    showFeedback(false, "AIは不正解。あなたが答えられます。", true);
     phase = "attackRetry";
     var btns = $("choices").children;
     for(var i=0;i<4;i++){ btns[i].disabled = false; btns[i].classList.remove("correct","wrong","faded"); }
@@ -1030,7 +1032,7 @@ function playerAnswer(i){
   if(phase==="attack" || phase==="attackRetry"){
     clearAttackTimers();
     $("attackTimer").textContent = "";
-    reveal(i);
+    reveal(i, i!==current.answer && phase==="attack");
     if(i===current.answer){
       sfxCorrect(); attackWinner = "p"; phase = "select";
       showFeedback(true, "早押し正解！ 取るパネルを選んでください。");
@@ -1044,7 +1046,7 @@ function playerAnswer(i){
         setStatus("アタックチャンス終了。次の問題へ進みます。");
         later(function(){ turn = "p"; nextQuestion(); }, 2000);
       }else{
-        showFeedback(false, "残念。AIが答えます。");
+        showFeedback(false, "残念。AIが答えます。", true);
         phase = "attackAi";
         later(aiAttackAnswer, 1000);
       }
@@ -1460,7 +1462,8 @@ $("backBtn").addEventListener("click", function(){
 });
 $("startBtn").addEventListener("click", startGame);
 $("quitBtn").addEventListener("click", function(){
-  clearTimers(); finished = true;
+  clearTimers(); clearAttackTimers(); finished = true;
+  $("attackOverlay").classList.remove("show");
   $("gameScreen").classList.add("hidden");
   $("startScreen").classList.remove("hidden");
   $("recordLine").textContent = recordText();
