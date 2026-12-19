@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>富良野検定【BETA版】｜圏域6市町村</title>
-    <link rel="canonical" href="https://furano-eventguide.github.io/kentei/">
+<link rel="canonical" href="https://furano-eventguide.github.io/kentei/">
 <meta name="description" content="富良野圏域6市町村×4級・全200問のご当地検定。合格すると認定証が発行されます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="富良野検定 BETA版｜富良野イベント情報局">
@@ -343,6 +343,15 @@
       .master-zone .mz-head { font-size: 16px; font-weight: 900; color: var(--gold); margin-bottom: 6px; }
       .master-zone p { font-size: 13px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 12px; }
       .master-zone .mz-share { margin-top: 9px; }
+      .ig-card-note { display: none; margin: 10px 2px 0; font-size: 12.5px; font-weight: 700; line-height: 1.65; color: #8a6d1f; }
+      .ig-card-note.show { display: block; }
+      .cert-zoom-btn { margin-top: 9px; }
+      .card-zoom { position: fixed; inset: 0; z-index: 1000; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgba(20,24,48,.97); padding: 18px 12px calc(18px + env(safe-area-inset-bottom)); }
+      .card-zoom.show { display: flex; }
+      .card-zoom img { max-width: 100%; max-height: calc(100dvh - 170px); width: auto; height: auto; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+      .card-zoom-note { display: none; margin: 0; max-width: 560px; color: #fde68a; font-size: 13.5px; font-weight: 800; line-height: 1.6; text-align: center; }
+      .card-zoom-note.show { display: block; }
+      .card-zoom-close { border: none; background: var(--lav); color: #fff; border-radius: 999px; font-weight: 900; padding: 13px 42px; min-height: 52px; font-size: 16px; cursor: pointer; }
       .reset-zone { text-align: center; padding: 2px 18px 10px; }
       /* ===== 振り返り ===== */
       .rev-head { padding: 16px 18px 4px; display: flex; align-items: center; gap: 10px; }
@@ -405,7 +414,7 @@
   </head>
   <body>
     <div id="ig-browser-banner" style="display:none;background:#fff3cd;border-bottom:2px solid #c9a227;color:#4a3b00;padding:12px 16px;font-size:13.5px;line-height:1.6;text-align:center;">
-      Instagramのアプリ内ブラウザで開いています。認定証の保存・シェアがうまく使えないことがあるので、リンクをコピーして、ブラウザ（ChromeやSafari）で開いてください。
+      Instagramのアプリ内ブラウザで開いています。認定証の保存・シェアがうまく使えないことがあります。その場合は、認定証を大きく表示してスクリーンショットするか、リンクをコピーしてブラウザ（ChromeやSafari）で開いてください。
       <button id="ig-copy-link" style="display:block;margin:8px auto 0;background:#1e3a5f;color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:14px;font-weight:700;cursor:pointer;">リンクをコピー</button>
       <span id="ig-copy-done" style="display:none;color:#1e3a5f;font-weight:700;">コピーしました</span>
     </div>
@@ -554,6 +563,8 @@
                 <button class="btn-sub" id="cert-dl-btn" type="button">認定証を画像で保存</button>
                 <button class="btn-sub" id="cert-share-btn" type="button">認定証をシェア</button>
               </div>
+              <button class="btn-sub cert-zoom-btn" id="cert-zoom-btn" type="button">認定証を大きく表示</button>
+              <p class="ig-card-note" data-ig-note>Instagramで開いている場合、画像のシェアや保存ができないことがあります。その場合は、認定証を大きく表示してスクリーンショットするのがおすすめです。</p>
             </div>
             <div class="master-zone" id="master-zone">
               <div class="mz-head">👑 全市町村・全級 制覇！</div>
@@ -564,6 +575,8 @@
                 <button id="master-dl-btn" type="button">画像で保存</button>
               </div>
               <button class="btn-sub mz-share" id="master-share-btn" type="button">制覇証書をシェア</button>
+              <button class="btn-sub cert-zoom-btn" id="master-zoom-btn" type="button">制覇証書を大きく表示</button>
+              <p class="ig-card-note" data-ig-note>Instagramで開いている場合、画像のシェアや保存ができないことがあります。その場合は、制覇証書を大きく表示してスクリーンショットするのがおすすめです。</p>
             </div>
           </div>
           <div class="r-actions">
@@ -2200,6 +2213,37 @@
       $("master-share-btn").addEventListener("click", function () {
         shareCanvas(buildMasterCanvas(), "furano-kentei-master-cert.png", "富良野圏域検定 制覇証書");
       });
+      /* 認定証の拡大表示（Instagram内ではシェア・保存ができない場合があるため、大きく表示してスクショしやすくする） */
+      /* 拡大表示の要素はこのスクリプトより後ろにあるため、読み込み完了後に設定する */
+      document.addEventListener("DOMContentLoaded", function () {
+      if (/Instagram/i.test(navigator.userAgent)) {
+        document.querySelectorAll("[data-ig-note]").forEach(function (el) { el.classList.add("show"); });
+      }
+      function openCardZoom(cv, label) {
+        var zoom = $("card-zoom");
+        $("card-zoom-img").src = cv.toDataURL("image/png");
+        $("card-zoom-img").alt = label;
+        zoom.hidden = false;
+        zoom.classList.add("show");
+      }
+      function closeCardZoom() {
+        var zoom = $("card-zoom");
+        zoom.classList.remove("show");
+        zoom.hidden = true;
+        $("card-zoom-img").removeAttribute("src");
+      }
+      $("cert-zoom-btn").addEventListener("click", function () {
+        openCardZoom(buildCertCanvas(), "大きく表示した認定証");
+      });
+      $("master-zoom-btn").addEventListener("click", function () {
+        openCardZoom(buildMasterCanvas(), "大きく表示した制覇証書");
+      });
+      $("card-zoom").addEventListener("click", closeCardZoom);
+      $("card-zoom-close").addEventListener("click", function (e) { e.stopPropagation(); closeCardZoom(); });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !$("card-zoom").hidden) closeCardZoom();
+      });
+      });
       $("reset-btn").addEventListener("click", function () {
         if (!window.confirm("保存した受験記録（ベストスコア・合否・受験回数・進行中の受験）をすべて消します。よろしいですか？")) return;
         try { window.localStorage.removeItem(SAVE_KEY); } catch (e) {}
@@ -2229,6 +2273,11 @@
       renderMunis();
     </script>
   <script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="card-zoom" id="card-zoom" role="dialog" aria-modal="true" aria-label="認定証を大きく表示" hidden>
+  <img id="card-zoom-img" alt="大きく表示した認定証" />
+  <p class="card-zoom-note" data-ig-note>Instagramでは画像のシェアや保存ができないことがあります。この画面をスクリーンショットするのがおすすめです。</p>
+  <button class="card-zoom-close" id="card-zoom-close" type="button">閉じる</button>
+</div>
 <a href="https://furano-eventguide.github.io/" style="position:fixed;left:14px;bottom:14px;z-index:999;background:#1e3a5f;color:#e8c766;border:1px solid #c9a227;border-radius:999px;padding:10px 16px;font-size:14px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">← トップへ戻る</a>
 </body>
 </html>
