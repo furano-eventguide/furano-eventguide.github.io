@@ -314,7 +314,7 @@
       <ol>
         <li>あなた（青）とAI（赤）が、交互に4択クイズに答えます。</li>
         <li>最初に正解した人は、真ん中の13番を取ります。次からは、すでに取られているパネルの上下左右・斜めに隣り合った空きパネルしか取れません。</li>
-        <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。</li>
+        <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。裏返せるマスがあるときは、そのマスしか選べません。</li>
         <li>25枚すべて埋まった時点で、枚数の多い方の勝ちです。</li>
       </ol>
       <p class="tip">金の点が付いた四隅は、裏返されにくい有利なパネル。取る場所を選ぶとき、裏返せる枚数が「+2」のように表示されます。</p>
@@ -632,7 +632,7 @@ function counts(){
   board.forEach(function(v){ if(v==="p")p++; else if(v==="a")a++; });
   return {p:p,a:a,empty:25-p-a};
 }
-function legalMoves(){
+function legalMoves(who){
   var occupied = [];
   for(var i=0;i<25;i++) if(board[i]) occupied.push(i);
   if(!occupied.length) return [12]; /* 最初は真ん中の13番 */
@@ -646,6 +646,10 @@ function legalMoves(){
     }
     if(ok) out.push(j);
   }
+  if(who){
+    var flipping = out.filter(function(idx){ return flipsFor(idx, who).length > 0; });
+    if(flipping.length) return flipping;
+  }
   return out;
 }
 function renderBoard(selectable){
@@ -654,7 +658,7 @@ function renderBoard(selectable){
     el.classList.toggle("p", v==="p");
     el.classList.toggle("a", v==="a");
     el.classList.toggle("last", i===lastMove);
-    var can = !!selectable && !v && legalMoves().indexOf(i)>=0;
+    var can = !!selectable && !v && legalMoves("p").indexOf(i)>=0;
     el.classList.toggle("selectable", can);
     el.disabled = !can;
     var badge = el.querySelector(".flip-badge");
@@ -808,7 +812,7 @@ function playerAnswer(i){
 function onCellClick(e){
   if(phase!=="select" || turn!=="p") return;
   var idx = Number(e.currentTarget.dataset.i);
-  if(board[idx] || legalMoves().indexOf(idx)<0) return;
+  if(board[idx] || legalMoves("p").indexOf(idx)<0) return;
   phase = "placed";
   var flips = place(idx, "p");
   var msg = '<span class="blue-t">' + (idx+1) + '番</span>を取りました。';
@@ -847,7 +851,7 @@ function aiAnswer(){
   }
 }
 function aiChooseCell(){
-  var empties = legalMoves();
+  var empties = legalMoves("a");
 
   if(gameLevel === "weak"){
     /* ほとんど気まぐれ。たまに裏返せる場所に気づく程度。 */
@@ -881,7 +885,7 @@ function aiChooseCell(){
       board[idx] = "a";
       flips.forEach(function(f){ board[f] = "a"; });
       var oppBest = 0;
-      var oppMoves = legalMoves();
+      var oppMoves = legalMoves("p");
       for(var jj=0;jj<oppMoves.length;jj++){
         var j = oppMoves[jj];
         var os = flipsFor(j,"p").length*10 + (CORNERS.indexOf(j)>=0 ? 60 : 0);
