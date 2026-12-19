@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>FURANO 16 ～16分割クイズ～</title>
-  <link rel="canonical" href="https://furano-eventguide.github.io/furano16/">
+<link rel="canonical" href="https://furano-eventguide.github.io/furano16/">
 <meta name="description" content="16枚のヒントから、富良野を見つけ出せ！富良野圏域の風景・グルメ・生き物・難読地名を16分割パネルで当てるクイズ。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FURANO 16 ～16分割クイズ～">
@@ -368,6 +368,17 @@
   .badge-card-wrap{margin:18px auto 0;max-width:320px;text-align:center}
   #badgeCard{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 14px 32px rgba(49,46,129,.28)}
   .badge-share-btn{margin-top:12px;border:none;background:var(--grad);color:#fff;border-radius:999px;font-weight:900;padding:13px 30px;min-height:52px;font-size:.98rem;cursor:pointer;box-shadow:0 10px 24px rgba(79,70,229,.35)}
+
+  .card-tap-hint{margin:10px 0 0;font-size:.78rem;font-weight:700;color:var(--sub)}
+  .share-card-wrap .card-tap-hint{color:#e0e7ff}
+  .ig-card-note{margin:10px auto 0;max-width:360px;background:rgba(245,158,11,.16);border:1.5px solid rgba(245,158,11,.65);color:#fde68a;border-radius:16px;padding:11px 14px;font-size:.82rem;font-weight:700;line-height:1.65;text-align:left}
+  .badge-card-wrap .ig-card-note{color:#92400e;background:#fef3c7;border-color:#f59e0b}
+  #shareCard,#badgeCard{cursor:zoom-in}
+  .card-zoom{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,12,45,.96);padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+  .card-zoom.show{display:flex}
+  .card-zoom img{max-width:100%;max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .card-zoom-note{margin:0;max-width:560px;color:#fde68a;font-size:.86rem;font-weight:800;line-height:1.6;text-align:center}
+  .card-zoom-close{border:none;background:var(--grad);color:#fff;border-radius:999px;font-weight:900;padding:13px 42px;min-height:52px;font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(79,70,229,.45)}
   .copied{position:relative;z-index:1;color:#fde68a;font-weight:700;font-size:.85rem;min-height:1.4em;margin:12px 0 0}
   footer{margin-top:24px;text-align:center;font-size:.75rem;color:var(--sub);line-height:1.7}
   .credits{max-width:760px;margin:14px auto 0;text-align:left}
@@ -564,7 +575,9 @@
 <div class="next-badge-card" id="nextBadgeCard"></div>
 <div class="badge-grid" id="badgeGrid"></div>
 <div class="badge-card-wrap">
-<canvas id="badgeCard" width="1080" height="1350" aria-label="バッジコレクションカード"></canvas>
+<canvas id="badgeCard" width="1080" height="1350" aria-label="バッジコレクションカード（タップで大きく表示）"></canvas>
+<p class="card-tap-hint">カードをタップすると大きく表示されます</p>
+<p class="ig-card-note" data-ig-note hidden>Instagramで開いている場合、画像のシェアや保存ができないことがあります。その場合は、このカードを大きく表示してスクリーンショットするのがおすすめです。</p>
 <button class="badge-share-btn" id="badgeShareBtn" type="button">バッジカードをシェア</button>
 <p class="copied" id="badgeShareMsg" role="status" style="color:var(--violet)"></p>
 </div>
@@ -635,7 +648,9 @@
 </div>
 <div class="share-card-wrap">
 <p>この結果カードで挑戦状を送ろう</p>
-<canvas id="shareCard" width="1080" height="1350" aria-label="結果シェアカード"></canvas>
+<canvas id="shareCard" width="1080" height="1350" aria-label="結果シェアカード（タップで大きく表示）"></canvas>
+<p class="card-tap-hint">カードをタップすると大きく表示されます</p>
+<p class="ig-card-note" data-ig-note hidden>Instagramで開いている場合、画像のシェアや保存ができないことがあります。その場合は、このカードを大きく表示してスクリーンショットするのがおすすめです。</p>
 </div>
 <div class="share-row">
 <button class="share-btn primary" id="shareBtn" type="button">画像でシェア</button>
@@ -1905,7 +1920,46 @@ navigator.share({title:"FURANO 16 バッジカード", text:text, files:[file]})
 });
  renderBadges();
 })();
+
+/* カード拡大表示（Instagram内ではシェア・保存ができない場合があるため、大きく表示してスクショしやすくする） */
+(function(){
+  var isInstagram = /Instagram/i.test(navigator.userAgent || "");
+  if(isInstagram){
+    document.querySelectorAll("[data-ig-note]").forEach(function(el){ el.hidden = false; });
+  }
+  var zoom = document.getElementById("cardZoom");
+  var zoomImg = document.getElementById("cardZoomImg");
+  function openZoom(src){
+    if(!src) return;
+    zoomImg.src = src;
+    zoom.hidden = false;
+    zoom.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+  function closeZoom(){
+    zoom.classList.remove("show");
+    zoom.hidden = true;
+    zoomImg.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+  ["shareCard","badgeCard"].forEach(function(id){
+    var c = document.getElementById(id);
+    if(!c) return;
+    c.addEventListener("click", function(){
+      try{ openZoom(c.toDataURL("image/png")); }catch(e){}
+    });
+  });
+  zoom.addEventListener("click", closeZoom);
+  document.getElementById("cardZoomClose").addEventListener("click", function(e){ e.stopPropagation(); closeZoom(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !zoom.hidden) closeZoom(); });
+})();
 </script>
 <script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<div class="card-zoom" id="cardZoom" role="dialog" aria-modal="true" aria-label="カードを大きく表示" hidden>
+<img id="cardZoomImg" alt="大きく表示したカード" />
+<p class="card-zoom-note" data-ig-note hidden>Instagramでは画像のシェアや保存ができないことがあります。この画面をスクリーンショットするのがおすすめです。</p>
+<button class="card-zoom-close" id="cardZoomClose" type="button">閉じる</button>
+</div>
 </body>
 </html>
