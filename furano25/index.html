@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>FURANO 25 ～パネルクイズ～</title>
-  <link rel="canonical" href="https://furano-eventguide.github.io/furano25/">
+<link rel="canonical" href="https://furano-eventguide.github.io/furano25/">
 <meta name="description" content="富良野・美瑛エリアのクイズに答えて25枚のパネルを取り合う、昔のクイズ番組風パネルクイズ。相手はAI、挟んだパネルは裏返ります。" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -313,7 +313,7 @@
       <h2>あそびかた</h2>
       <ol>
         <li>あなた（青）とAI（赤）が、交互に4択クイズに答えます。</li>
-        <li>正解したら、空いているパネルを1枚選んで自分の色にできます。</li>
+        <li>最初に正解した人は、真ん中の13番を取ります。次からは、すでに取られているパネルの上下左右・斜めに隣り合った空きパネルしか取れません。</li>
         <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。</li>
         <li>25枚すべて埋まった時点で、枚数の多い方の勝ちです。</li>
       </ol>
@@ -632,13 +632,29 @@ function counts(){
   board.forEach(function(v){ if(v==="p")p++; else if(v==="a")a++; });
   return {p:p,a:a,empty:25-p-a};
 }
+function legalMoves(){
+  var occupied = [];
+  for(var i=0;i<25;i++) if(board[i]) occupied.push(i);
+  if(!occupied.length) return [12]; /* 最初は真ん中の13番 */
+  var out = [];
+  for(var j=0;j<25;j++){
+    if(board[j]) continue;
+    var r = Math.floor(j/5), c = j%5, ok = false;
+    for(var k=0;k<occupied.length && !ok;k++){
+      var orr = Math.floor(occupied[k]/5), oc = occupied[k]%5;
+      if(Math.abs(r-orr)<=1 && Math.abs(c-oc)<=1) ok = true;
+    }
+    if(ok) out.push(j);
+  }
+  return out;
+}
 function renderBoard(selectable){
   for(var i=0;i<25;i++){
     var el = cellEl(i), v = board[i];
     el.classList.toggle("p", v==="p");
     el.classList.toggle("a", v==="a");
     el.classList.toggle("last", i===lastMove);
-    var can = !!selectable && !v;
+    var can = !!selectable && !v && legalMoves().indexOf(i)>=0;
     el.classList.toggle("selectable", can);
     el.disabled = !can;
     var badge = el.querySelector(".flip-badge");
@@ -778,7 +794,7 @@ function playerAnswer(i){
     sfxCorrect();
     showFeedback(true, "正解！ 取るパネルを選んでください。");
     phase = "select";
-    setStatus('<span class="blue-t">正解！</span> 空いているパネルを1枚選んでください。');
+    setStatus('<span class="blue-t">正解！</span> 光っているパネルから1枚選んでください。');
     renderBoard(true);
     $("boardFrame").scrollIntoView({behavior:"smooth", block:"center"});
   }else{
@@ -792,7 +808,7 @@ function playerAnswer(i){
 function onCellClick(e){
   if(phase!=="select" || turn!=="p") return;
   var idx = Number(e.currentTarget.dataset.i);
-  if(board[idx]) return;
+  if(board[idx] || legalMoves().indexOf(idx)<0) return;
   phase = "placed";
   var flips = place(idx, "p");
   var msg = '<span class="blue-t">' + (idx+1) + '番</span>を取りました。';
@@ -831,8 +847,7 @@ function aiAnswer(){
   }
 }
 function aiChooseCell(){
-  var empties = [];
-  for(var i=0;i<25;i++) if(!board[i]) empties.push(i);
+  var empties = legalMoves();
 
   if(gameLevel === "weak"){
     /* ほとんど気まぐれ。たまに裏返せる場所に気づく程度。 */
@@ -866,8 +881,9 @@ function aiChooseCell(){
       board[idx] = "a";
       flips.forEach(function(f){ board[f] = "a"; });
       var oppBest = 0;
-      for(var j=0;j<25;j++){
-        if(board[j]) continue;
+      var oppMoves = legalMoves();
+      for(var jj=0;jj<oppMoves.length;jj++){
+        var j = oppMoves[jj];
         var os = flipsFor(j,"p").length*10 + (CORNERS.indexOf(j)>=0 ? 60 : 0);
         if(os > oppBest) oppBest = os;
       }
