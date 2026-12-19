@@ -423,7 +423,7 @@
   <!-- スタート -->
 <section class="screen on" id="startScreen">
 <div class="stage">
-<span class="badge">全109問 ・ 4ジャンル</span>
+<span class="badge">4ジャンル ・ バッジを集めよう</span>
 <div class="logo-lockup">
 <h1 class="logo-h1" aria-label="FURANO 16 ～16分割クイズ～">
 <svg class="logo-svg" viewBox="0 0 720 348" aria-hidden="true" focusable="false">
@@ -522,25 +522,25 @@
 <p class="genre-head">ジャンルを選んでスタート</p>
 <div class="genre-grid">
 <button class="genre-card" type="button" data-genre="landscape" style="--gc:#16a34a">
-<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">① 風景</span><span class="genre-count">全50問</span></span>
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">① 風景</span></span>
 <span class="genre-name">富良野圏域の風景クイズ</span>
 <span class="genre-desc">富良野、美瑛、上富良野、中富良野、南富良野、占冠の風景や観光地を当てる。</span>
 <span class="genre-status" data-status="landscape">まだ未プレイ</span>
 </button>
 <button class="genre-card" type="button" data-genre="gourmet" style="--gc:#d97706">
-<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">② グルメ</span><span class="genre-count">全20問</span></span>
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">② グルメ</span></span>
 <span class="genre-name">富良野グルメクイズ</span>
 <span class="genre-desc">食べ物の一部分から、料理・特産品・お店を当てる。</span>
 <span class="genre-status" data-status="gourmet">まだ未プレイ</span>
 </button>
 <button class="genre-card" type="button" data-genre="wildlife" style="--gc:#0284c7">
-<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">③ 生き物</span><span class="genre-count">全19問</span></span>
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">③ 生き物</span></span>
 <span class="genre-name">北海道の生き物クイズ</span>
 <span class="genre-desc">動物の写真を16分割。野生動物や鳥などを当てる。</span>
 <span class="genre-status" data-status="wildlife">まだ未プレイ</span>
 </button>
 <button class="genre-card" type="button" data-genre="placename" style="--gc:#db2777">
-<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">④ 難読地名</span><span class="genre-count">全20問</span></span>
+<span class="genre-top"><span class="genre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="genre-num">④ 難読地名</span></span>
 <span class="genre-name">富良野圏域の難読地名クイズ</span>
 <span class="genre-desc">地名や看板などのヒントから、場所や読み方を当てる。</span>
 <span class="genre-status" data-status="placename">まだ未プレイ</span>
@@ -1161,6 +1161,8 @@ var BADGES = [
 {id:"genremaster", mark:"極", name:"ジャンルマスター", cond:"どれか1ジャンルで60点以上を取る"},
 {id:"play3", mark:"3", name:"3回プレイ", cond:"通算3回プレイする"},
 {id:"play5", mark:"5", name:"5回プレイ", cond:"通算5回プレイする"},
+{id:"play10", mark:"10", name:"10回プレイ", cond:"通算10回プレイする"},
+{id:"play15", mark:"15", name:"15回プレイ", cond:"通算15回プレイする"},
 {id:"total200", mark:"200", name:"合計200点", cond:"累計得点が200点に届く"}
 ];
 var stats = {plays:0, totalScore:0, genres:{}, badges:{}, bestScore:0, bestCorrect:0, bestClean:0, minOpened:null, genreBest:{}, genrePlays:{}};
@@ -1460,6 +1462,8 @@ case "genremaster": return {ratio:Math.min(best/60,1), remain:best>0
 ? "あと"+(60-best)+"点（ベスト"+best+"点）" : "どれか1ジャンルで60点以上"};
 case "play3": return {ratio:Math.min(stats.plays/3,1), remain:"あと"+(3-stats.plays)+"回プレイ（"+stats.plays+"/3回）"};
 case "play5": return {ratio:Math.min(stats.plays/5,1), remain:"あと"+(5-stats.plays)+"回プレイ（"+stats.plays+"/5回）"};
+case "play10": return {ratio:Math.min(stats.plays/10,1), remain:"あと"+(10-stats.plays)+"回プレイ（"+stats.plays+"/10回）"};
+case "play15": return {ratio:Math.min(stats.plays/15,1), remain:"あと"+(15-stats.plays)+"回プレイ（"+stats.plays+"/15回）"};
 case "total200": return {ratio:Math.min(stats.totalScore/200,1), remain:
 "あと"+(200-stats.totalScore)+"点（累計"+stats.totalScore+"点）"};
 }
@@ -1546,7 +1550,7 @@ vsuccess:results.some(function(r){ return r.got && r.v;}),
 score55:total>=55, score70:total>=70,
 genreall:Object.keys(stats.genres).length>=4,
 genremaster:total>=60,
-play3:stats.plays>=3, play5:stats.plays>=5,
+play3:stats.plays>=3, play5:stats.plays>=5, play10:stats.plays>=10, play15:stats.plays>=15,
 total200:stats.totalScore>=200
 };
 var fresh=[];
