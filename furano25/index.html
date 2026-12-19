@@ -323,7 +323,7 @@
         <li>あなた（青）とAI（赤）が、交互に4択クイズに答えます。</li>
         <li>最初に正解した人は、真ん中の13番を取ります。次からは、すでに取られているパネルの上下左右・斜めに隣り合った空きパネルしか取れません。</li>
         <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。裏返せるマスがあるときは、そのマスしか選べません。</li>
-        <li>パネルが残り5枚になったらアタックチャンス。早押し問題に正解した人は、パネルを1枚取ったあと相手のパネルを1枚消せます。</li>
+        <li>パネルが残り5枚になったらアタックチャンス。早押し問題に正解した人は、パネルを1枚取ったあと相手のパネルを1枚消せます。消されたパネルは、その後取ることができません。</li>
         <li>25枚すべて埋まった時点で、枚数の多い方の勝ちです。</li>
       </ol>
       <p class="tip">金の点が付いた四隅は、裏返されにくい有利なパネル。取る場所を選ぶとき、裏返せる枚数が「+2」のように表示されます。</p>
@@ -410,7 +410,7 @@
   <div class="attack-overlay" id="attackOverlay" role="dialog" aria-label="アタックチャンス">
     <div class="attack-box">
       <h2>アタックチャンス</h2>
-      <p>パネルは残り5枚。ここからは早押し問題です。<br>AIが答える前に四択を押してください。<br>正解した人は、パネルを1枚取ったあと、相手のパネルを1枚消せます。</p>
+      <p>パネルは残り5枚。ここからは早押し問題です。<br>AIが答える前に四択を押してください。<br>正解した人は、パネルを1枚取ったあと、相手のパネルを1枚消せます。消されたパネルは、その後取ることができません。</p>
       <p id="attackDelayText"></p>
       <button id="attackStartBtn" type="button">早押しスタート</button>
     </div>
@@ -778,7 +778,7 @@ function cellEl(i){ return $("board").children[i]; }
 function counts(){
   var p=0,a=0;
   board.forEach(function(v){ if(v==="p")p++; else if(v==="a")a++; });
-  return {p:p,a:a,empty:25-p-a};
+  var x=0; for(var j=0;j<25;j++) if(board[j]==="x") x++; return {p:p,a:a,empty:25-p-a-x};
 }
 function legalMoves(who){
   var occupied = [];
@@ -810,10 +810,12 @@ function renderBoard(selectable){
     var el = cellEl(i), v = board[i];
     el.classList.toggle("p", v==="p");
     el.classList.toggle("a", v==="a");
+    el.classList.toggle("erased", v==="x");
     el.classList.toggle("last", i===lastMove);
     var can = !!selectable && (phase==="erase" ? v==="a" : (!v && legalMoves("p").indexOf(i)>=0));
     el.classList.toggle("selectable", can);
     el.disabled = !can;
+    if(el.childNodes[0]) el.childNodes[0].nodeValue = v==="x" ? "×" : String(i+1);
     var badge = el.querySelector(".flip-badge");
     if(badge) badge.remove();
     if(can){
@@ -1017,7 +1019,7 @@ function aiErase(){
   for(var i=0;i<25;i++) if(board[i]==="p") targets.push(i);
   var corner = targets.filter(function(i){ return CORNERS.indexOf(i)>=0; });
   var idx = corner.length ? corner[0] : targets[Math.floor(Math.random()*targets.length)];
-  board[idx] = null; lastMove = idx;
+  board[idx] = "x"; lastMove = idx;
   renderBoard(false);
   setStatus('AIはあなたの<span class="red-t">' + (idx+1) + '番</span>を消しました。');
   showFeedback(true, "AIが" + (idx+1) + "番のパネルを消しました。");
@@ -1071,7 +1073,7 @@ function onCellClick(e){
   var idx = Number(e.currentTarget.dataset.i);
   if(phase==="erase"){
     if(board[idx]!=="a") return;
-    board[idx] = null; lastMove = idx; phase = "placed";
+    board[idx] = "x"; lastMove = idx; phase = "placed";
     renderBoard(false);
     setStatus('AIの<span class="blue-t">' + (idx+1) + '番</span>を消しました！');
     showFeedback(true, (idx+1) + "番のパネルを消しました。");
