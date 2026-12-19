@@ -359,6 +359,10 @@
   }
   .share-btn.x{background:#000;border-color:#000}
   .share-btn.line{background:#06c755;border-color:#06c755}
+  .share-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#1e1b4b;box-shadow:0 10px 24px rgba(245,158,11,.45)}
+  .share-card-wrap{position:relative;z-index:1;margin:22px auto 0;max-width:360px}
+  .share-card-wrap p{margin:0 0 10px;color:#fde68a;font-weight:900;font-size:.85rem;letter-spacing:.08em}
+  #shareCard{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
   .copied{position:relative;z-index:1;color:#fde68a;font-weight:700;font-size:.85rem;min-height:1.4em;margin:12px 0 0}
   footer{margin-top:24px;text-align:center;font-size:.75rem;color:var(--sub);line-height:1.7}
   .credits{max-width:760px;margin:14px auto 0;text-align:left}
@@ -619,10 +623,14 @@
 <button class="big-btn" id="againBtn" type="button">もう一度遊ぶ</button>
 <button class="ghost-btn" id="genreBtn" type="button">ジャンル選択へ</button>
 </div>
+<div class="share-card-wrap">
+<p>この結果カードで挑戦状を送ろう</p>
+<canvas id="shareCard" width="1080" height="1350" aria-label="結果シェアカード"></canvas>
+</div>
 <div class="share-row">
+<button class="share-btn primary" id="shareBtn" type="button">画像でシェア</button>
 <a class="share-btn x" id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
 <a class="share-btn line" id="shareLine" href="#" target="_blank" rel="noopener">LINEでシェア</a>
-<button class="share-btn" id="shareBtn" type="button">共有</button>
 <button class="share-btn" id="copyBtn" type="button">結果をコピー</button>
 </div>
       <p class="copied" id="copiedMsg" role="status"></p>
@@ -1554,13 +1562,65 @@ box.hidden = fresh.length===0;
 renderBadges();
 renderNextTarget();
 }
+var GAME_URL="https://furano-eventguide.github.io/furano16/";
+function challengeLine(){
+if(total>=70) return "この点数、超えられる？";
+if(total>=55) return "達人ライン55点、超えてみて。";
+if(total>=40) return "あなたは私より少ないパネルで当てられる？";
+return "まずは私の点数を超えてみて。";
+}
 function shareText(){
 var lines = results.map(function(r,i){
 var grid="";
 for(var p=0;p<16;p++) grid += (p<r.opened? "🟨": "⬜");
-return "第"+(i+1)+"問 "+grid+" "+r.pts+"点";
+return "Q"+(i+1)+" "+grid+" "+r.pts+"点"+(r.v?" ✌":"");
 });
-return "FURANO 16 ～16分割クイズ～\n【"+GENRES[currentGenre].label+"】"+total+" / 80点（"+$("rank").textContent+"）\n"+lines.join("\n")+"\n#FURANO16 #富良野";
+return "16枚のヒントから、富良野を見つけ出せ！\n"
++"FURANO 16【"+GENRES[currentGenre].label+"】"+total+" / 80点 "+$("rank").textContent+"\n"
++lines.join("\n")+"\n"
++challengeLine()+"\n"
++GAME_URL+"\n#FURANO16 #富良野 #美瑛";
+}
+function drawShareCard(){
+var c=$("shareCard"); if(!c||!c.getContext) return;
+var x=c.getContext("2d"), W=1080, H=1350;
+var g=x.createLinearGradient(0,0,W,H);
+g.addColorStop(0,"#7c3aed"); g.addColorStop(.55,"#4f46e5"); g.addColorStop(1,"#0ea5e9");
+x.fillStyle=g; x.fillRect(0,0,W,H);
+x.fillStyle="rgba(255,255,255,.10)";
+for(var i=0;i<12;i++){ x.beginPath(); x.arc(90+i*92, 70+(i%3)*36, 7, 0, 7); x.fill(); }
+x.textAlign="center"; x.fillStyle="#fde68a";
+x.font="900 44px sans-serif"; x.fillText("16枚のヒントから、富良野を見つけ出せ！", W/2, 118);
+x.fillStyle="#ffffff"; x.font="900 118px sans-serif";
+x.fillText("FURANO 16", W/2, 248);
+x.font="800 40px sans-serif"; x.fillStyle="#e0e7ff";
+x.fillText("～16分割クイズ～　"+GENRES[currentGenre].label, W/2, 318);
+// white card
+x.fillStyle="#ffffff";
+x.beginPath(); x.roundRect(90,372,W-180,690,44); x.fill();
+x.fillStyle="#312e81"; x.font="900 190px sans-serif";
+x.fillText(String(total), W/2-70, 610);
+x.font="900 64px sans-serif"; x.fillStyle="#64748b";
+x.fillText("/ 80点", W/2+190, 610);
+x.fillStyle="#d97706"; x.font="900 76px sans-serif";
+x.fillText($("rank").textContent, W/2, 716);
+// mini grids
+results.forEach(function(r,qi){
+var gx=190+qi*190, gy=790, cell=34, gap=6;
+x.fillStyle="#312e81"; x.font="900 34px sans-serif";
+x.fillText("Q"+(qi+1)+" "+r.pts+"点", gx+77, gy-22);
+for(var p=0;p<16;p++){
+var cx=gx+(p%4)*(cell+gap), cy=gy+Math.floor(p/4)*(cell+gap);
+x.fillStyle = p<r.opened ? "#f59e0b" : "#e2e8f0";
+x.beginPath(); x.roundRect(cx,cy,cell,cell,8); x.fill();
+}
+});
+x.fillStyle="#ffffff"; x.font="900 58px sans-serif";
+x.fillText(challengeLine(), W/2, 1172);
+x.font="800 36px sans-serif"; x.fillStyle="#e0e7ff";
+x.fillText("furano-eventguide.github.io/furano16", W/2, 1246);
+x.font="900 40px sans-serif"; x.fillStyle="#fde68a";
+x.fillText("#FURANO16", W/2, 1310);
 }
 
  function showResult(){
@@ -1586,6 +1646,7 @@ return "FURANO 16 ～16分割クイズ～\n【"+GENRES[currentGenre].label+"】"
     });
     $("copiedMsg").textContent="";
  evaluateBadges();
+ drawShareCard();
  var text = shareText();
  $("shareX").href = "https://twitter.com/intent/tweet?text="+encodeURIComponent(text);
  $("shareLine").href = "https://social-plugins.line.me/lineit/share?text="+encodeURIComponent(text);
@@ -1662,11 +1723,32 @@ $("reportCopyBtn").addEventListener("click", function(){
 });
 $("shareBtn").addEventListener("click", function(){
 var text = shareText();
-if(navigator.share){
-navigator.share({title:"FURANO 16 ～16分割クイズ～", text:text}).catch(function(){});
-}else{
+var c=$("shareCard");
+function fallback(){
+if(c&&c.toBlob){
+c.toBlob(function(blob){
+if(!blob){ copyResult(); return; }
+var a=document.createElement("a");
+a.href=URL.createObjectURL(blob); a.download="furano16-result.png"; a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
 copyResult();
+$("copiedMsg").textContent="結果カードを保存し、文章をコピーしました。画像と一緒に貼ってシェアできます。";
+},"image/png");
+}else copyResult();
 }
+if(c&&c.toBlob&&navigator.share){
+c.toBlob(function(blob){
+if(!blob){ fallback(); return; }
+var file=new File([blob],"furano16-result.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+navigator.share({title:"FURANO 16 ～16分割クイズ～", text:text, files:[file]}).catch(function(){});
+}else if(navigator.share){
+navigator.share({title:"FURANO 16 ～16分割クイズ～", text:text}).catch(function(){});
+}else fallback();
+},"image/png");
+}else if(navigator.share){
+navigator.share({title:"FURANO 16 ～16分割クイズ～", text:text}).catch(function(){});
+}else fallback();
 });
 
   document.querySelectorAll(".genre-card").forEach(function(card){ card.addEventListener("click", function(){ sndPanel(); startGame(card.getAttribute("data-genre"));});});
