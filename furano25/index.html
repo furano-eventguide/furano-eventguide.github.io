@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>FURANO 25 ～パネルクイズ～</title>
+<meta name="description" content="富良野・美瑛エリアのクイズに答えて25枚のパネルを取り合う、昔のクイズ番組風パネルクイズ。相手はAI、挟んだパネルは裏返ります。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#e9e7f2; --stage:#171a38; --stage2:#10122b; --card:#ffffff; --ink:#23203a; --ink-soft:#6a6584;
+    --line:#d9d5ea; --gold:#c9971c; --gold-soft:#f7ead0; --blue:#2456d6; --blue-deep:#173a94; --blue-soft:#dbe6ff;
+    --red:#d63a2f; --red-deep:#9c241b; --red-soft:#ffe0dc; --green:#1e7d46; --green-soft:#dcf2e4;
+    --cell:#262a52; --cell-ink:#aab0dd; --shadow:0 14px 34px rgba(23,26,56,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0e22; --stage:#171a38; --stage2:#0e1026; --card:#1d2044; --ink:#f0eefb; --ink-soft:#a7a3c8;
+      --line:#343864; --gold:#e3b959; --gold-soft:#3a3013; --blue:#5b83ef; --blue-deep:#2c4fb4; --blue-soft:#22315f;
+      --red:#ef6a5e; --red-deep:#b03327; --red-soft:#4a201c; --green:#5cc98a; --green-soft:#173a28;
+      --cell:#262a52; --cell-ink:#aab0dd; --shadow:0 14px 34px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+    background:var(--bg); color:var(--ink); min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+  @media (min-width:920px){ .wrap{max-width:980px} }
+  .hidden{display:none!important}
+  .home-bar{position:sticky;top:10px;z-index:20;display:flex;margin-bottom:14px}
+  .home-link{
+    display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 18px;border-radius:999px;
+    background:var(--card);border:1.5px solid var(--line);color:var(--ink);
+    font-size:14px;font-weight:800;text-decoration:none;box-shadow:var(--shadow);
+  }
+  .home-link:active{transform:translateY(1px)}
+  .home-link .home-short{display:none}
+  @media (max-width:560px){
+    .home-link{padding:8px 14px;font-size:13.5px}
+    .home-link .home-full{display:none}
+    .home-link .home-short{display:inline}
+  }
+  .foot-home{
+    display:inline-flex;align-items:center;min-height:44px;padding:9px 20px;margin-bottom:10px;border-radius:999px;
+    background:var(--card);border:1.5px solid var(--line);color:var(--ink);
+    font-size:14px;font-weight:800;text-decoration:none;
+  }
+
+  /* ---------- start ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--stage) 0%,var(--stage2) 100%);
+    border-radius:26px; padding:34px 22px 28px; text-align:center; color:#f4f2ff;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:""; position:absolute; width:340px; height:340px; border-radius:50%;
+    border:2px solid rgba(227,185,89,.25); top:-190px;
+  }
+  .hero::before{left:-140px} .hero::after{right:-140px}
+  /* ロゴ: 大きなオレンジの「25」＋左の文字＋4色チップ */
+  .logo{
+    margin:2px auto 4px;display:flex;align-items:center;justify-content:center;
+    gap:clamp(8px,2.5vw,18px);position:relative;z-index:1;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));
+  }
+  .logo-left{display:flex;flex-direction:column;align-items:stretch;gap:clamp(6px,1.6vw,10px);transform:skewX(-5deg)}
+  .logo-furano{
+    align-self:flex-start;background:linear-gradient(180deg,#ff9a1f,#f56a00);color:#fff;
+    font-family:"Anton","Archivo Black",sans-serif;
+    font-size:clamp(23px,6.6vw,38px);font-weight:400;line-height:1;letter-spacing:.05em;
+    padding:.16em .36em .2em;border-radius:.08em .08em .08em .02em;
+    box-shadow:inset 0 -4px 0 rgba(122,58,0,.35),3px 3px 0 rgba(0,0,0,.25);
+  }
+  .logo-panel{
+    color:#fff;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:clamp(23px,6.4vw,38px);font-weight:900;line-height:1.05;letter-spacing:.01em;white-space:nowrap;
+    text-shadow:2px 2px 0 #8a4b00,4px 4px 0 rgba(0,0,0,.35);
+  }
+  .logo-chips{display:flex;gap:4px}
+  .logo-chips i{flex:1;height:clamp(13px,3.4vw,19px);border-radius:2px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.45)}
+  .logo-chips i:nth-child(1){background:linear-gradient(180deg,#ff5c9e,#f4006a)}
+  .logo-chips i:nth-child(2){background:linear-gradient(180deg,#2fd66f,#00a651)}
+  .logo-chips i:nth-child(3){background:linear-gradient(180deg,#ffffff,#cfd6e4)}
+  .logo-chips i:nth-child(4){background:linear-gradient(180deg,#38b6ff,#0077d9)}
+  .logo-num{
+    position:relative;font-family:"Anton","Archivo Black",sans-serif;
+    font-size:clamp(96px,29vw,168px);font-weight:400;line-height:.92;letter-spacing:-.01em;
+    transform:skewX(-7deg);padding-right:.06em;
+  }
+  .logo-num::before{
+    content:attr(data-text);position:absolute;inset:0;z-index:0;color:#fff;
+    -webkit-text-stroke:.17em #fff;
+    text-shadow:.035em .035em 0 #7a3a00,.07em .07em 0 #5c2a00,.105em .105em 0 rgba(0,0,0,.35);
+  }
+  .logo-num>span{
+    position:relative;z-index:1;
+    background:linear-gradient(180deg,#ffe259 0%,#ffb300 38%,#ff7a00 72%,#f25400 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:.015em rgba(138,75,0,.55);
+  }
+  .hero .lead{margin:16px auto 0;max-width:430px;font-size:14.5px;line-height:1.75;color:#c9cbe8;font-weight:500}
+  .mini-board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:170px;margin:22px auto 4px}
+  .mini-board i{aspect-ratio:1;border-radius:7px;background:var(--cell);display:block}
+  .mini-board i.b{background:var(--blue)} .mini-board i.r{background:var(--red)} .mini-board i.g{background:var(--gold)}
+  .howto{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:18px;box-shadow:var(--shadow)}
+  .howto h2{margin:0 0 12px;font-size:16px;letter-spacing:.14em}
+  .howto ol{margin:0;padding-left:1.35em;line-height:1.9;font-size:14.5px;font-weight:500}
+  .howto .tip{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:var(--ink-soft);background:var(--gold-soft);border-radius:12px;padding:10px 14px}
+  .level-picker{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:var(--shadow)}
+  .level-picker h2{margin:0 0 4px;font-size:16px;letter-spacing:.14em}
+  .level-picker .level-lead{margin:0 0 14px;font-size:13px;color:var(--ink-soft);font-weight:500}
+  .level-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .level-btn{
+    border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+    padding:13px 8px 12px;text-align:center;transition:border-color .15s,background .15s,transform .15s;
+  }
+  .level-btn .lv-bars{display:flex;justify-content:center;gap:4px;margin-bottom:9px}
+  .level-btn .lv-bars i{width:18px;height:6px;border-radius:99px;background:var(--line);display:block}
+  .level-btn[data-level="weak"] .lv-bars i:first-child{background:#7fb069}
+  .level-btn[data-level="normal"] .lv-bars i:nth-child(-n+2){background:var(--gold)}
+  .level-btn[data-level="strong"] .lv-bars i{background:var(--red)}
+  .level-btn .lv-name{display:block;font-size:17px;font-weight:800;letter-spacing:.08em}
+  .level-btn .lv-desc{display:block;margin-top:5px;font-size:11.5px;line-height:1.55;color:var(--ink-soft);font-weight:700}
+  .level-btn[aria-checked="true"]{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold)}
+  .level-btn:active{transform:translateY(1px)}
+  @media (max-width:420px){
+    .level-options{gap:7px}
+    .level-btn{padding:12px 5px 11px}
+    .level-btn .lv-name{font-size:15.5px}
+    .level-btn .lv-desc{font-size:10.5px}
+    .level-btn .lv-bars i{width:14px}
+  }
+  .start-btn{
+    display:block;width:100%;margin-top:18px;border:0;border-radius:999px;padding:17px;
+    font-size:19px;font-weight:800;letter-spacing:.18em;text-indent:.18em;color:#fff;
+    background:linear-gradient(90deg,var(--blue),#4a7de8);box-shadow:0 10px 24px rgba(36,86,214,.35);
+  }
+  .start-btn:active{transform:translateY(1px)}
+  .record-line{text-align:center;margin:16px 0 0;font-size:13.5px;color:var(--ink-soft);font-weight:700}
+  .sound-row{display:flex;justify-content:center;margin-top:10px}
+  .ghost-btn{background:none;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700;min-height:40px}
+
+  /* ---------- game ---------- */
+  .game-grid{display:flex;flex-direction:column;gap:16px}
+  @media (min-width:920px){
+    .game-grid{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);align-items:start}
+  }
+  .scorebar{display:flex;align-items:stretch;gap:10px}
+  .score{flex:1;border-radius:16px;padding:10px 14px;color:#fff;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+  .score.blue{background:linear-gradient(135deg,var(--blue),var(--blue-deep))}
+  .score.red{background:linear-gradient(135deg,var(--red),var(--red-deep))}
+  .score .who{font-size:13px;font-weight:800;letter-spacing:.1em;line-height:1.3}
+  .score .who small{display:block;font-size:10.5px;opacity:.85;letter-spacing:.24em}
+  .score .who small#aiLevelTag{letter-spacing:.06em;white-space:nowrap}
+  .score .pts{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .score.dim{opacity:.55;filter:saturate(.6)}
+  .turn-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px}
+  .turn-mid .vs{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--ink-soft)}
+  .turn-mid .qno{font-size:12px;font-weight:700;color:var(--ink-soft);margin-top:3px;white-space:nowrap}
+  .board-frame{
+    background:linear-gradient(160deg,var(--stage),var(--stage2));border-radius:22px;padding:16px;
+    box-shadow:var(--shadow);border:2px solid rgba(227,185,89,.45);
+  }
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .cell{
+    position:relative;aspect-ratio:1;border:0;border-radius:12px;background:var(--cell);color:var(--cell-ink);
+    font-size:clamp(17px,5vw,24px);font-weight:800;display:flex;align-items:center;justify-content:center;
+    transition:background .35s,color .35s,transform .18s;min-height:44px;padding:0;
+  }
+  .cell.corner::after{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .cell.p{background:linear-gradient(150deg,#3f74ee,var(--blue-deep));color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+  .cell.a{background:linear-gradient(150deg,#ef6152,var(--red-deep));color:#fff;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+  .cell.selectable{cursor:pointer;animation:pulse 1.1s ease-in-out infinite;color:#fff}
+  .cell .flip-badge{
+    position:absolute;right:4px;bottom:4px;font-size:10.5px;font-weight:800;line-height:1;
+    background:var(--gold);color:#2a2003;border-radius:999px;padding:3px 6px;
+  }
+  .cell.last{outline:3px solid var(--gold);outline-offset:-3px}
+  .cell.flipped{animation:flip .55s ease}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(91,131,239,.0);background:#2c3163}50%{box-shadow:0 0 0 3px rgba(91,131,239,.75);background:#39407e}}
+  @keyframes flip{0%{transform:rotateY(0) scale(1)}50%{transform:rotateY(90deg) scale(1.12)}100%{transform:rotateY(0) scale(1)}}
+  @media (prefers-reduced-motion:reduce){
+    .cell.selectable,.cell.flipped{animation:none}
+    .cell.selectable{box-shadow:0 0 0 3px rgba(91,131,239,.8)}
+  }
+  .board-note{margin:12px 2px 0;color:#b9bce0;font-size:12.5px;font-weight:500;line-height:1.6;text-align:center}
+  .status{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 16px;font-size:15px;font-weight:700;line-height:1.65;text-align:center;box-shadow:var(--shadow);
+    min-height:54px;display:flex;align-items:center;justify-content:center;
+  }
+  .status .blue-t{color:var(--blue)} .status .red-t{color:var(--red)}
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+  .qcard .cat{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:3px 12px}
+  .qcard .turn-tag{float:right;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;color:#fff}
+  .turn-tag.p{background:var(--blue)} .turn-tag.a{background:var(--red)}
+  .qtext{font-size:19px;font-weight:800;line-height:1.65;margin:14px 0 16px;clear:both}
+  .choices{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:560px){ .choices{grid-template-columns:1fr 1fr} }
+  .choice{
+    text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;
+    padding:13px 15px;font-size:15.5px;font-weight:700;line-height:1.5;display:flex;gap:10px;align-items:baseline;
+  }
+  .choice .mark{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue-soft);color:var(--blue-deep);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;transform:translateY(4px)}
+  @media (prefers-color-scheme:dark){ .choice .mark{color:#cfe0ff} }
+  .choice:not(:disabled):active{border-color:var(--blue);background:var(--blue-soft)}
+  .choice:disabled{cursor:default;opacity:1}
+  .choice.correct{border-color:var(--green);background:var(--green-soft)}
+  .choice.correct .mark{background:var(--green);color:#fff}
+  .choice.wrong{border-color:var(--red);background:var(--red-soft)}
+  .choice.wrong .mark{background:var(--red);color:#fff}
+  .choice.faded{opacity:.45}
+  .feedback{margin-top:16px;border-radius:14px;padding:13px 16px;font-size:14.5px;font-weight:700;line-height:1.7;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--green-soft);color:var(--green)}
+  .feedback.ng{background:var(--red-soft);color:var(--red-deep)}
+  @media (prefers-color-scheme:dark){ .feedback.ng{color:#ffb3ab} }
+  .feedback .note{display:block;margin-top:4px;font-weight:500;color:var(--ink);font-size:13.5px}
+  .next-btn{
+    display:none;width:100%;margin-top:16px;border:0;border-radius:999px;padding:15px;
+    font-size:16.5px;font-weight:800;letter-spacing:.14em;text-indent:.14em;color:#fff;
+    background:linear-gradient(90deg,var(--blue),#4a7de8);
+  }
+  .next-btn.show{display:block}
+  .game-tools{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .thinking{display:inline-block}
+  .thinking::after{content:"";animation:dots 1.2s steps(4) infinite}
+  @keyframes dots{0%{content:""}25%{content:"・"}50%{content:"・・"}75%{content:"・・・"}}
+
+  /* ---------- result ---------- */
+  .result-head{text-align:center;padding:8px 0 4px}
+  .result-head .r-kicker{letter-spacing:.4em;text-indent:.4em;font-size:12px;font-weight:800;color:var(--gold);margin:0}
+  .result-head h2{margin:8px 0 4px;font-size:clamp(32px,9vw,46px);font-weight:800}
+  .result-head .r-score{font-size:17px;font-weight:800;color:var(--ink-soft);margin:0}
+  .result-head .r-score .blue-t{color:var(--blue)} .result-head .r-score .red-t{color:var(--red)}
+  .card-img{display:block;width:min(100%,420px);margin:20px auto 0;border-radius:18px;box-shadow:var(--shadow)}
+  .result-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:20px auto 0}
+  .r-btn{border:0;border-radius:999px;padding:15px 10px;font-size:15px;font-weight:800;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,var(--blue),#4a7de8)}
+  .r-btn.sub{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+  .r-btn.wide{grid-column:1/-1;background:linear-gradient(90deg,#b8860b,#e3b959);color:#2a2003;font-size:16.5px}
+  .copy-msg{text-align:center;font-size:13px;font-weight:700;color:var(--green);min-height:20px;margin:10px 0 0}
+  .foot-note{text-align:center;font-size:12px;color:var(--ink-soft);margin:26px 0 0;line-height:1.7}
+  .report-foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+  .report-open{background:none;border:0;color:var(--ink-soft);font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 12px;min-height:40px}
+  .report-panel{
+    display:none;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:18px;margin-top:10px;box-shadow:var(--shadow);
+  }
+  .report-panel.show{display:block}
+  .report-panel h2{margin:0 0 6px;font-size:15px;letter-spacing:.08em}
+  .report-panel p{margin:0 0 12px;font-size:13px;line-height:1.7;color:var(--ink-soft);font-weight:500}
+  .report-panel textarea{
+    width:100%;min-height:150px;resize:vertical;border:2px solid var(--line);border-radius:14px;
+    padding:12px 14px;font:inherit;font-size:14px;line-height:1.7;background:var(--card);color:var(--ink);
+  }
+  .report-panel textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .report-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .report-btn{
+    display:flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 8px;
+    font-size:14px;font-weight:800;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--blue),#4a7de8);min-height:48px;
+  }
+  .report-btn.sub{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+  .report-msg{text-align:center;font-size:13px;font-weight:700;color:var(--green);min-height:20px;margin:10px 0 0}
+</style>
+<meta property="og:title" content="FURANO 25 ～パネルクイズ～">
+<meta property="og:description" content="富良野・美瑛エリアのクイズに答えて25枚のパネルを取り合う、昔のクイズ番組風パネルクイズ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://furano-eventguide.github.io/furano25/">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="home-bar" aria-label="ホームページへ戻る">
+    <a class="home-link" href="https://furano-eventguide.github.io/"><span aria-hidden="true">←</span><span class="home-full">ホームページ</span><span class="home-short">ホーム</span></a>
+  </nav>
+
+  <!-- ===== start ===== -->
+  <section id="startScreen">
+    <div class="hero">
+      <h1 class="logo" aria-label="FURANO パネルクイズ 25">
+        <span class="logo-left" aria-hidden="true">
+          <span class="logo-furano">FURANO</span>
+          <span class="logo-panel">パネルクイズ</span>
+          <span class="logo-chips"><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="logo-num" data-text="25" aria-hidden="true"><span>25</span></span>
+      </h1>
+      <div class="mini-board" aria-hidden="true">
+        <i class="b"></i><i></i><i class="r"></i><i></i><i class="g"></i>
+        <i></i><i class="b"></i><i class="b"></i><i class="r"></i><i></i>
+        <i class="r"></i><i class="r"></i><i class="b"></i><i></i><i class="b"></i>
+        <i></i><i class="b"></i><i></i><i class="r"></i><i></i>
+        <i class="g"></i><i></i><i class="b"></i><i></i><i class="r"></i>
+      </div>
+      <p class="lead">富良野・美瑛エリアのクイズに答えて、25枚のパネルを取り合う対戦クイズ。相手はAIです。</p>
+    </div>
+
+    <div class="howto">
+      <h2>あそびかた</h2>
+      <ol>
+        <li>あなた（青）とAI（赤）が、交互に4択クイズに答えます。</li>
+        <li>正解したら、空いているパネルを1枚選んで自分の色にできます。</li>
+        <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。</li>
+        <li>25枚すべて埋まった時点で、枚数の多い方の勝ちです。</li>
+      </ol>
+      <p class="tip">金の点が付いた四隅は、裏返されにくい有利なパネル。取る場所を選ぶとき、裏返せる枚数が「+2」のように表示されます。</p>
+    </div>
+
+    <div class="level-picker">
+      <h2>AIのレベル</h2>
+      <p class="level-lead">強さを選んでから対戦スタート。次に開いたときも覚えています。</p>
+      <div class="level-options" role="radiogroup" aria-label="AIのレベル">
+        <button class="level-btn" type="button" role="radio" aria-checked="false" data-level="weak">
+          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="lv-name">よわい</span>
+          <span class="lv-desc">正解率 約45％<br>置き方は気まぐれ</span>
+        </button>
+        <button class="level-btn" type="button" role="radio" aria-checked="true" data-level="normal">
+          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="lv-name">ふつう</span>
+          <span class="lv-desc">正解率 約65％<br>角と裏返しを狙う</span>
+        </button>
+        <button class="level-btn" type="button" role="radio" aria-checked="false" data-level="strong">
+          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="lv-name">つよい</span>
+          <span class="lv-desc">正解率 約85％<br>角を守って攻める</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="start-btn" id="startBtn" type="button">対戦スタート</button>
+    <p class="record-line" id="recordLine"></p>
+    <div class="sound-row">
+      <button class="ghost-btn" id="soundBtn" type="button" aria-pressed="true">効果音：オン</button>
+    </div>
+  </section>
+
+  <!-- ===== game ===== -->
+  <section id="gameScreen" class="hidden">
+    <div class="game-grid">
+      <div>
+        <div class="scorebar">
+          <div class="score blue" id="scoreP">
+            <span class="who"><small>YOU</small>あなた</span>
+            <span class="pts" id="ptsP">0</span>
+          </div>
+          <div class="turn-mid">
+            <span class="vs">VS</span>
+            <span class="qno" id="qNo">第1問</span>
+          </div>
+          <div class="score red dim" id="scoreA">
+            <span class="who"><small id="aiLevelTag">AI・ふつう</small>AI</span>
+            <span class="pts" id="ptsA">0</span>
+          </div>
+        </div>
+
+        <div class="board-frame" id="boardFrame" style="margin-top:14px">
+          <div class="board" id="board" role="grid" aria-label="25枚のパネル盤面"></div>
+          <p class="board-note">金の点は四隅。裏返されにくい有利な場所です。</p>
+        </div>
+
+        <div class="status" id="status" aria-live="polite">対戦スタート！</div>
+
+        <div class="game-tools">
+          <button class="ghost-btn" id="quitBtn" type="button">最初にもどる</button>
+          <button class="ghost-btn" id="soundBtn2" type="button" aria-pressed="true">効果音：オン</button>
+        </div>
+      </div>
+
+      <div class="qcard" id="qCard">
+        <span class="cat" id="qCat">クイズ</span>
+        <span class="turn-tag p" id="turnTag">あなたの番</span>
+        <p class="qtext" id="qText"></p>
+        <div class="choices" id="choices"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="next-btn" id="nextBtn" type="button">つぎへ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== result ===== -->
+  <section id="resultScreen" class="hidden">
+    <div class="result-head">
+      <p class="r-kicker">RESULT</p>
+      <h2 id="resultTitle">あなたの勝ち！</h2>
+      <p class="r-score" id="resultScore"></p>
+    </div>
+    <canvas id="cardCanvas" width="1080" height="1350" class="hidden" aria-hidden="true"></canvas>
+    <img id="cardImg" class="card-img" alt="対戦結果の盤面カード" />
+    <div class="result-btns">
+      <button class="r-btn" id="shareBtn" type="button">カード画像をシェア</button>
+      <button class="r-btn sub" id="copyBtn" type="button">文章をコピー</button>
+      <button class="r-btn wide" id="againBtn" type="button">もう一度遊ぶ</button>
+    </div>
+    <div class="sound-row">
+      <button class="ghost-btn" id="backBtn" type="button">最初にもどってレベルを変える</button>
+    </div>
+    <p class="copy-msg" id="copyMsg" aria-live="polite"></p>
+    <p class="record-line" id="recordLine2"></p>
+    <p class="foot-note">FURANO 25 ～パネルクイズ～<br>問題は富良野・美瑛・上富良野・中富良野・南富良野・占冠の6市町村から出題しています。</p>
+  </section>
+
+  <!-- ===== report ===== -->
+  <footer class="report-foot">
+    <div><a class="foot-home" href="https://furano-eventguide.github.io/">← ホームページ</a></div>
+    <button class="report-open" id="reportOpenBtn" type="button" aria-expanded="false" aria-controls="reportPanel">問題の間違いを報告</button>
+    <div class="report-panel" id="reportPanel">
+      <h2>問題の間違いを報告</h2>
+      <p>直前に出た問題文を入れてあります。どこが間違っているか書き足して、コピーするかメールで送ってください。</p>
+      <textarea id="reportText" aria-label="報告文"></textarea>
+      <div class="report-btns">
+        <button class="report-btn sub" id="reportCopyBtn" type="button">報告文をコピー</button>
+        <a class="report-btn" id="reportMailBtn" href="mailto:furanoevent@gmail.com">メールで送る</a>
+      </div>
+      <p class="report-msg" id="reportMsg" aria-live="polite"></p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+/* ================= questions =================
+   c:カテゴリ q:問題 choices:4択 a:正解index n:解説
+   出典は富良野イベント情報局「ふらの検定」「地名読みクイズ」の確認済み問題が中心。 */
+var QUESTIONS = [
+  /* 地名読み */
+  {c:"地名読み",q:"富良野市の「麓郷」の読み方は？",choices:["ろくごう","ふもとごう","ろっきょう","ふもとさと"],a:0,n:"麓郷（ろくごう）は富良野市の地区名です。"},
+  {c:"地名読み",q:"富良野市の「布礼別」の読み方は？",choices:["ふれべつ","ぬのれべつ","ふれいべつ","ほれべつ"],a:0,n:"布礼別（ふれべつ）は富良野市東部の地区です。"},
+  {c:"地名読み",q:"「占冠」の読み方は？",choices:["しむかっぷ","せんかん","うらかっぷ","しめかっぷ"],a:0,n:"占冠村（しむかっぷむら）。トマムのある村です。"},
+  {c:"地名読み",q:"南富良野町の「幾寅」の読み方は？",choices:["いくとら","きいん","いくどら","きとら"],a:0,n:"幾寅（いくとら）は南富良野町の地区名です。"},
+  {c:"地名読み",q:"美瑛町の「美馬牛」の読み方は？",choices:["びばうし","みまうし","びばぎゅう","みばうし"],a:0,n:"美馬牛（びばうし）にはJR富良野線の駅もあります。"},
+  {c:"地名読み",q:"美瑛町の「置杵牛」の読み方は？",choices:["おききねうし","おきしねうし","おきねうし","おっきねうし"],a:0,n:"置杵牛（おききねうし）は美瑛町の難読地名です。"},
+  {c:"地名読み",q:"美瑛町の「俵真布」の読み方は？",choices:["たわらまっぷ","ひょうまっぷ","たわらまふ","ひょうしんぷ"],a:0,n:"俵真布（たわらまっぷ）は美瑛町の地区名です。"},
+  {c:"地名読み",q:"富良野市の「西達布」の読み方は？",choices:["にしたっぷ","にしだっぷ","さいたっぷ","にしたっぽ"],a:0,n:"西達布（にしたっぷ）は富良野市北部の地区です。"},
+  {c:"地名読み",q:"富良野市の「布部」の読み方は？",choices:["ぬのべ","ふぶ","ぬのぶ","ほべ"],a:0,n:"布部（ぬのべ）にはJR富良野線の駅があります。"},
+  {c:"地名読み",q:"占冠村の「双珠別」の読み方は？",choices:["そうしゅべつ","ふたたまべつ","そうじゅべつ","そうしゅべち"],a:0,n:"双珠別（そうしゅべつ）は占冠村の地区名です。"},
+  {c:"地名読み",q:"上富良野町の「江花」の読み方は？",choices:["えはな","えばな","こうか","えは"],a:0,n:"江花（えはな）は上富良野町の地区名です。"},
+  {c:"地名読み",q:"美瑛町の「宇莫別」の読み方は？",choices:["うばくべつ","うまくべつ","うばくべち","うまくべち"],a:0,n:"宇莫別（うばくべつ）は美瑛町の地区名です。"},
+  {c:"地名読み",q:"富良野の地名の由来とされるアイヌ語「フラヌイ」の意味は？",choices:["硫黄臭い火炎の土地","紫の花が咲く野原","清らかな川が流れる所","雪深い谷"],a:0,n:"十勝岳の火山活動にちなむ名前とされています。"},
+  {c:"地名読み",q:"町名「美瑛」のもとになったアイヌ語「ピイエ」の意味は？",choices:["油ぎった川・濁った川","静かで平和な川","硫黄のにおいのする川","花の咲く丘"],a:0,n:"青い池のある美瑛川の様子に由来するとされます。"},
+
+  /* 観光・スポット */
+  {c:"観光",q:"ラベンダーで全国的に有名な観光農園「ファーム富田」がある町は？",choices:["中富良野町","上富良野町","美瑛町","南富良野町"],a:0,n:"ファーム富田は中富良野町。富良野市内と思われがちですが、お隣の町です。"},
+  {c:"観光",q:"ファーム富田の最寄りの、JR富良野線の臨時駅は？",choices:["ラベンダー畑駅","花畑駅","富田駅","北星山駅"],a:0,n:"ラベンダー畑駅は夏季に開設される臨時駅です。"},
+  {c:"観光",q:"中富良野町のシンボルで、町営ラベンダー園がある山は？",choices:["北星山","日の出山","十勝岳","芦別岳"],a:0,n:"北星山ラベンダー園は町のシンボル・北星山の中腹にあります。"},
+  {c:"観光",q:"水面が青く見えることで世界的に有名になった、美瑛町の池は？",choices:["青い池","白い池","緑の池","鏡池"],a:0,n:"青い池は美瑛川の水が流れ込む池です。"},
+  {c:"観光",q:"青い池の近くにある温泉地は？",choices:["白金温泉","十勝岳温泉","吹上温泉","定山渓温泉"],a:0,n:"白金温泉は美瑛町白金地区の温泉地です。"},
+  {c:"観光",q:"青い池ができたきっかけとなった工事は？",choices:["スキー場の造成工事","1988年噴火後の火山泥流対策の堰堤工事","温泉掘削工事","発電所建設"],a:1,n:"十勝岳噴火に備えた堰堤工事で水がたまり、青い池が生まれました。"},
+  {c:"観光",q:"美瑛の畑がモザイクのように広がる景観の呼び名は？",choices:["パッチワークの丘","ラベンダーの丘","へその丘","虹の丘"],a:0,n:"色とりどりの畑が継ぎはぎ細工のように見えることから呼ばれます。"},
+  {c:"観光",q:"CMで有名になった、美瑛の丘のポプラの木の愛称は？",choices:["ケンとメリーの木","セブンスターの木","マイルドセブンの木","親子の木"],a:0,n:"1972年の日産スカイラインのCMに登場しました。"},
+  {c:"観光",q:"森の中のクラフトショップが並ぶ「ニングルテラス」があるのは？",choices:["富良野チーズ工房の隣","新富良野プリンスホテルの森","富良野駅前","北星山のふもと"],a:1,n:"ニングルテラスは新富良野プリンスホテルの森の中にあります。"},
+  {c:"観光",q:"ラベンダーの名所として知られる、上富良野町の公園は？",choices:["日の出公園","北星山公園","麓郷公園","青い池公園"],a:0,n:"日の出公園は上富良野町のラベンダー名所です。"},
+  {c:"観光",q:"かなやま湖は、どんな湖？",choices:["火山湖","ダム湖（人造湖）","潟湖","カルデラ湖"],a:1,n:"かなやま湖は金山ダムによってできた人造湖で、南富良野町にあります。"},
+  {c:"観光",q:"占冠村にある、雲海で有名なリゾート地は？",choices:["トマム","ルスツ","ニセコ","サホロ"],a:0,n:"トマムの雲海テラスは占冠村の名所です。"},
+  {c:"観光",q:"富良野チーズ工房で配布されている、コレクターに人気のカードは？",choices:["マンホールカード","トレーディングカード","図書カード","へそカード"],a:0,n:"『キャプテン翼』デザインマンホールのマンホールカードが配布されています。"},
+  {c:"観光",q:"ファーム富田のラベンダー畑が全国に紹介されるきっかけになったのは？",choices:["国鉄のカレンダー","テレビドラマ","万国博覧会","映画のロケ地"],a:0,n:"国鉄のカレンダーに採用されたことが、全国的な知名度の出発点とされます。"},
+
+  /* グルメ・産業 */
+  {c:"グルメ",q:"富良野のご当地グルメといえば？",choices:["富良野オムカレー","富良野ラーメン","富良野ジンギスカン","帯広豚丼"],a:0,n:"富良野オムカレーは地元食材を使ったご当地グルメです。"},
+  {c:"グルメ",q:"富良野オムカレーの上に立っているものは？",choices:["ラベンダーの花","小さな旗","ゆで卵","チーズ"],a:1,n:"オムカレーには小さな旗が立っているのが目印です。"},
+  {c:"グルメ",q:"1983年に富良野チーズ工房で第1号製品となった、日本初のワイン入りチーズの名前は？",choices:["ワインチェダー","ふらのカマンベール","へそチーズ","ラベンダーチーズ"],a:0,n:"ワインチェダーは、ふらのワインを練り込んだチーズです。"},
+  {c:"グルメ",q:"2007年にオープンした、美瑛の農産物のブランド・直売拠点は？",choices:["美瑛選果","美瑛市場","丘の駅","青い池市場"],a:0,n:"美瑛選果は美瑛の農産物を扱う直売・加工の拠点です。"},
+  {c:"グルメ",q:"中富良野町が基幹作物としてブランド化を図る野菜は？",choices:["玉ねぎ","じゃがいも","にんじん","メロン"],a:0,n:"中富良野町は玉ねぎのブランド化を推進しています。"},
+  {c:"グルメ",q:"上富良野が国内有数の産地とされる、ビールの原料作物は？",choices:["ホップ","大麦","米","そば"],a:0,n:"上富良野町は国内有数のホップ産地です。"},
+  {c:"グルメ",q:"上富良野で育成され、米国クラフトビール界で評価されたホップ品種は？",choices:["ソラチエース","ふらのエース","とかちエース","かみふらのエース"],a:0,n:"ソラチエースは空知川にちなむ名前のホップ品種です。"},
+
+  /* イベント・文化 */
+  {c:"イベント",q:"北海へそ祭りで、踊り手たちがお腹に描くものは？",choices:["富良野の地図","顔","ラベンダーの花","星"],a:1,n:"お腹に顔を描く「正調図腹踊り」が名物です。"},
+  {c:"イベント",q:"北海へそ祭りが毎年開かれる日程は？",choices:["7月第3土日","7月28日・29日","8月1日・2日","7月第1土日"],a:1,n:"北海へそ祭りは毎年7月28日・29日に開かれます。"},
+  {c:"文化",q:"ドラマ『北の国から』の舞台になった地区は？",choices:["山部","麓郷","東山","布礼別"],a:1,n:"麓郷が『北の国から』の舞台です。"},
+  {c:"文化",q:"『北の国から』の主人公一家の姓は？",choices:["田中","黒板","中島","鈴木"],a:1,n:"主人公は黒板五郎とその家族です。"},
+  {c:"文化",q:"『北の国から』の脚本を手がけたのは？",choices:["三谷幸喜","倉本聰","山田太一","向田邦子"],a:1,n:"倉本聰が脚本を手がけ、富良野に演劇の拠点を築きました。"},
+  {c:"文化",q:"ドラマ『優しい時間』の舞台となったカフェの名前は？",choices:["森の時計","風の音","丘の上","雪の時計"],a:0,n:"「森の時計」は新富良野プリンスホテルの敷地にあるカフェです。"},
+  {c:"文化",q:"『キャプテン翼』の松山光の出身地は？",choices:["帯広市","旭川市","富良野市","札幌市"],a:2,n:"松山光は富良野市出身の設定です。"},
+  {c:"文化",q:"松山光の必殺シュートの名前は？",choices:["イーグルショット","ファルコンシュート","スカイラブハリケーン","タイガーショット"],a:0,n:"イーグルショットは松山光の必殺シュートです。"},
+  {c:"文化",q:"映画『鉄道員（ぽっぽや）』で終着駅「幌舞駅」として使われた駅は？",choices:["幾寅駅","金山駅","落合駅","富良野駅"],a:0,n:"南富良野町の幾寅駅が幌舞駅として撮影に使われました。"},
+  {c:"文化",q:"美瑛の丘を撮り続け、全国に知らしめた風景写真家は？",choices:["前田真三","土門拳","木村伊兵衛","星野道夫"],a:0,n:"前田真三の写真が美瑛・上富良野の丘を全国に広めました。"},
+  {c:"文化",q:"広島県からの入植者が伝え、今も保存会が継承する占冠の芸能は？",choices:["占冠神楽","占冠太鼓","双珠別踊り","占冠音頭"],a:0,n:"占冠神楽は入植者が持ち込んだ芸能です。"},
+
+  /* 自然・生き物 */
+  {c:"自然",q:"富良野市内のラベンダー畑の見頃は、例年いつ頃？",choices:["5月下旬","7月中旬","9月上旬","8月下旬"],a:1,n:"ラベンダーの見頃は例年7月中旬ごろです。"},
+  {c:"自然",q:"青い池の水が青く見える理由とされる物質は？",choices:["コロイド状の水酸化アルミニウム","藍藻の色素","硫黄の成分","鉄分"],a:0,n:"水中の微粒子が光を散乱させ、青く見えるとされています。"},
+  {c:"自然",q:"青い池がある川は？",choices:["美瑛川","富良野川","空知川","美馬牛川"],a:0,n:"青い池には美瑛川の水が流れ込んでいます。"},
+  {c:"自然",q:"上富良野町から望む、噴煙を上げる活火山は？",choices:["十勝岳","旭岳","羊蹄山","雌阿寒岳"],a:0,n:"十勝岳は今も噴煙を上げる活火山です。"},
+  {c:"自然",q:"富良野の市街地の近くを流れる大きな川は？",choices:["十勝川","釧路川","空知川","石狩川"],a:2,n:"空知川は富良野盆地を流れる大きな川です。"},
+  {c:"自然",q:"空知川は下流でどの川に合流する？",choices:["十勝川","天塩川","石狩川","鵡川"],a:2,n:"空知川は石狩川の支流です。"},
+  {c:"自然",q:"占冠村が源流域を占める川は？",choices:["鵡川","空知川","十勝川","石狩川"],a:0,n:"鵡川は占冠村を源流域として太平洋へ流れます。"},
+  {c:"生き物",q:"かなやま湖で冬に賑わう、氷上の釣りといえば？",choices:["ワカサギ釣り","イトウ釣り","ヤマメ釣り","サケ釣り"],a:0,n:"かなやま湖は冬のワカサギ釣りで知られています。"},
+  {c:"生き物",q:"かなやま湖・空知川に生息するイトウを守るため、南富良野町で制定された条例は？",choices:["イトウ保護管理条例","空知川環境条例","かなやま湖保全条例","ヒグマ保護条例"],a:0,n:"イトウは日本最大級の淡水魚で、保護の対象になっています。"},
+  {c:"生き物",q:"富良野圏域で農作物への食害が問題になっている大型のシカは？",choices:["エゾシカ","カモシカ","トナカイ","ヘラジカ"],a:0,n:"エゾシカは北海道に生息するシカで、農業被害対策が課題です。"},
+  {c:"生き物",q:"北海道に生息する大型のクマは？",choices:["ヒグマ","ツキノワグマ","ホッキョクグマ","ジャイアントパンダ"],a:0,n:"ヒグマは北海道に生息する大型のクマです。"},
+  {c:"生き物",q:"北海道に生息するキツネの呼び名は？",choices:["キタキツネ","ホンドギツネ","ギンギツネ","フェネック"],a:0,n:"キタキツネは北海道に生息するアカギツネの亜種です。"},
+
+  /* まち・交通 */
+  {c:"まち",q:"富良野が「北海道のへそ」と呼ばれるのは、なぜでしょう？",choices:["北海道で一番面積が小さいから","北海道のほぼ真ん中にあるから","おへその形をした山があるから","北海道で一番高い山があるから"],a:1,n:"北海道のほぼ中心にあることから「へそ」と呼ばれます。"},
+  {c:"まち",q:"富良野圏域6市町村の中で、占冠村だけが違う点は？",choices:["唯一の「村」である","唯一の「市」である","唯一、海に面している","唯一、鉄道が通っていない"],a:0,n:"6市町村のうち、村は占冠村だけです。"},
+  {c:"まち",q:"上富良野町にある陸上自衛隊の施設は？",choices:["上富良野駐屯地","富良野駐屯地","旭川駐屯地","美瑛駐屯地"],a:0,n:"上富良野駐屯地は町の大きな存在です。"},
+  {c:"まち",q:"南富良野町にあるスキー場の名前は？",choices:["国設南ふらのスキー場","富良野スキー場","トマムスキー場","日の出スキー場"],a:0,n:"国設南ふらのスキー場は南富良野町のスキー場です。"},
+  {c:"まち",q:"富良野スキー場のゲレンデは、富良野ゾーンと、もうひとつ何ゾーン？",choices:["へそゾーン","北の峰ゾーン","麓郷ゾーン","日の出ゾーン"],a:1,n:"富良野スキー場は富良野ゾーンと北の峰ゾーンからなります。"},
+  {c:"まち",q:"上富良野町が「発祥の地」とされる花は？",choices:["ラベンダー","チューリップ","ひまわり","バラ"],a:0,n:"富良野圏域のラベンダー栽培は上富良野町東中地区から始まりました。"},
+  {c:"交通",q:"JR富良野線は、富良野駅からどこまで走っている？",choices:["札幌駅","旭川駅","新得駅","滝川駅"],a:1,n:"JR富良野線は富良野駅と旭川駅を結びます。"},
+  {c:"交通",q:"トマム駅・占冠駅があるJRの路線は？",choices:["石勝線","富良野線","根室本線","千歳線"],a:0,n:"石勝線は札幌と十勝方面を結ぶ路線です。"},
+  {c:"交通",q:"トマムの最寄り駅は？",choices:["トマム駅","占冠駅","新夕張駅","新得駅"],a:0,n:"トマム駅は石勝線の駅で、リゾートの玄関口です。"},
+  {c:"交通",q:"十勝岳の中腹にある、上富良野町の温泉郷は？",choices:["十勝岳温泉郷","白金温泉","層雲峡温泉","登別温泉"],a:0,n:"十勝岳温泉郷は十勝岳の中腹にある温泉地です。"}
+];
+
+/* ================= helpers ================= */
+function $(id){ return document.getElementById(id); }
+function shuffle(a){
+  a = a.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+var MARKS = ["ア","イ","ウ","エ"];
+var CORNERS = [0,4,20,24];
+
+/* ================= sound ================= */
+var soundOn = true, audioCtx = null;
+function ensureAudio(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; }
+  }
+  if(audioCtx && audioCtx.state === "suspended"){ audioCtx.resume(); }
+}
+function tone(freq, dur, delay, type, vol){
+  if(!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay||0);
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.16, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function sfxCorrect(){ tone(880,.16,0,"sine"); tone(1318,.3,.13,"sine"); }
+function sfxWrong(){ tone(196,.32,0,"square",.07); tone(147,.4,.1,"square",.07); }
+function sfxPlace(){ tone(523,.12,0,"triangle",.2); tone(784,.18,.08,"triangle",.2); }
+function sfxFlip(n){ for(var i=0;i<Math.min(n,6);i++){ tone(660+i*90,.1,.05*i,"triangle",.13); } }
+function sfxWin(){ [523,659,784,1046].forEach(function(f,i){ tone(f,.34,i*.14,"triangle",.2); }); }
+function sfxLose(){ [392,330,262].forEach(function(f,i){ tone(f,.36,i*.18,"triangle",.16); }); }
+
+function setSound(on){
+  soundOn = on;
+  ["soundBtn","soundBtn2"].forEach(function(id){
+    var b = $(id); if(b){ b.textContent = "効果音：" + (on ? "オン" : "オフ"); b.setAttribute("aria-pressed", String(on)); }
+  });
+}
+$("soundBtn").addEventListener("click", function(){ ensureAudio(); setSound(!soundOn); });
+$("soundBtn2").addEventListener("click", function(){ ensureAudio(); setSound(!soundOn); });
+
+/* ================= record ================= */
+var REC_KEY = "furano25-record";
+function loadRecord(){
+  try{
+    var r = JSON.parse(localStorage.getItem(REC_KEY) || "{}");
+    return {plays:r.plays||0, wins:r.wins||0, draws:r.draws||0, losses:r.losses||0};
+  }catch(e){ return {plays:0,wins:0,draws:0,losses:0}; }
+}
+function saveRecord(r){ try{ localStorage.setItem(REC_KEY, JSON.stringify(r)); }catch(e){} }
+function recordText(){
+  var r = loadRecord();
+  if(!r.plays) return "AIに勝って、25枚のパネルを青く染めよう。";
+  return "これまでの記録：" + r.plays + "戦 " + r.wins + "勝 " + r.draws + "分 " + r.losses + "敗";
+}
+$("recordLine").textContent = recordText();
+
+/* ================= AI level ================= */
+var LEVELS = {
+  weak:   {label:"よわい", accuracy:0.45},
+  normal: {label:"ふつう", accuracy:0.65},
+  strong: {label:"つよい", accuracy:0.85}
+};
+var LEVEL_KEY = "furano25-ai-level";
+var aiLevel = "normal";
+try{
+  var savedLevel = localStorage.getItem(LEVEL_KEY);
+  if(savedLevel && LEVELS[savedLevel]) aiLevel = savedLevel;
+}catch(e){}
+var gameLevel = aiLevel;
+function renderLevelPicker(){
+  var btns = document.querySelectorAll(".level-btn");
+  btns.forEach(function(b){
+    b.setAttribute("aria-checked", String(b.dataset.level === aiLevel));
+  });
+}
+document.querySelectorAll(".level-btn").forEach(function(b){
+  b.addEventListener("click", function(){
+    aiLevel = b.dataset.level;
+    try{ localStorage.setItem(LEVEL_KEY, aiLevel); }catch(e){}
+    renderLevelPicker();
+    ensureAudio(); tone(660,.1,0,"triangle",.12);
+  });
+});
+renderLevelPicker();
+
+/* ================= game state ================= */
+var board, pool, qPos, turn, phase, current, lastMove, timers, finished;
+var lastQuestionText = "";
+function clearTimers(){ (timers||[]).forEach(clearTimeout); timers = []; }
+function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+
+function buildBoard(){
+  var el = $("board"); el.innerHTML = "";
+  for(var i=0;i<25;i++){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cell" + (CORNERS.indexOf(i)>=0 ? " corner" : "");
+    b.dataset.i = i; b.textContent = i+1;
+    b.setAttribute("aria-label", (i+1) + "番のパネル");
+    b.addEventListener("click", onCellClick);
+    el.appendChild(b);
+  }
+}
+function cellEl(i){ return $("board").children[i]; }
+
+function counts(){
+  var p=0,a=0;
+  board.forEach(function(v){ if(v==="p")p++; else if(v==="a")a++; });
+  return {p:p,a:a,empty:25-p-a};
+}
+function renderBoard(selectable){
+  for(var i=0;i<25;i++){
+    var el = cellEl(i), v = board[i];
+    el.classList.toggle("p", v==="p");
+    el.classList.toggle("a", v==="a");
+    el.classList.toggle("last", i===lastMove);
+    var can = !!selectable && !v;
+    el.classList.toggle("selectable", can);
+    el.disabled = !can;
+    var badge = el.querySelector(".flip-badge");
+    if(badge) badge.remove();
+    if(can){
+      var f = flipsFor(i,"p").length;
+      if(f>0){
+        var s = document.createElement("span");
+        s.className = "flip-badge"; s.textContent = "+" + f;
+        el.appendChild(s);
+      }
+    }
+  }
+  var c = counts();
+  $("ptsP").textContent = c.p;
+  $("ptsA").textContent = c.a;
+  $("scoreP").classList.toggle("dim", turn!=="p");
+  $("scoreA").classList.toggle("dim", turn!=="a");
+}
+function setStatus(html){ $("status").innerHTML = html; }
+
+var DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+function flipsFor(idx, who){
+  if(board[idx]) return [];
+  var opp = who==="p" ? "a" : "p";
+  var r = Math.floor(idx/5), c = idx%5, out = [];
+  DIRS.forEach(function(d){
+    var line = [], rr = r+d[0], cc = c+d[1];
+    while(rr>=0 && rr<5 && cc>=0 && cc<5 && board[rr*5+cc]===opp){
+      line.push(rr*5+cc); rr+=d[0]; cc+=d[1];
+    }
+    if(line.length && rr>=0 && rr<5 && cc>=0 && cc<5 && board[rr*5+cc]===who){
+      out = out.concat(line);
+    }
+  });
+  return out;
+}
+function place(idx, who){
+  var flips = flipsFor(idx, who);
+  board[idx] = who; lastMove = idx;
+  flips.forEach(function(i){ board[i] = who; });
+  renderBoard(false);
+  sfxPlace();
+  if(flips.length){
+    sfxFlip(flips.length);
+    flips.forEach(function(i){
+      var el = cellEl(i);
+      el.classList.remove("flipped"); void el.offsetWidth; el.classList.add("flipped");
+    });
+  }
+  return flips.length;
+}
+
+/* ================= flow ================= */
+function startGame(){
+  ensureAudio();
+  clearTimers();
+  board = new Array(25).fill(null);
+  pool = shuffle(QUESTIONS.map(function(_,i){ return i; }));
+  qPos = 0; turn = "p"; phase = "question"; lastMove = -1; finished = false;
+  gameLevel = aiLevel;
+  $("aiLevelTag").textContent = "AI・" + LEVELS[gameLevel].label;
+  buildBoard();
+  $("startScreen").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("gameScreen").classList.remove("hidden");
+  window.scrollTo({top:0});
+  nextQuestion();
+}
+function gameOverCheck(){
+  var c = counts();
+  return c.empty===0 || qPos>=pool.length;
+}
+function nextQuestion(){
+  if(gameOverCheck()){ endGame(); return; }
+  phase = "question";
+  var q = QUESTIONS[pool[qPos]];
+  var order = shuffle([0,1,2,3]);
+  current = {
+    cat:q.c, text:q.q, note:q.n,
+    choices: order.map(function(i){ return q.choices[i]; }),
+    answer: order.indexOf(q.a)
+  };
+  lastQuestionText = current.text;
+  qPos++;
+  $("qNo").textContent = "第" + qPos + "問";
+  $("qCat").textContent = current.cat;
+  var tag = $("turnTag");
+  tag.className = "turn-tag " + turn;
+  tag.textContent = turn==="p" ? "あなたの番" : "AIの番";
+  $("qText").textContent = current.text;
+  var fb = $("feedback"); fb.className = "feedback"; fb.innerHTML = "";
+  $("nextBtn").classList.remove("show");
+  var box = $("choices"); box.innerHTML = "";
+  current.choices.forEach(function(text,i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "choice";
+    b.innerHTML = '<span class="mark">' + MARKS[i] + '</span><span></span>';
+    b.children[1].textContent = text;
+    b.disabled = turn!=="p";
+    b.addEventListener("click", function(){ playerAnswer(i); });
+    box.appendChild(b);
+  });
+  renderBoard(false);
+  if(turn==="p"){
+    setStatus('<span class="blue-t">あなたの番</span>です。答えを選んでください。');
+  }else{
+    setStatus('<span class="red-t">AIの番</span>です。<span class="thinking">AIが考えています</span>');
+    later(aiAnswer, 1300);
+  }
+}
+function reveal(picked){
+  var btns = $("choices").children;
+  for(var i=0;i<4;i++){
+    btns[i].disabled = true;
+    if(i===current.answer) btns[i].classList.add("correct");
+    else if(i===picked) btns[i].classList.add("wrong");
+    else btns[i].classList.add("faded");
+  }
+}
+function showFeedback(ok, head){
+  var fb = $("feedback");
+  fb.className = "feedback show " + (ok ? "ok" : "ng");
+  fb.innerHTML = "";
+  fb.appendChild(document.createTextNode(head));
+  if(current.note){
+    var n = document.createElement("span");
+    n.className = "note"; n.textContent = current.note;
+    fb.appendChild(n);
+  }
+}
+function playerAnswer(i){
+  if(phase!=="question" || turn!=="p") return;
+  phase = "feedback";
+  reveal(i);
+  if(i===current.answer){
+    sfxCorrect();
+    showFeedback(true, "正解！ 取るパネルを選んでください。");
+    phase = "select";
+    setStatus('<span class="blue-t">正解！</span> 空いているパネルを1枚選んでください。');
+    renderBoard(true);
+    $("boardFrame").scrollIntoView({behavior:"smooth", block:"center"});
+  }else{
+    sfxWrong();
+    showFeedback(false, "残念、正解は「" + current.choices[current.answer] + "」でした。");
+    setStatus("不正解。パネルは取れません。");
+    $("nextBtn").textContent = "AIの番へ";
+    $("nextBtn").classList.add("show");
+  }
+}
+function onCellClick(e){
+  if(phase!=="select" || turn!=="p") return;
+  var idx = Number(e.currentTarget.dataset.i);
+  if(board[idx]) return;
+  phase = "placed";
+  var flips = place(idx, "p");
+  var msg = '<span class="blue-t">' + (idx+1) + '番</span>を取りました。';
+  if(flips) msg += " 挟んだ" + flips + "枚が青に裏返りました！";
+  setStatus(msg);
+  showFeedback(true, (idx+1) + "番のパネルを獲得" + (flips ? "、" + flips + "枚裏返し！" : "。"));
+  later(function(){ turn = "a"; nextQuestion(); }, 1600);
+}
+$("nextBtn").addEventListener("click", function(){
+  if(turn==="p"){ turn = "a"; nextQuestion(); }
+});
+
+/* AI: レベルで正解率とマス選びが変わる。
+   よわい=約45%・ランダム寄り / ふつう=約65%・角優先+裏返し最大 /
+   つよい=約85%・角と辺を重視し、相手に角を渡す手を避ける。 */
+function aiAnswer(){
+  if(finished) return;
+  var correct = Math.random() < LEVELS[gameLevel].accuracy;
+  var picked;
+  if(correct){ picked = current.answer; }
+  else{
+    var wrongs = [0,1,2,3].filter(function(i){ return i!==current.answer; });
+    picked = wrongs[Math.floor(Math.random()*wrongs.length)];
+  }
+  reveal(picked);
+  if(correct){
+    sfxCorrect();
+    showFeedback(true, "AIは正解。パネルを取ります。");
+    setStatus('<span class="red-t">AIは正解。</span> 取るパネルを選んでいます…');
+    later(aiPlace, 1100);
+  }else{
+    sfxWrong();
+    showFeedback(false, "AIは不正解。正解は「" + current.choices[current.answer] + "」でした。");
+    setStatus("AIは不正解。あなたの番になります。");
+    later(function(){ turn = "p"; nextQuestion(); }, 2100);
+  }
+}
+function aiChooseCell(){
+  var empties = [];
+  for(var i=0;i<25;i++) if(!board[i]) empties.push(i);
+
+  if(gameLevel === "weak"){
+    /* ほとんど気まぐれ。たまに裏返せる場所に気づく程度。 */
+    if(Math.random() < 0.75){
+      return empties[Math.floor(Math.random()*empties.length)];
+    }
+    var wBest = empties[0], wScore = -1;
+    empties.forEach(function(idx){
+      var s = flipsFor(idx,"a").length*10 + Math.random()*14;
+      if(s > wScore){ wScore = s; wBest = idx; }
+    });
+    return wBest;
+  }
+
+  if(gameLevel === "strong"){
+    var sBest = empties[0], sScore = -Infinity;
+    empties.forEach(function(idx){
+      var r = Math.floor(idx/5), c = idx%5;
+      var flips = flipsFor(idx,"a");
+      var score = flips.length*12 + Math.random()*2;
+      if(CORNERS.indexOf(idx) >= 0) score += 120;
+      else if(r===0 || r===4 || c===0 || c===4) score += 20;
+      /* 空いた角の隣に置くと、相手に角を取られて挟まれやすいので避ける */
+      CORNERS.forEach(function(corner){
+        if(board[corner]) return;
+        var cr = Math.floor(corner/5), cc = corner%5;
+        if(Math.abs(r-cr) <= 1 && Math.abs(c-cc) <= 1 && idx !== corner) score -= 55;
+      });
+      /* 置いたあと、相手が次に取れる一番おいしい手（角・大量裏返し）を差し引く */
+      var saved = board.slice();
+      board[idx] = "a";
+      flips.forEach(function(f){ board[f] = "a"; });
+      var oppBest = 0;
+      for(var j=0;j<25;j++){
+        if(board[j]) continue;
+        var os = flipsFor(j,"p").length*10 + (CORNERS.indexOf(j)>=0 ? 60 : 0);
+        if(os > oppBest) oppBest = os;
+      }
+      board = saved;
+      score -= oppBest * 0.55;
+      if(score > sScore){ sScore = score; sBest = idx; }
+    });
+    return sBest;
+  }
+
+  /* ふつう: 角が空いていれば角、なければ裏返し最大（辺を少し優遇） */
+  var corners = empties.filter(function(idx){ return CORNERS.indexOf(idx)>=0; });
+  var candidates = corners.length ? corners : empties;
+  var best = candidates[0], bestScore = -1;
+  candidates.forEach(function(idx){
+    var r = Math.floor(idx/5), c = idx%5;
+    var edge = (r===0||r===4||c===0||c===4) ? 2 : 0;
+    var score = flipsFor(idx,"a").length*10 + edge + Math.random()*4;
+    if(score > bestScore){ bestScore = score; best = idx; }
+  });
+  return best;
+}
+function aiPlace(){
+  if(finished) return;
+  var idx = aiChooseCell();
+  var flips = place(idx, "a");
+  var msg = 'AIは<span class="red-t">' + (idx+1) + '番</span>を取りました。';
+  if(flips) msg += " 挟んだ" + flips + "枚が赤に裏返りました。";
+  setStatus(msg);
+  later(function(){ turn = "p"; nextQuestion(); }, 1900);
+}
+
+/* ================= result ================= */
+var resultInfo = null;
+function endGame(){
+  finished = true;
+  clearTimers();
+  var c = counts();
+  var outcome = c.p>c.a ? "win" : (c.p<c.a ? "lose" : "draw");
+  resultInfo = {p:c.p, a:c.a, outcome:outcome, level:gameLevel};
+  var r = loadRecord();
+  r.plays++; if(outcome==="win")r.wins++; else if(outcome==="draw")r.draws++; else r.losses++;
+  saveRecord(r);
+  $("resultTitle").textContent =
+    outcome==="win" ? "あなたの勝ち！" : outcome==="draw" ? "引き分け！" : "AIの勝ち…";
+  $("resultScore").innerHTML =
+    '<span class="blue-t">あなた ' + c.p + '枚</span> ― <span class="red-t">AI（' +
+    LEVELS[gameLevel].label + '） ' + c.a + '枚</span>';
+  $("recordLine2").textContent = recordText();
+  $("copyMsg").textContent = "";
+  drawCard();
+  $("gameScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+  window.scrollTo({top:0});
+  if(outcome==="win") sfxWin(); else if(outcome==="lose") sfxLose();
+}
+/* 結果カードの見出しは開始画面ロゴと同じ意匠:
+   オレンジのFURANOプレート＋「パネルクイズ」＋4色チップ＋大きなオレンジの「25」 */
+function skewAround(ctx, cx, cy, deg){
+  ctx.translate(cx, cy);
+  ctx.transform(1, 0, Math.tan(deg * Math.PI / 180), 1, 0, 0);
+  ctx.translate(-cx, -cy);
+}
+function drawCardLogo(ctx, centerX, top){
+  var leftW = 380, gap = 30, numSize = 300;
+  ctx.font = "400 " + numSize + "px 'Anton', sans-serif";
+  var numW = ctx.measureText("25").width;
+  var x0 = centerX - (leftW + gap + numW) / 2;
+
+  /* 左の文字ブロック（-5度スキュー） */
+  ctx.save();
+  skewAround(ctx, x0 + leftW/2, top + 106, -5);
+  ctx.textAlign = "left";
+  /* FURANOプレート */
+  ctx.font = "400 66px 'Anton', sans-serif";
+  try{ ctx.letterSpacing = "3px"; }catch(e){}
+  var plateW = ctx.measureText("FURANO").width + 52;
+  ctx.fillStyle = "rgba(0,0,0,.25)";
+  roundRect(ctx, x0 + 6, top + 6, plateW, 86, 7); ctx.fill();
+  var pg = ctx.createLinearGradient(0, top, 0, top + 86);
+  pg.addColorStop(0, "#ff9a1f"); pg.addColorStop(1, "#f56a00");
+  ctx.fillStyle = pg;
+  roundRect(ctx, x0, top, plateW, 86, 7); ctx.fill();
+  ctx.save();
+  roundRect(ctx, x0, top, plateW, 86, 7); ctx.clip();
+  ctx.fillStyle = "rgba(122,58,0,.35)";
+  ctx.fillRect(x0, top + 78, plateW, 8);
+  ctx.restore();
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("FURANO", x0 + 26, top + 66);
+  try{ ctx.letterSpacing = "0px"; }catch(e){}
+  /* パネルクイズ */
+  ctx.font = "900 62px 'Zen Kaku Gothic New', sans-serif";
+  ctx.fillStyle = "rgba(0,0,0,.35)";
+  ctx.fillText("パネルクイズ", x0 + 8, top + 172);
+  ctx.fillStyle = "#8a4b00";
+  ctx.fillText("パネルクイズ", x0 + 4, top + 168);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText("パネルクイズ", x0, top + 164);
+  /* 4色チップ */
+  var chips = [["#ff5c9e","#f4006a"],["#2fd66f","#00a651"],["#ffffff","#cfd6e4"],["#38b6ff","#0077d9"]];
+  var chipGap = 8, chipW = (leftW - chipGap*3) / 4, chipY = top + 182, chipH = 28;
+  chips.forEach(function(pair, i){
+    var cx = x0 + i * (chipW + chipGap);
+    var cg = ctx.createLinearGradient(0, chipY, 0, chipY + chipH);
+    cg.addColorStop(0, pair[0]); cg.addColorStop(1, pair[1]);
+    ctx.fillStyle = cg;
+    roundRect(ctx, cx, chipY, chipW, chipH, 4); ctx.fill();
+    ctx.save();
+    roundRect(ctx, cx, chipY, chipW, chipH, 4); ctx.clip();
+    ctx.fillStyle = "rgba(255,255,255,.45)";
+    ctx.fillRect(cx, chipY, chipW, 6);
+    ctx.fillStyle = "rgba(0,0,0,.18)";
+    ctx.fillRect(cx, chipY + chipH - 8, chipW, 8);
+    ctx.restore();
+  });
+  ctx.restore();
+
+  /* 大きな「25」（-7度スキュー、白フチ＋立体影＋オレンジグラデーション） */
+  var numX = x0 + leftW + gap, numBase = top + 224;
+  ctx.save();
+  skewAround(ctx, numX + numW/2, top + 112, -7);
+  ctx.textAlign = "left";
+  ctx.font = "400 " + numSize + "px 'Anton', sans-serif";
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
+  [[30,30,"rgba(0,0,0,.35)"],[20,20,"#5c2a00"],[10,10,"#7a3a00"]].forEach(function(s){
+    ctx.strokeStyle = s[2]; ctx.fillStyle = s[2];
+    ctx.lineWidth = numSize * 0.17;
+    ctx.strokeText("25", numX + s[0], numBase + s[1]);
+    ctx.fillText("25", numX + s[0], numBase + s[1]);
+  });
+  ctx.strokeStyle = "#ffffff"; ctx.fillStyle = "#ffffff";
+  ctx.lineWidth = numSize * 0.17;
+  ctx.strokeText("25", numX, numBase);
+  ctx.fillText("25", numX, numBase);
+  var ng = ctx.createLinearGradient(0, numBase - numSize * 0.72, 0, numBase);
+  ng.addColorStop(0, "#ffe259"); ng.addColorStop(0.38, "#ffb300");
+  ng.addColorStop(0.72, "#ff7a00"); ng.addColorStop(1, "#f25400");
+  ctx.fillStyle = ng;
+  ctx.fillText("25", numX, numBase);
+  ctx.strokeStyle = "rgba(138,75,0,.55)";
+  ctx.lineWidth = numSize * 0.015;
+  ctx.strokeText("25", numX, numBase);
+  ctx.restore();
+}
+function waitCardFonts(){
+  if(!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.all([
+    document.fonts.load("400 100px 'Anton'"),
+    document.fonts.load("900 100px 'Zen Kaku Gothic New'"),
+    document.fonts.load("800 100px 'M PLUS Rounded 1c'")
+  ]).catch(function(){});
+}
+function drawResultCard(cv, info, boardState){
+  return waitCardFonts().then(function(){
+    var ctx = cv.getContext("2d");
+    var W = 1080, H = 1350;
+    var grad = ctx.createLinearGradient(0,0,0,H);
+    grad.addColorStop(0,"#1b1f47"); grad.addColorStop(1,"#0e1026");
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = "rgba(227,185,89,.8)"; ctx.lineWidth = 6;
+    roundRect(ctx, 36, 36, W-72, H-72, 44); ctx.stroke();
+    drawCardLogo(ctx, W/2, 64);
+    ctx.textAlign = "center";
+    var title = info.outcome==="win" ? "あなたの勝ち！" :
+                info.outcome==="draw" ? "引き分け！" : "AIの勝ち…";
+    ctx.font = "800 82px 'M PLUS Rounded 1c', sans-serif";
+    ctx.fillStyle = info.outcome==="win" ? "#7ea6ff" :
+                    info.outcome==="draw" ? "#f4f2ff" : "#ff9a8f";
+    ctx.fillText(title, W/2, 394);
+    ctx.font = "800 38px 'M PLUS Rounded 1c', sans-serif";
+    ctx.fillStyle = "#e3b959";
+    ctx.fillText("AIレベル：" + LEVELS[info.level].label, W/2, 450);
+    ctx.font = "800 56px 'M PLUS Rounded 1c', sans-serif";
+    ctx.fillStyle = "#7ea6ff";
+    ctx.fillText("あなた " + info.p + "枚", W/2 - 210, 516);
+    ctx.fillStyle = "#c9cbe8";
+    ctx.fillText("―", W/2, 516);
+    ctx.fillStyle = "#ff9a8f";
+    ctx.fillText("AI " + info.a + "枚", W/2 + 210, 516);
+    /* board（下部の発行元・アドレス欄の分だけ少し小さく） */
+    var size = 616, x0 = (W-size)/2, y0 = 540, gap = 14;
+    var cell = (size - gap*4)/5;
+    for(var i=0;i<25;i++){
+      var r = Math.floor(i/5), c = i%5;
+      var x = x0 + c*(cell+gap), y = y0 + r*(cell+gap);
+      var v = boardState[i];
+      ctx.fillStyle = v==="p" ? "#2456d6" : v==="a" ? "#d63a2f" : "#262a52";
+      roundRect(ctx, x, y, cell, cell, 24); ctx.fill();
+      if(CORNERS.indexOf(i)>=0 && !v){
+        ctx.fillStyle = "#e3b959";
+        ctx.beginPath(); ctx.arc(x+24, y+24, 9, 0, Math.PI*2); ctx.fill();
+      }
+      ctx.fillStyle = v ? "#ffffff" : "#aab0dd";
+      ctx.font = "800 52px 'M PLUS Rounded 1c', sans-serif";
+      ctx.fillText(String(i+1), x+cell/2, y+cell/2+19);
+    }
+    ctx.fillStyle = "#c9cbe8";
+    ctx.font = "700 36px 'M PLUS Rounded 1c', sans-serif";
+    ctx.fillText("富良野・美瑛エリアのパネル取りクイズ", W/2, y0+size+46);
+    /* 発行元とクイズのアドレス（下部にさりげなく） */
+    ctx.strokeStyle = "rgba(227,185,89,.45)"; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W/2 - 70, y0+size+68); ctx.lineTo(W/2 + 70, y0+size+68);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(227,185,89,.9)";
+    ctx.font = "400 27px 'Anton', sans-serif";
+    try{ ctx.letterSpacing = "7px"; }catch(e){}
+    ctx.fillText("FURANO EVENT GUIDE", W/2, y0+size+102);
+    try{ ctx.letterSpacing = "1px"; }catch(e){}
+    ctx.fillStyle = "#9ea3d6";
+    ctx.font = "700 29px 'M PLUS Rounded 1c', sans-serif";
+    ctx.fillText("furano-eventguide.github.io/furano25", W/2, y0+size+138);
+    try{ ctx.letterSpacing = "0px"; }catch(e){}
+    return cv;
+  });
+}
+function drawCard(){
+  var cv = $("cardCanvas");
+  drawResultCard(cv, resultInfo, board).then(function(){
+    $("cardImg").src = cv.toDataURL("image/png");
+  });
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+var QUIZ_URL = "https://furano-eventguide.github.io/furano25/";
+var HOME_URL = "https://furano-eventguide.github.io/";
+function shareText(){
+  var lv = LEVELS[resultInfo.level].label;
+  var head = resultInfo.outcome==="win" ? "AI（" + lv + "）に勝った！" :
+             resultInfo.outcome==="draw" ? "AI（" + lv + "）と引き分け！" : "AI（" + lv + "）に負けた…";
+  return "FURANO 25 ～パネルクイズ～\n" + head +
+    " あなた " + resultInfo.p + "枚 ― AI " + resultInfo.a + "枚\n" +
+    "富良野・美瑛エリアのクイズで25枚のパネルを取り合う対戦クイズです。\n\n" +
+    "あなたも挑戦してみて：\n" + QUIZ_URL + "\n" +
+    "ホームページ：\n" + HOME_URL;
+}
+function copyText(text){
+  function done(){ $("copyMsg").textContent = "文章をコピーしました。"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  }else{ fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  ta.remove();
+}
+$("copyBtn").addEventListener("click", function(){ copyText(shareText()); });
+/* カード画像そのものをシェアする。画像を送れない環境では
+   画像を保存し、リンク入りの文章をコピーする。 */
+function saveCardAndCopy(blob){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "furano25-result.png";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  copyText(shareText());
+  $("copyMsg").textContent = "カード画像を保存し、リンク入りの文章をコピーしました。";
+}
+$("shareBtn").addEventListener("click", function(){
+  var cv = $("cardCanvas");
+  cv.toBlob(function(blob){
+    if(!blob){ copyText(shareText()); return; }
+    var file = null;
+    try{ file = new File([blob], "furano25-result.png", {type:"image/png"}); }catch(e){}
+    var canShareFile = false;
+    try{ canShareFile = !!(file && navigator.canShare && navigator.canShare({files:[file]})); }catch(e){}
+    if(canShareFile){
+      navigator.share({
+        files:[file],
+        title:"FURANO 25 ～パネルクイズ～",
+        text:shareText()
+      }).catch(function(err){
+        /* ユーザーがキャンセルしたときは何もしない。それ以外は保存＋コピーに切り替える */
+        if(!err || err.name !== "AbortError") saveCardAndCopy(blob);
+      });
+    }else{
+      saveCardAndCopy(blob);
+    }
+  }, "image/png");
+});
+$("againBtn").addEventListener("click", startGame);
+$("backBtn").addEventListener("click", function(){
+  clearTimers();
+  $("resultScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+  $("recordLine").textContent = recordText();
+  window.scrollTo({top:0});
+});
+$("startBtn").addEventListener("click", startGame);
+$("quitBtn").addEventListener("click", function(){
+  clearTimers(); finished = true;
+  $("gameScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+  $("recordLine").textContent = recordText();
+  window.scrollTo({top:0});
+});
+
+/* ================= report ================= */
+function reportTemplate(){
+  var q = lastQuestionText ? "「" + lastQuestionText + "」" : "（問題文をここに書いてください）";
+  return "【FURANO 25 問題の間違い報告】\n" +
+    "問題：" + q + "\n" +
+    "間違いの内容：\n";
+}
+function updateReportMail(){
+  var subject = "FURANO 25 問題の間違い報告";
+  $("reportMailBtn").href = "mailto:furanoevent@gmail.com?subject=" +
+    encodeURIComponent(subject) + "&body=" + encodeURIComponent($("reportText").value);
+}
+$("reportOpenBtn").addEventListener("click", function(){
+  var panel = $("reportPanel");
+  var opening = !panel.classList.contains("show");
+  panel.classList.toggle("show", opening);
+  this.setAttribute("aria-expanded", String(opening));
+  if(opening){
+    $("reportText").value = reportTemplate();
+    $("reportMsg").textContent = "";
+    updateReportMail();
+    panel.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+});
+$("reportText").addEventListener("input", updateReportMail);
+$("reportCopyBtn").addEventListener("click", function(){
+  var text = $("reportText").value;
+  function done(){ $("reportMsg").textContent = "報告文をコピーしました。"; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  }else{ fallbackCopy(text); done(); }
+});
+</script>
+<script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
