@@ -687,6 +687,44 @@ function recordText(){
 }
 $("recordLine").textContent = recordText();
 
+/* ================= question rotation ================= */
+/* 出題済みの問題は後回しにし、150問を一巡するまで同じ問題が出にくいようにする。
+   問題文そのものをキーにするので、問題の追加・並び替えがあっても壊れない。 */
+var SEEN_KEY = "furano25-seen-v1";
+var seenState = {seen:[], last:[]};
+try{
+  var rawSeen = JSON.parse(localStorage.getItem(SEEN_KEY) || "{}");
+  if(Array.isArray(rawSeen.seen)) seenState.seen = rawSeen.seen.filter(function(t){ return typeof t === "string"; });
+  if(Array.isArray(rawSeen.last)) seenState.last = rawSeen.last.filter(function(t){ return typeof t === "string"; });
+}catch(e){}
+var currentGameQuestions = [];
+function saveSeen(){
+  try{ localStorage.setItem(SEEN_KEY, JSON.stringify(seenState)); }catch(e){}
+}
+function buildPool(){
+  var all = QUESTIONS.map(function(q,i){ return i; });
+  var seenSet = {};
+  seenState.seen.forEach(function(t){ seenSet[t] = true; });
+  var unseen = all.filter(function(i){ return !seenSet[QUESTIONS[i].q]; });
+  /* 未出題が1ゲーム分（約35問）を切ったら一巡完了としてリセットする。
+     ただし直前のゲームで出た問題だけは後回しにして、連続かぶりを避ける。 */
+  if(unseen.length < 40){
+    var lastSet = {};
+    seenState.last.forEach(function(t){ lastSet[t] = true; });
+    seenState.seen = seenState.last.slice();
+    unseen = all.filter(function(i){ return !lastSet[QUESTIONS[i].q]; });
+    saveSeen();
+  }
+  var seenIdx = all.filter(function(i){ return unseen.indexOf(i) === -1; });
+  return shuffle(unseen).concat(shuffle(seenIdx));
+}
+function markSeen(text){
+  currentGameQuestions.push(text);
+  seenState.last = currentGameQuestions.slice();
+  if(seenState.seen.indexOf(text) === -1) seenState.seen.push(text);
+  saveSeen();
+}
+
 /* ================= AI level ================= */
 var LEVELS = {
   weak:   {label:"よわい", accuracy:0.45, attackDelay:6000},
@@ -827,7 +865,8 @@ function startGame(){
   ensureAudio();
   clearTimers();
   board = new Array(25).fill(null);
-  pool = shuffle(QUESTIONS.map(function(_,i){ return i; }));
+  currentGameQuestions = [];
+  pool = buildPool();
   qPos = 0; turn = "p"; phase = "question"; lastMove = -1; finished = false; attackUsed = false; attackWinner = null;
   gameLevel = aiLevel;
   $("aiLevelTag").textContent = "AI・" + LEVELS[gameLevel].label;
@@ -855,6 +894,7 @@ function nextQuestion(){
     answer: order.indexOf(q.a)
   };
   lastQuestionText = current.text;
+  markSeen(current.text);
   qPos++;
   $("qNo").textContent = "第" + qPos + "問";
   $("qCat").textContent = current.cat;
