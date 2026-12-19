@@ -119,7 +119,7 @@
   .level-picker{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:var(--shadow)}
   .level-picker h2{margin:0 0 4px;font-size:16px;letter-spacing:.14em}
   .level-picker .level-lead{margin:0 0 14px;font-size:13px;color:var(--ink-soft);font-weight:500}
-  .level-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .level-options{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
   .level-btn{
     border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
     padding:13px 8px 12px;text-align:center;transition:border-color .15s,background .15s,transform .15s;
@@ -128,7 +128,8 @@
   .level-btn .lv-bars i{width:18px;height:6px;border-radius:99px;background:var(--line);display:block}
   .level-btn[data-level="weak"] .lv-bars i:first-child{background:#7fb069}
   .level-btn[data-level="normal"] .lv-bars i:nth-child(-n+2){background:var(--gold)}
-  .level-btn[data-level="strong"] .lv-bars i{background:var(--red)}
+  .level-btn[data-level="strong"] .lv-bars i:nth-child(-n+3){background:var(--red)}
+  .level-btn[data-level="master"] .lv-bars i{background:#7b2d8b}
   .level-btn .lv-name{display:block;font-size:17px;font-weight:800;letter-spacing:.08em}
   .level-btn .lv-desc{display:block;margin-top:5px;font-size:11.5px;line-height:1.55;color:var(--ink-soft);font-weight:700}
   .level-btn[aria-checked="true"]{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold)}
@@ -325,19 +326,24 @@
       <p class="level-lead">強さを選んでから対戦スタート。次に開いたときも覚えています。</p>
       <div class="level-options" role="radiogroup" aria-label="AIのレベル">
         <button class="level-btn" type="button" role="radio" aria-checked="false" data-level="weak">
-          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="lv-name">よわい</span>
           <span class="lv-desc">正解率 約45％<br>置き方は気まぐれ</span>
         </button>
         <button class="level-btn" type="button" role="radio" aria-checked="true" data-level="normal">
-          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="lv-name">ふつう</span>
           <span class="lv-desc">正解率 約65％<br>角と裏返しを狙う</span>
         </button>
         <button class="level-btn" type="button" role="radio" aria-checked="false" data-level="strong">
-          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="lv-name">つよい</span>
           <span class="lv-desc">正解率 約85％<br>角を守って攻める</span>
+        </button>
+        <button class="level-btn" type="button" role="radio" aria-checked="false" data-level="master">
+          <span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="lv-name">最強</span>
+          <span class="lv-desc">正解率 約95％<br>先を読んで攻める</span>
         </button>
       </div>
     </div>
@@ -583,7 +589,8 @@ $("recordLine").textContent = recordText();
 var LEVELS = {
   weak:   {label:"よわい", accuracy:0.45},
   normal: {label:"ふつう", accuracy:0.65},
-  strong: {label:"つよい", accuracy:0.85}
+  strong: {label:"つよい", accuracy:0.85},
+  master: {label:"最強", accuracy:0.95}
 };
 var LEVEL_KEY = "furano25-ai-level";
 var aiLevel = "normal";
@@ -866,12 +873,12 @@ function aiChooseCell(){
     return wBest;
   }
 
-  if(gameLevel === "strong"){
+  if(gameLevel === "strong" || gameLevel === "master"){
     var sBest = empties[0], sScore = -Infinity;
     empties.forEach(function(idx){
       var r = Math.floor(idx/5), c = idx%5;
       var flips = flipsFor(idx,"a");
-      var score = flips.length*12 + Math.random()*2;
+      var score = flips.length*12 + (gameLevel==="master" ? 0 : Math.random()*2);
       if(CORNERS.indexOf(idx) >= 0) score += 120;
       else if(r===0 || r===4 || c===0 || c===4) score += 20;
       /* 空いた角の隣に置くと、相手に角を取られて挟まれやすいので避ける */
@@ -892,7 +899,7 @@ function aiChooseCell(){
         if(os > oppBest) oppBest = os;
       }
       board = saved;
-      score -= oppBest * 0.55;
+      score -= oppBest * (gameLevel==="master" ? 0.9 : 0.55);
       if(score > sScore){ sScore = score; sBest = idx; }
     });
     return sBest;
