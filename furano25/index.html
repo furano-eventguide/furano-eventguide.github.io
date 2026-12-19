@@ -194,6 +194,13 @@
     .cell.selectable,.cell.flipped{animation:none}
     .cell.selectable{box-shadow:0 0 0 3px rgba(91,131,239,.8)}
   }
+  .attack-overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,12,34,.88);padding:20px}
+  .attack-overlay.show{display:flex}
+  .attack-box{max-width:520px;width:100%;text-align:center;color:#fff;background:linear-gradient(160deg,#c0392b,#7b1d12);border:4px solid var(--gold);border-radius:24px;padding:34px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .attack-box h2{margin:0;font-size:44px;letter-spacing:.08em;font-weight:900;text-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .attack-box p{font-size:15px;line-height:1.8;font-weight:700;margin:16px 0}
+  .attack-box button{border:0;border-radius:999px;padding:15px 34px;font-size:18px;font-weight:900;background:var(--gold);color:#3a2a00;cursor:pointer}
+  .attack-timer{font-size:15px;font-weight:900;color:#c0392b;min-height:22px;margin-top:8px}
   .board-note{margin:12px 2px 0;color:#b9bce0;font-size:12.5px;font-weight:500;line-height:1.6;text-align:center}
   .status{
     margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -316,6 +323,7 @@
         <li>あなた（青）とAI（赤）が、交互に4択クイズに答えます。</li>
         <li>最初に正解した人は、真ん中の13番を取ります。次からは、すでに取られているパネルの上下左右・斜めに隣り合った空きパネルしか取れません。</li>
         <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。裏返せるマスがあるときは、そのマスしか選べません。</li>
+        <li>パネルが残り5枚になったらアタックチャンス。早押し問題に正解した人は、パネルを1枚取ったあと相手のパネルを1枚消せます。</li>
         <li>25枚すべて埋まった時点で、枚数の多い方の勝ちです。</li>
       </ol>
       <p class="tip">金の点が付いた四隅は、裏返されにくい有利なパネル。取る場所を選ぶとき、裏返せる枚数が「+2」のように表示されます。</p>
@@ -391,12 +399,22 @@
         <span class="cat" id="qCat">クイズ</span>
         <span class="turn-tag p" id="turnTag">あなたの番</span>
         <p class="qtext" id="qText"></p>
+        <div class="attack-timer" id="attackTimer"></div>
         <div class="choices" id="choices"></div>
         <div class="feedback" id="feedback"></div>
         <button class="next-btn" id="nextBtn" type="button">つぎへ</button>
       </div>
     </div>
   </section>
+
+  <div class="attack-overlay" id="attackOverlay" role="dialog" aria-label="アタックチャンス">
+    <div class="attack-box">
+      <h2>アタックチャンス</h2>
+      <p>パネルは残り5枚。ここからは早押し問題です。<br>AIが答える前に四択を押してください。<br>正解した人は、パネルを1枚取ったあと、相手のパネルを1枚消せます。</p>
+      <p id="attackDelayText"></p>
+      <button id="attackStartBtn" type="button">早押しスタート</button>
+    </div>
+  </div>
 
   <!-- ===== result ===== -->
   <section id="resultScreen" class="hidden">
@@ -587,10 +605,10 @@ $("recordLine").textContent = recordText();
 
 /* ================= AI level ================= */
 var LEVELS = {
-  weak:   {label:"よわい", accuracy:0.45},
-  normal: {label:"ふつう", accuracy:0.65},
-  strong: {label:"つよい", accuracy:0.85},
-  master: {label:"最強", accuracy:0.95}
+  weak:   {label:"よわい", accuracy:0.45, attackDelay:6000},
+  normal: {label:"ふつう", accuracy:0.65, attackDelay:5000},
+  strong: {label:"つよい", accuracy:0.85, attackDelay:4000},
+  master: {label:"最強", accuracy:0.95, attackDelay:3000}
 };
 var LEVEL_KEY = "furano25-ai-level";
 var aiLevel = "normal";
@@ -617,6 +635,7 @@ renderLevelPicker();
 
 /* ================= game state ================= */
 var board, pool, qPos, turn, phase, current, lastMove, timers, finished;
+var attackUsed, attackWinner, attackTimerId, attackCountdownId;
 var lastQuestionText = "";
 function clearTimers(){ (timers||[]).forEach(clearTimeout); timers = []; }
 function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
@@ -665,13 +684,13 @@ function renderBoard(selectable){
     el.classList.toggle("p", v==="p");
     el.classList.toggle("a", v==="a");
     el.classList.toggle("last", i===lastMove);
-    var can = !!selectable && !v && legalMoves("p").indexOf(i)>=0;
+    var can = !!selectable && (phase==="erase" ? v==="a" : (!v && legalMoves("p").indexOf(i)>=0));
     el.classList.toggle("selectable", can);
     el.disabled = !can;
     var badge = el.querySelector(".flip-badge");
     if(badge) badge.remove();
     if(can){
-      var f = flipsFor(i,"p").length;
+      var f = phase==="erase" ? 0 : flipsFor(i,"p").length;
       if(f>0){
         var s = document.createElement("span");
         s.className = "flip-badge"; s.textContent = "+" + f;
@@ -725,7 +744,7 @@ function startGame(){
   clearTimers();
   board = new Array(25).fill(null);
   pool = shuffle(QUESTIONS.map(function(_,i){ return i; }));
-  qPos = 0; turn = "p"; phase = "question"; lastMove = -1; finished = false;
+  qPos = 0; turn = "p"; phase = "question"; lastMove = -1; finished = false; attackUsed = false; attackWinner = null;
   gameLevel = aiLevel;
   $("aiLevelTag").textContent = "AI・" + LEVELS[gameLevel].label;
   buildBoard();
@@ -741,7 +760,9 @@ function gameOverCheck(){
 }
 function nextQuestion(){
   if(gameOverCheck()){ endGame(); return; }
-  phase = "question";
+  var isAttack = !attackUsed && counts().empty === 5;
+  if(isAttack){ attackUsed = true; attackWinner = null; turn = "p"; }
+  phase = isAttack ? "attackIntro" : "question";
   var q = QUESTIONS[pool[qPos]];
   var order = shuffle([0,1,2,3]);
   current = {
@@ -765,12 +786,18 @@ function nextQuestion(){
     b.type = "button"; b.className = "choice";
     b.innerHTML = '<span class="mark">' + MARKS[i] + '</span><span></span>';
     b.children[1].textContent = text;
-    b.disabled = turn!=="p";
+    b.disabled = phase==="attackIntro" ? true : (phase==="attack" || phase==="attackRetry" ? false : turn!=="p");
     b.addEventListener("click", function(){ playerAnswer(i); });
     box.appendChild(b);
   });
   renderBoard(false);
-  if(turn==="p"){
+  $("attackTimer").textContent = "";
+  if(phase==="attackIntro"){
+    tag.className = "turn-tag a"; tag.textContent = "アタックチャンス";
+    $("attackDelayText").textContent = "AI（" + LEVELS[gameLevel].label + "）は" + (LEVELS[gameLevel].attackDelay/1000) + "秒で答えます。";
+    $("attackOverlay").classList.add("show");
+    setStatus('<span class="red-t">アタックチャンス！</span> 早押し問題です。');
+  }else if(turn==="p"){
     setStatus('<span class="blue-t">あなたの番</span>です。答えを選んでください。');
   }else{
     setStatus('<span class="red-t">AIの番</span>です。<span class="thinking">AIが考えています</span>');
@@ -797,7 +824,96 @@ function showFeedback(ok, head){
     fb.appendChild(n);
   }
 }
+function clearAttackTimers(){
+  if(attackTimerId) clearTimeout(attackTimerId);
+  if(attackCountdownId) clearInterval(attackCountdownId);
+  attackTimerId = null; attackCountdownId = null;
+}
+$("attackStartBtn").addEventListener("click", function(){
+  $("attackOverlay").classList.remove("show");
+  phase = "attack";
+  var btns = $("choices").children;
+  for(var i=0;i<4;i++) btns[i].disabled = false;
+  var delay = LEVELS[gameLevel].attackDelay;
+  var remain = Math.ceil(delay/1000);
+  $("attackTimer").textContent = "AIが答えるまで あと" + remain + "秒";
+  setStatus('<span class="red-t">早押し！</span> AIより先に答えてください。');
+  attackCountdownId = setInterval(function(){
+    remain--;
+    if(remain > 0) $("attackTimer").textContent = "AIが答えるまで あと" + remain + "秒";
+  }, 1000);
+  attackTimerId = setTimeout(aiAttackAnswer, delay);
+});
+function aiAttackAnswer(){
+  if(phase!=="attack" && phase!=="attackAi") return;
+  clearAttackTimers();
+  $("attackTimer").textContent = "";
+  var correct = Math.random() < LEVELS[gameLevel].accuracy;
+  var picked = correct ? current.answer :
+    [0,1,2,3].filter(function(i){ return i!==current.answer; })[Math.floor(Math.random()*3)];
+  reveal(picked);
+  if(correct){
+    attackWinner = "a";
+    showFeedback(true, "AIが先に正解。パネルを取って、あなたのパネルを1枚消します。");
+    setStatus('<span class="red-t">AIが正解。</span> パネルを選んでいます…');
+    later(aiPlace, 1100);
+  }else{
+    sfxWrong();
+    showFeedback(false, "AIは不正解。あなたが答えられます。");
+    phase = "attackRetry";
+    var btns = $("choices").children;
+    for(var i=0;i<4;i++){ btns[i].disabled = false; btns[i].classList.remove("correct","wrong","faded"); }
+    setStatus('<span class="blue-t">チャンス！</span> 答えを選んでください。');
+  }
+}
+function afterAttackPlace(who){
+  if(who==="p"){
+    phase = "erase";
+    setStatus('<span class="blue-t">アタックチャンス成功！</span> 消すAIのパネルを1枚選んでください。');
+    showFeedback(true, "消すAIのパネルを1枚選んでください。");
+    renderBoard(true);
+    $("boardFrame").scrollIntoView({behavior:"smooth", block:"center"});
+  }else{
+    later(aiErase, 1000);
+  }
+}
+function aiErase(){
+  var targets = [];
+  for(var i=0;i<25;i++) if(board[i]==="p") targets.push(i);
+  var corner = targets.filter(function(i){ return CORNERS.indexOf(i)>=0; });
+  var idx = corner.length ? corner[0] : targets[Math.floor(Math.random()*targets.length)];
+  board[idx] = null; lastMove = idx;
+  renderBoard(false);
+  setStatus('AIはあなたの<span class="red-t">' + (idx+1) + '番</span>を消しました。');
+  showFeedback(true, "AIが" + (idx+1) + "番のパネルを消しました。");
+  attackWinner = null;
+  later(function(){ turn = "p"; nextQuestion(); }, 1900);
+}
 function playerAnswer(i){
+  if(phase==="attack" || phase==="attackRetry"){
+    clearAttackTimers();
+    $("attackTimer").textContent = "";
+    reveal(i);
+    if(i===current.answer){
+      sfxCorrect(); attackWinner = "p"; phase = "select";
+      showFeedback(true, "早押し正解！ 取るパネルを選んでください。");
+      setStatus('<span class="blue-t">早押し正解！</span> 光っているパネルから1枚選んでください。');
+      renderBoard(true);
+      $("boardFrame").scrollIntoView({behavior:"smooth", block:"center"});
+    }else{
+      sfxWrong();
+      if(phase==="attackRetry"){
+        showFeedback(false, "残念、正解は「" + current.choices[current.answer] + "」でした。アタックチャンスは終了です。");
+        setStatus("アタックチャンス終了。次の問題へ進みます。");
+        later(function(){ turn = "p"; nextQuestion(); }, 2000);
+      }else{
+        showFeedback(false, "残念。AIが答えます。");
+        phase = "attackAi";
+        later(aiAttackAnswer, 1000);
+      }
+    }
+    return;
+  }
   if(phase!=="question" || turn!=="p") return;
   phase = "feedback";
   reveal(i);
@@ -817,8 +933,18 @@ function playerAnswer(i){
   }
 }
 function onCellClick(e){
-  if(phase!=="select" || turn!=="p") return;
   var idx = Number(e.currentTarget.dataset.i);
+  if(phase==="erase"){
+    if(board[idx]!=="a") return;
+    board[idx] = null; lastMove = idx; phase = "placed";
+    renderBoard(false);
+    setStatus('AIの<span class="blue-t">' + (idx+1) + '番</span>を消しました！');
+    showFeedback(true, (idx+1) + "番のパネルを消しました。");
+    attackWinner = null;
+    later(function(){ turn = "a"; nextQuestion(); }, 1900);
+    return;
+  }
+  if(phase!=="select" || turn!=="p") return;
   if(board[idx] || legalMoves("p").indexOf(idx)<0) return;
   phase = "placed";
   var flips = place(idx, "p");
@@ -826,7 +952,8 @@ function onCellClick(e){
   if(flips) msg += " 挟んだ" + flips + "枚が青に裏返りました！";
   setStatus(msg);
   showFeedback(true, (idx+1) + "番のパネルを獲得" + (flips ? "、" + flips + "枚裏返し！" : "。"));
-  later(function(){ turn = "a"; nextQuestion(); }, 1600);
+  if(attackWinner==="p"){ later(function(){ afterAttackPlace("p"); }, 900); }
+  else later(function(){ turn = "a"; nextQuestion(); }, 1600);
 }
 $("nextBtn").addEventListener("click", function(){
   if(turn==="p"){ turn = "a"; nextQuestion(); }
@@ -924,7 +1051,8 @@ function aiPlace(){
   var msg = 'AIは<span class="red-t">' + (idx+1) + '番</span>を取りました。';
   if(flips) msg += " 挟んだ" + flips + "枚が赤に裏返りました。";
   setStatus(msg);
-  later(function(){ turn = "p"; nextQuestion(); }, 1900);
+  if(attackWinner==="a"){ later(function(){ afterAttackPlace("a"); }, 900); }
+  else later(function(){ turn = "p"; nextQuestion(); }, 1900);
 }
 
 /* ================= result ================= */
