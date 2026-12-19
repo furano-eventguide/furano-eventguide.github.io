@@ -1581,6 +1581,13 @@ return "16枚のヒントから、富良野を見つけ出せ！\n"
 +challengeLine()+"\n"
 +GAME_URL+"\n富良野イベント情報局ホームページ\nhttps://furano-eventguide.github.io/\n#FURANO16 #富良野 #美瑛";
 }
+function shareTextX(){
+var lines = results.map(function(r,i){ return "Q"+(i+1)+" 🟨"+r.opened+"枚 "+r.pts+"点"; }).join("／");
+return "16枚のヒントから、富良野を見つけ出せ！\n"
++"FURANO 16【"+GENRES[currentGenre].label+"】"+total+"/80点 "+$("rank").textContent+"\n"
++lines+"\n"+challengeLine()+"\n"
++GAME_URL+"\nhttps://furano-eventguide.github.io/\n#FURANO16 #富良野";
+}
 function drawShareCard(){
 var c=$("shareCard"); if(!c||!c.getContext) return;
 var x=c.getContext("2d"), W=1080, H=1350;
@@ -1651,7 +1658,7 @@ x.fillText("#FURANO16", W/2, 1332);
  evaluateBadges();
  drawShareCard();
  var text = shareText();
- $("shareX").href = "https://twitter.com/intent/tweet?text="+encodeURIComponent(text);
+ $("shareX").href = "https://twitter.com/intent/tweet?text="+encodeURIComponent(shareTextX());
  $("shareLine").href = "https://social-plugins.line.me/lineit/share?text="+encodeURIComponent(text);
   }
 
