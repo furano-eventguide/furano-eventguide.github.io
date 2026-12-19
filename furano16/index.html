@@ -1922,7 +1922,8 @@ navigator.share({title:"FURANO 16 バッジカード", text:text, files:[file]})
 })();
 
 /* カード拡大表示（Instagram内ではシェア・保存ができない場合があるため、大きく表示してスクショしやすくする） */
-(function(){
+/* 拡大表示の要素はこのスクリプトより後ろにあるため、読み込み完了後に設定する */
+document.addEventListener("DOMContentLoaded", function(){
   var isInstagram = /Instagram/i.test(navigator.userAgent || "");
   if(isInstagram){
     document.querySelectorAll("[data-ig-note]").forEach(function(el){ el.hidden = false; });
@@ -1952,7 +1953,7 @@ navigator.share({title:"FURANO 16 バッジカード", text:text, files:[file]})
   zoom.addEventListener("click", closeZoom);
   document.getElementById("cardZoomClose").addEventListener("click", function(e){ e.stopPropagation(); closeZoom(); });
   document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !zoom.hidden) closeZoom(); });
-})();
+});
 </script>
 <script data-goatcounter="https://furano-eventguide.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
