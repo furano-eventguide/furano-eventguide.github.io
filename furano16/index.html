@@ -1163,7 +1163,13 @@ var BADGES = [
 {id:"play5", mark:"5", name:"5回プレイ", cond:"通算5回プレイする"},
 {id:"play10", mark:"10", name:"10回プレイ", cond:"通算10回プレイする"},
 {id:"play15", mark:"15", name:"15回プレイ", cond:"通算15回プレイする"},
-{id:"total200", mark:"200", name:"合計200点", cond:"累計得点が200点に届く"}
+{id:"total200", mark:"200", name:"合計200点", cond:"累計得点が200点に届く"},
+{id:"landscapeMaster", mark:"風", name:"風景マスター", cond:"風景で60点以上を取る"},
+{id:"gourmetMaster", mark:"食", name:"グルメマスター", cond:"グルメで60点以上を取る"},
+{id:"wildlifeMaster", mark:"生", name:"生き物マスター", cond:"生き物で60点以上を取る"},
+{id:"placenameMaster", mark:"地", name:"難読地名マスター", cond:"難読地名で60点以上を取る"},
+{id:"total500", mark:"500", name:"合計500点", cond:"累計得点が500点に届く"},
+{id:"play20", mark:"20", name:"20回プレイ", cond:"通算20回プレイする"}
 ];
 var stats = {plays:0, totalScore:0, genres:{}, badges:{}, bestScore:0, bestCorrect:0, bestClean:0, minOpened:null, genreBest:{}, genrePlays:{}};
   var SAVE_KEY = "furano16SaveV1";
@@ -1441,6 +1447,11 @@ function badgeCount(){ return Object.keys(stats.badges).length;}
 function unplayedGenres(){
 return Object.keys(GENRES).filter(function(g){ return !stats.genres[g];});
 }
+function genreMasterProgress(g){
+var best=stats.genreBest[g]||0;
+return {ratio:Math.min(best/60,1), remain:best>0
+? "あと"+(60-best)+"点（ベスト"+best+"点）" : GENRES[g].short+"で60点以上で獲得"};
+}
 function badgeProgress(b){
 var best=stats.bestScore;
 switch(b.id){
@@ -1466,6 +1477,13 @@ case "play10": return {ratio:Math.min(stats.plays/10,1), remain:"あと"+(10-sta
 case "play15": return {ratio:Math.min(stats.plays/15,1), remain:"あと"+(15-stats.plays)+"回プレイ（"+stats.plays+"/15回）"};
 case "total200": return {ratio:Math.min(stats.totalScore/200,1), remain:
 "あと"+(200-stats.totalScore)+"点（累計"+stats.totalScore+"点）"};
+case "landscapeMaster": return genreMasterProgress("landscape");
+case "gourmetMaster": return genreMasterProgress("gourmet");
+case "wildlifeMaster": return genreMasterProgress("wildlife");
+case "placenameMaster": return genreMasterProgress("placename");
+case "total500": return {ratio:Math.min(stats.totalScore/500,1), remain:
+"あと"+(500-stats.totalScore)+"点（累計"+stats.totalScore+"点）"};
+case "play20": return {ratio:Math.min(stats.plays/20,1), remain:"あと"+(20-stats.plays)+"回プレイ（"+stats.plays+"/20回）"};
 }
 return {ratio:0, remain:b.cond};
 }
@@ -1551,7 +1569,12 @@ score55:total>=55, score70:total>=70,
 genreall:Object.keys(stats.genres).length>=4,
 genremaster:total>=60,
 play3:stats.plays>=3, play5:stats.plays>=5, play10:stats.plays>=10, play15:stats.plays>=15,
-total200:stats.totalScore>=200
+total200:stats.totalScore>=200,
+landscapeMaster:(stats.genreBest.landscape||0)>=60,
+gourmetMaster:(stats.genreBest.gourmet||0)>=60,
+wildlifeMaster:(stats.genreBest.wildlife||0)>=60,
+placenameMaster:(stats.genreBest.placename||0)>=60,
+total500:stats.totalScore>=500, play20:stats.plays>=20
 };
 var fresh=[];
 BADGES.forEach(function(b){
