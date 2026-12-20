@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あなたに合うサウナ診断｜富良野イベント情報局</title>
-  <link rel="canonical" href="https://furano-eventguide.github.io/onsen/diagnosis.html">
+<link rel="canonical" href="https://furano-eventguide.github.io/onsen/diagnosis.html">
 <meta name="description" content="質問に答えると、富良野・美瑛エリアの日帰り入浴22施設の中から、あなたに合う場所をおすすめします。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="あなたに合うサウナ診断｜富良野イベント情報局">
@@ -77,6 +77,16 @@
   footer a{color:var(--gold-light);text-decoration:none;}
   @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
   .hidden{display:none;}
+  .result-img{display:block;width:100%;max-width:420px;margin:20px auto 0;border-radius:10px;cursor:pointer;}
+  .card-hint{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px;line-height:1.7;}
+  .ig-note{display:none;text-align:center;color:var(--gold-light);font-size:13px;margin-top:12px;line-height:1.8;}
+  #cardZoom{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,16,30,.96);
+    align-items:center;justify-content:center;flex-direction:column;padding:16px;}
+  #cardZoom.open{display:flex;}
+  #cardZoom img{max-width:100%;max-height:82vh;border-radius:8px;}
+  #cardZoom .zoom-note{color:var(--gold-light);font-size:13px;text-align:center;margin-top:14px;line-height:1.8;}
+  #cardZoom button{margin-top:14px;background:transparent;border:1px solid var(--gold);color:var(--gold-light);
+    font-size:15px;padding:10px 28px;border-radius:999px;cursor:pointer;font-family:inherit;}
 </style>
 </head>
 <body>
@@ -101,6 +111,11 @@
     <div class="panel" style="text-align:center;">
       <div class="result-label">診断結果</div>
       <div class="q-text serif" id="result-title"></div>
+      <div id="result-card-wrap" class="hidden">
+        <img class="result-img" id="resultImg" alt="あなたに合うサウナ診断の結果カード">
+        <p class="card-hint">カードをタップすると大きく表示されます</p>
+        <p class="ig-note" id="igNote">Instagramで開いている場合、画像のシェアや保存ができないことがあります。その場合は、このカードを大きく表示してスクリーンショットするのがおすすめです。</p>
+      </div>
       <div id="result-list"></div>
       <div class="actions">
         <button class="btn" id="share-btn" type="button">結果をシェア</button>
@@ -119,6 +134,12 @@
     <div class="f-note">非公式・個人運営の地域メディアです。<a href="index.html">日帰り入浴22選へ</a>／<a href="../">ホームページへ戻る</a></div>
   </footer>
 
+</div>
+
+<div id="cardZoom" role="dialog" aria-label="結果カードの拡大表示">
+  <img id="zoomImg" alt="あなたに合うサウナ診断の結果カード（拡大）">
+  <p class="zoom-note" id="zoomNote"></p>
+  <button id="zoomClose" type="button">閉じる</button>
 </div>
 
 <script>
@@ -330,6 +351,167 @@ function answer(opt){
   }
 }
 
+const isInstagram = /Instagram/i.test(navigator.userAgent);
+let cardCanvas = null;
+
+function wrapLines(x, text, maxWidth){
+  const lines = [];
+  let line = "";
+  for (const ch of text) {
+    if (line && x.measureText(line + ch).width > maxWidth) {
+      lines.push(line);
+      line = ch;
+    } else {
+      line += ch;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function fitFont(x, text, weight, startSize, minSize, family, maxWidth){
+  let size = startSize;
+  x.font = weight + " " + size + "px " + family;
+  while (size > minSize && x.measureText(text).width > maxWidth) {
+    size -= 2;
+    x.font = weight + " " + size + "px " + family;
+  }
+  return size;
+}
+
+function roundRectPath(x, left, top, width, height, radius){
+  x.beginPath();
+  x.moveTo(left + radius, top);
+  x.lineTo(left + width - radius, top);
+  x.arcTo(left + width, top, left + width, top + radius, radius);
+  x.lineTo(left + width, top + height - radius);
+  x.arcTo(left + width, top + height, left + width - radius, top + height, radius);
+  x.lineTo(left + radius, top + height);
+  x.arcTo(left, top + height, left, top + height - radius, radius);
+  x.lineTo(left, top + radius);
+  x.arcTo(left, top, left + radius, top, radius);
+  x.closePath();
+}
+
+// 結果カード（1080×1350）。施設写真・感想文・料金・営業時間は入れない。
+function drawResultCard(ranked){
+  const top = ranked[0];
+  const labels = [...(matched[top.i] || [])]
+    .map(t => TAG_LABEL[t]).filter(Boolean).slice(0, 3);
+  const c = document.createElement("canvas");
+  c.width = 1080; c.height = 1350;
+  const x = c.getContext("2d");
+  const serif = "'Hiragino Mincho ProN','Hiragino Mincho Pro','Yu Mincho','YuMincho','Noto Serif JP',serif";
+  const sans = "'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif";
+  const bg = x.createLinearGradient(0, 0, 1080, 1350);
+  bg.addColorStop(0, "#1e3a5f");
+  bg.addColorStop(0.46, "#16283f");
+  bg.addColorStop(1, "#101f33");
+  x.fillStyle = bg;
+  x.fillRect(0, 0, 1080, 1350);
+  const glow = x.createRadialGradient(920, 60, 0, 920, 60, 560);
+  glow.addColorStop(0, "rgba(201,162,39,.20)");
+  glow.addColorStop(1, "rgba(201,162,39,0)");
+  x.fillStyle = glow;
+  x.fillRect(0, 0, 1080, 1350);
+  // 雪の点（位置は固定）
+  x.fillStyle = "rgba(238,242,247,.20)";
+  [[150,190,4],[930,300,5],[190,560,3],[900,700,4],[140,980,4],[945,1020,3],[250,1180,3],[840,170,3]].forEach(p => {
+    x.beginPath(); x.arc(p[0], p[1], p[2], 0, Math.PI * 2); x.fill();
+  });
+  x.strokeStyle = "#c9a227"; x.lineWidth = 4;
+  x.strokeRect(48, 48, 984, 1254);
+  x.strokeStyle = "rgba(201,162,39,.35)"; x.lineWidth = 1.5;
+  x.strokeRect(64, 64, 952, 1222);
+  x.textAlign = "center";
+  x.fillStyle = "#e8cf7a";
+  x.font = "600 30px " + sans;
+  x.fillText("F U R A N O   E V E N T   G U I D E", 540, 140);
+  x.fillStyle = "#ffffff";
+  x.font = "700 64px " + serif;
+  x.fillText("あなたに合うサウナ診断", 540, 224);
+  const rule = x.createLinearGradient(440, 0, 640, 0);
+  rule.addColorStop(0, "#8a6fc9"); rule.addColorStop(0.55, "#c9a8e0"); rule.addColorStop(1, "#c9a227");
+  x.fillStyle = rule;
+  x.fillRect(440, 252, 200, 5);
+  // 湯気と湯船の線画
+  x.strokeStyle = "#e8cf7a"; x.lineWidth = 5; x.lineCap = "round"; x.lineJoin = "round";
+  [500, 540, 580].forEach(cx => {
+    x.beginPath();
+    x.moveTo(cx, 338);
+    x.bezierCurveTo(cx - 14, 322, cx + 14, 308, cx, 290);
+    x.stroke();
+  });
+  x.beginPath(); x.moveTo(468, 358); x.lineTo(612, 358); x.stroke();
+  x.beginPath(); x.arc(540, 358, 58, 0.15 * Math.PI, 0.85 * Math.PI); x.stroke();
+  x.fillStyle = "#e8cf7a";
+  x.font = "600 37px " + sans;
+  x.fillText("冬に行きたいのは", 540, 472);
+  // おすすめ施設名（長い名前は自動で小さくし、それでも収まらなければ2行に分ける）
+  x.fillStyle = "#ffffff";
+  const nameSize = fitFont(x, top.f.name, "700", 84, 48, serif, 880);
+  let nameBottom;
+  if (x.measureText(top.f.name).width <= 880) {
+    x.fillText(top.f.name, 540, 572);
+    nameBottom = 572;
+  } else {
+    x.font = "700 66px " + serif;
+    const lines = wrapLines(x, top.f.name, 880).slice(0, 2);
+    lines.forEach((line, i) => x.fillText(line, 540, 548 + i * 84));
+    nameBottom = 548 + (lines.length - 1) * 84;
+  }
+  x.fillStyle = "#9db1c6";
+  x.font = "34px " + sans;
+  const areaText = top.f.area + "／" + top.f.onsenType;
+  fitFont(x, areaText, "400", 34, 26, sans, 880);
+  const areaY = nameBottom + 62;
+  x.fillText(areaText, 540, areaY);
+  // 合う点
+  const whyLines = labels.length
+    ? ["あなたの回答と合う点は", "「" + labels.join("／") + "」です。"]
+    : ["選んだ条件（サウナ・エリア・", "泉質／適応症）に合う施設です。"];
+  const boxTop = areaY + 40;
+  const boxHeight = whyLines.length > 1 ? 196 : 156;
+  roundRectPath(x, 150, boxTop, 780, boxHeight, 18);
+  x.fillStyle = "rgba(255,255,255,.045)"; x.fill();
+  x.strokeStyle = "rgba(201,162,39,.45)"; x.lineWidth = 2; x.stroke();
+  x.fillStyle = "#e8cf7a";
+  x.font = "700 28px " + sans;
+  x.fillText("合 う 点", 540, boxTop + 52);
+  x.fillStyle = "#eef2f7";
+  const whySize = Math.min(...whyLines.map(line => fitFont(x, line, "400", 36, 26, sans, 700)));
+  x.font = whySize + "px " + sans;
+  whyLines.forEach((line, i) => x.fillText(line, 540, boxTop + 108 + i * 50));
+  // 次点
+  const runners = ranked.slice(1, 3);
+  if (runners.length) {
+    let y = boxTop + boxHeight + 62;
+    x.fillStyle = "#e8cf7a";
+    x.font = "700 28px " + sans;
+    x.fillText("次 点", 540, y);
+    runners.forEach((r, i) => {
+      y += 58;
+      const text = "次点" + (i + 1) + "　" + r.f.name;
+      x.fillStyle = "#eef2f7";
+      fitFont(x, text, "400", 40, 28, sans, 860);
+      x.fillText(text, 540, y);
+    });
+  }
+  x.fillStyle = "#9db1c6";
+  x.font = "30px " + sans;
+  x.fillText("あなたも診断してみてね", 540, 1128);
+  x.fillStyle = "#e8cf7a";
+  x.font = "600 30px " + sans;
+  x.fillText("furano-eventguide.github.io/onsen/diagnosis.html", 540, 1184);
+  x.fillStyle = "#eef2f7";
+  x.font = "600 32px " + sans;
+  x.fillText("FURANO EVENT GUIDE／富良野イベント情報局", 540, 1246);
+  cardCanvas = c;
+  document.getElementById("resultImg").src = c.toDataURL("image/png");
+  document.getElementById("result-card-wrap").classList.remove("hidden");
+  if (isInstagram) document.getElementById("igNote").style.display = "block";
+}
+
 function showResult(){
   document.getElementById("diag-panel").classList.add("hidden");
   let pool = FACILITIES.map((f, i) => ({f, i}));
@@ -344,6 +526,8 @@ function showResult(){
     document.getElementById("result-title").textContent = "条件に合う施設がありません";
     document.getElementById("result-list").innerHTML =
       '<p class="feat">サウナ・エリア・泉質／適応症の条件をゆるめると、候補が出てきます。もう一度診断して、条件を変えてみてください。</p>';
+    cardCanvas = null;
+    document.getElementById("result-card-wrap").classList.add("hidden");
     document.getElementById("result").classList.remove("hidden");
     document.getElementById("share-btn").onclick = null;
     window.scrollTo({top: 0, behavior: "smooth"});
@@ -373,27 +557,74 @@ function showResult(){
         encodeURIComponent(r.f.map) + '">地図 →</a>';
     list.appendChild(card);
   });
+  drawResultCard(ranked);
   document.getElementById("result").classList.remove("hidden");
   window.scrollTo({top: 0, behavior: "smooth"});
 
   const shareText = "サウナ診断の結果、冬に行きたいのは「" + top.f.name + "」でした。" +
-    "富良野美瑛 日帰り入浴22選から診断できます。";
-  const shareUrl = "https://furano-eventguide.github.io/onsen/diagnosis.html";
-  document.getElementById("share-btn").onclick = async () => {
-    if (navigator.share) {
-      try { await navigator.share({title:"あなたに合うサウナ診断", text:shareText, url:shareUrl}); } catch(e) {}
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(shareText + " " + shareUrl);
-      document.getElementById("share-btn").textContent = "コピーしました";
+    "富良野美瑛 日帰り入浴22選から診断できます。\n" +
+    "https://furano-eventguide.github.io/onsen/diagnosis.html\n" +
+    "ホームページ https://furano-eventguide.github.io/";
+  const shareBtn = document.getElementById("share-btn");
+  shareBtn.onclick = async () => {
+    try {
+      if (cardCanvas) {
+        const blob = await new Promise(res => cardCanvas.toBlob(res, "image/png"));
+        const file = new File([blob], "onsen-diagnosis-result.png", {type: "image/png"});
+        if (navigator.canShare && navigator.canShare({files: [file]})) {
+          await navigator.share({files: [file], text: shareText});
+          return;
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "onsen-diagnosis-result.png";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        if (navigator.clipboard) await navigator.clipboard.writeText(shareText);
+        shareBtn.textContent = "カードを保存しました（文章もコピー済み）";
+        return;
+      }
+      throw new Error("no card");
+    } catch(e) {
+      if (e && e.name === "AbortError") return;
+      try {
+        if (navigator.share) await navigator.share({title: "あなたに合うサウナ診断", text: shareText});
+        else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(shareText);
+          shareBtn.textContent = "コピーしました";
+        }
+      } catch(e2) {}
     }
   };
 }
+
+document.getElementById("resultImg").addEventListener("click", () => {
+  document.getElementById("zoomImg").src = document.getElementById("resultImg").src;
+  document.getElementById("zoomNote").textContent = isInstagram
+    ? "Instagramでは画像のシェアや保存ができないことがあります。この画面をスクリーンショットするのがおすすめです。"
+    : "";
+  document.getElementById("cardZoom").classList.add("open");
+});
+document.getElementById("zoomClose").addEventListener("click", () => {
+  document.getElementById("cardZoom").classList.remove("open");
+});
+document.getElementById("cardZoom").addEventListener("click", e => {
+  if (e.target === document.getElementById("cardZoom")) {
+    document.getElementById("cardZoom").classList.remove("open");
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.getElementById("cardZoom").classList.remove("open");
+});
 
 document.getElementById("retry-btn").addEventListener("click", () => {
   step = 0; scores = {}; matched = {}; springChosen = false; saunaWanted = false; areaFilter = null; mustTag = null; flow = QUESTIONS.slice();
   document.getElementById("result").classList.add("hidden");
   document.getElementById("diag-panel").classList.remove("hidden");
   document.getElementById("share-btn").textContent = "結果をシェア";
+  cardCanvas = null;
+  document.getElementById("result-card-wrap").classList.add("hidden");
+  document.getElementById("cardZoom").classList.remove("open");
   renderQuestion();
 });
 
