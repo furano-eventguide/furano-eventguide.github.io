@@ -517,6 +517,9 @@ function showResult(){
   let pool = FACILITIES.map((f, i) => ({f, i}));
   if (saunaWanted) pool = pool.filter(x => x.f.saunaDay);
   if (areaFilter) pool = pool.filter(x => areaFilter.includes(x.f.area));
+  // 泉質／適応症を参考にすると答えた人には、天然温泉だけを候補にする
+  // （人工温泉・準天然温泉・温泉以外の施設は出さない）
+  if (springChosen) pool = pool.filter(x => x.f.onsenType.startsWith("天然温泉"));
   if (mustTag) pool = pool.filter(x => x.f.tags.includes(mustTag));
   const ranked = pool
     .map(x => ({f: x.f, i: x.i, score: scores[x.i] || 0, tie: Math.random()}))
