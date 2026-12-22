@@ -2697,6 +2697,24 @@
      "u": "https://www.instagram.com/p/DhFzUE1y7zE/"
     }
    ]
+  },
+  {
+   "title": "ゲレンデにサンタがやってくる！",
+   "municipality": "富良野市",
+   "location": "富良野スキー場 営業中のゲレンデコース内",
+   "start": "2026-12-24",
+   "end": "2026-12-25",
+   "all_dates": [
+    "2026-12-24",
+    "2026-12-25"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-22",
+     "u": "https://www.instagram.com/p/DhPu_C2y0tu/"
+    }
+   ]
   }
  ],
  "longrun_events": [
