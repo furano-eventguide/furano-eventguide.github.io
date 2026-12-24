@@ -2357,23 +2357,6 @@
    ]
   },
   {
-   "title": "ニングルクリスマス2026",
-   "municipality": "富良野市",
-   "location": "ニングルテラス",
-   "start": "2026-12-24",
-   "end": "2026-12-24",
-   "all_dates": [
-    "2026-12-24"
-   ],
-   "kind": "イベント",
-   "sources": [
-    {
-     "d": "2026-12-06",
-     "u": "https://www.instagram.com/p/Dgmxx9LSp8M/"
-    }
-   ]
-  },
-  {
    "title": "令和8年度 研究・実践発表交流会",
    "municipality": "富良野市",
    "location": "サンエーホール",
@@ -2727,6 +2710,10 @@
    ],
    "kind": "イベント",
    "sources": [
+    {
+     "d": "2026-12-06",
+     "u": "https://www.instagram.com/p/Dgmxx9LSp8M/"
+    },
     {
      "d": "2026-12-23",
      "u": "https://www.instagram.com/p/DhSRBsokrbA/"
