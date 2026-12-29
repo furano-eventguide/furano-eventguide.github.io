@@ -2795,6 +2795,147 @@
      "u": "https://www.instagram.com/p/DhfZZFuPGZp/"
     }
    ]
+  },
+  {
+   "title": "上富良野神社 歳旦祭",
+   "municipality": "上富良野町",
+   "location": "上富良野神社",
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "all_dates": [
+    "2027-01-01"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
+  },
+  {
+   "title": "富良野神社 厄はらい・長寿祈願",
+   "municipality": "富良野市",
+   "location": "富良野神社",
+   "start": "2027-01-02",
+   "end": "2027-01-07",
+   "all_dates": [
+    "2027-01-02",
+    "2027-01-03",
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
+  },
+  {
+   "title": "上富良野神社 どんど焼き",
+   "municipality": "上富良野町",
+   "location": "上富良野神社",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "all_dates": [
+    "2027-01-15"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
+  },
+  {
+   "title": "富良野神社 どんど焼き",
+   "municipality": "富良野市",
+   "location": "富良野神社",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "all_dates": [
+    "2027-01-15"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
+  },
+  {
+   "title": "美瑛神社 どんど焼き",
+   "municipality": "美瑛町",
+   "location": "美瑛神社",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "all_dates": [
+    "2027-01-15"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
+  },
+  {
+   "title": "中富良野神社 どんど焼き",
+   "municipality": "中富良野町",
+   "location": "中富良野神社",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "all_dates": [
+    "2027-01-15"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
+  },
+  {
+   "title": "山部神社 どんど焼き",
+   "municipality": "富良野市",
+   "location": "山部神社",
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "all_dates": [
+    "2027-01-15"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
+  },
+  {
+   "title": "上富良野神社 節分祭",
+   "municipality": "上富良野町",
+   "location": "上富良野神社",
+   "start": "2027-02-03",
+   "end": "2027-02-03",
+   "all_dates": [
+    "2027-02-03"
+   ],
+   "kind": "イベント",
+   "sources": [
+    {
+     "d": "2026-12-29",
+     "u": "https://www.instagram.com/p/DhhJHK2D7Hd/"
+    }
+   ]
   }
  ],
  "longrun_events": [
