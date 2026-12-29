@@ -332,7 +332,7 @@
         <li>あなた（青）とAI（赤）が、交互に4択クイズに答えます。</li>
         <li>最初に正解した人は、真ん中の13番を取ります。次からは、すでに取られているパネルの上下左右・斜めに隣り合った空きパネルしか取れません。</li>
         <li>相手のパネルを縦・横・斜めに挟むと、挟んだ分が自分の色に裏返ります。裏返せるマスがあるときは、そのマスしか選べません。</li>
-        <li>パネルが残り5枚になったらアタックチャンス。早押し問題に正解した人は、パネルを1枚取ったあと相手のパネルを1枚消せます。消されたパネルは、置くことで相手を挟んで裏返せる場合だけ選べます。消せるのは指定した1枚だけです。</li>
+        <li>パネルが残り5枚になったらアタックチャンス。早押し問題に正解した人は、パネルを1枚取ったあと相手のパネルを1枚消せます。消されたパネルは空きパネルになり、誰でも取ることができます。</li>
         <li>25枚すべて埋まった時点で、枚数の多い方の勝ちです。</li>
       </ol>
       <p class="tip">金の点が付いた四隅は、裏返されにくい有利なパネル。取る場所を選ぶとき、裏返せる枚数が「+2」のように表示されます。</p>
@@ -419,7 +419,7 @@
   <div class="attack-overlay" id="attackOverlay" role="dialog" aria-label="アタックチャンス">
     <div class="attack-box">
       <h2>アタックチャンス</h2>
-      <p>パネルは残り5枚。ここからは早押し問題です。<br>AIが答える前に四択を押してください。<br>正解した人は、パネルを1枚取ったあと、相手のパネルを1枚消せます。消されたパネルは、置くことで相手を挟んで裏返せる場合だけ選べます。消せるのは指定した1枚だけです。</p>
+      <p>パネルは残り5枚。ここからは早押し問題です。<br>AIが答える前に四択を押してください。<br>正解した人は、パネルを1枚取ったあと、相手のパネルを1枚消せます。消されたパネルは空きパネルになり、誰でも取ることができます。</p>
       <p id="attackDelayText"></p>
       <button id="attackStartBtn" type="button">早押しスタート</button>
     </div>
@@ -789,15 +789,15 @@ function cellEl(i){ return $("board").children[i]; }
 function counts(){
   var p=0,a=0;
   board.forEach(function(v){ if(v==="p")p++; else if(v==="a")a++; });
-  var x=0; for(var j=0;j<25;j++) if(board[j]==="x") x++; return {p:p,a:a,empty:25-p-a-x};
+  var x=0; for(var j=0;j<25;j++) if(board[j]==="x") x++; return {p:p,a:a,empty:25-p-a};
 }
 function legalMoves(who){
   var occupied = [];
-  for(var i=0;i<25;i++) if(board[i]) occupied.push(i);
+  for(var i=0;i<25;i++) if(board[i]==="p"||board[i]==="a") occupied.push(i);
   if(!occupied.length) return [12]; /* 最初は真ん中の13番 */
   var out = [];
   for(var j=0;j<25;j++){
-    if(board[j]) continue;
+    if(board[j]==="p"||board[j]==="a") continue;
     var r = Math.floor(j/5), c = j%5, ok = false;
     for(var k=0;k<occupied.length && !ok;k++){
       var orr = Math.floor(occupied[k]/5), oc = occupied[k]%5;
@@ -807,17 +807,14 @@ function legalMoves(who){
   }
   if(!out.length){
     /* 隣り合う空きがない場合でも、空きパネルは必ず選べるようにする */
-    for(var m=0;m<25;m++) if(!board[m]) out.push(m);
+    for(var m=0;m<25;m++) if(board[m]!=="p"&&board[m]!=="a") out.push(m);
     return out;
   }
   if(who){
-    /* 消されたパネル（×）は、置くことで相手を挟んで裏返せる場合だけ選べる */
-    for(var n=0;n<25;n++){
-      if(board[n]==="x" && flipsFor(n, who).length > 0) out.push(n);
-    }
+    /* 消されたパネル（×）も普通の空きパネルとして誰でも取れる */
     var flipping = out.filter(function(idx){ return flipsFor(idx, who).length > 0; });
     if(flipping.length) return flipping;
-    return out.filter(function(idx){ return !board[idx]; });
+    return out;
   }
   return out;
 }
